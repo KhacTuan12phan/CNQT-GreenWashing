@@ -1,0 +1,35 @@
+[project]
+name = "cnqt-ml"
+version = "0.1.0"
+description = "Dịch vụ suy luận CNQT_Greenwashing: embedding, BM25, XGBoost + SHAP (khung G1)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+]
+
+[project.optional-dependencies]
+# Cài từ G3/G4: pip install -e ".[ml]"
+ml = [
+  "sentence-transformers>=3.0",
+  "rank-bm25>=0.2.2",
+  "xgboost>=2.1",
+  "shap>=0.46",
+  "scikit-learn>=1.5",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "statsmodels>=0.14",
+]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,422 @@
+{
+  "_note": "Diễn giải (paraphrase) phục vụ truy xuất và trích dẫn; KHÔNG phải trích nguyên văn. Cần người có chuyên môn pháp lý đối chiếu với văn bản gốc trước khi dùng thực tế. Bộ seed G1 (51 điều khoản), mở rộng lên ~120 ở G3.",
+  "sources": {
+    "EU_2024_825": "https://eur-lex.europa.eu/eli/dir/2024/825/oj",
+    "UK_CMA_GCC": "https://www.gov.uk/government/publications/green-claims-code-making-environmental-claims",
+    "US_FTC_GREEN_GUIDES": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260",
+    "US_FTC_TEXTILE": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-303"
+  },
+  "rules": [
+    {
+      "rule_code": "EU-UCPD-ART2-o",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 2(o), as inserted by Directive (EU) 2024/825",
+      "title": "Definition of environmental claim",
+      "body": "An environmental claim is any non-mandatory message or representation in a commercial communication, in any form including text, images, symbols, labels, brand or product names, that states or implies a product, brand or trader has a positive or zero environmental impact, is less damaging than others, or has improved its impact over time.",
+      "claim_types": ["C1_generic", "C2_material", "C3_certification", "C4_climate", "C5_end_of_life", "C6_collection"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART2-q",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 2(q), as inserted by Directive (EU) 2024/825",
+      "title": "Definition of generic environmental claim",
+      "body": "A generic environmental claim is an explicit environmental claim, not on a sustainability label, whose specification is not given in clear and prominent terms on the same medium. Terms such as eco-friendly, environmentally friendly, green, natural friend, ecological, climate friendly or sustainable without further specification are typical examples.",
+      "claim_types": ["C1_generic"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART2-r",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 2(r), as inserted by Directive (EU) 2024/825",
+      "title": "Definition of sustainability label",
+      "body": "A sustainability label is any voluntary public or private trust mark, quality mark or equivalent that aims to set apart and promote a product, process or business by reference to its environmental or social characteristics. Mandatory labels required by law are excluded.",
+      "claim_types": ["C3_certification"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART2-s",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 2(s), as inserted by Directive (EU) 2024/825",
+      "title": "Definition of certification scheme",
+      "body": "A certification scheme is a third-party verification scheme, open to all traders on transparent, fair and non-discriminatory terms, whose requirements are developed with relevant experts and stakeholders, which has procedures for non-compliance including withdrawal or suspension of the label, and whose monitoring is carried out by a party independent of both the scheme owner and the trader.",
+      "claim_types": ["C3_certification"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART2-t",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 2(t), as inserted by Directive (EU) 2024/825",
+      "title": "Recognised excellent environmental performance",
+      "body": "Recognised excellent environmental performance means performance demonstrated in accordance with the EU Ecolabel, an officially recognised EN ISO 14024 type I ecolabelling scheme, or top environmental performance under applicable Union law. Generic claims may only be justified by this level of performance.",
+      "claim_types": ["C1_generic", "C3_certification"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART6-1b",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 6(1)(b), as amended by Directive (EU) 2024/825",
+      "title": "Misleading information on environmental characteristics and circularity",
+      "body": "A commercial practice is misleading if it contains false information or deceives the average consumer about the main characteristics of the product, which now expressly include environmental or social characteristics and circularity aspects such as durability, reparability and recyclability, and causes a transactional decision the consumer would not otherwise have taken.",
+      "claim_types": ["C2_material", "C5_end_of_life"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART6-2d",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 6(2)(d), as inserted by Directive (EU) 2024/825",
+      "title": "Claims about future environmental performance",
+      "body": "Making an environmental claim about future performance, such as reaching net zero or climate neutrality by a given year, is misleading unless backed by clear, objective, publicly available and verifiable commitments in a detailed, realistic implementation plan with measurable time-bound targets, allocated resources, and regular verification by an independent third-party expert whose findings are made available to consumers.",
+      "claim_types": ["C4_climate"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART6-2e",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 6(2)(e), as inserted by Directive (EU) 2024/825",
+      "title": "Advertising irrelevant benefits",
+      "body": "It is misleading to advertise benefits for consumers that are irrelevant and do not result from any feature of the product or business, for example highlighting an environmental attribute that is common to the whole product category.",
+      "claim_types": ["C1_generic", "C2_material"]
+    },
+    {
+      "rule_code": "EU-UCPD-ART7-7",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Art. 7(7), as inserted by Directive (EU) 2024/825",
+      "title": "Information on sustainability comparison services",
+      "body": "Where a trader offers a service comparing products on environmental, social or circularity aspects, information on the comparison method, the products compared, the suppliers involved and how the information is kept up to date is material information that must not be omitted.",
+      "claim_types": ["C1_generic", "C6_collection"]
+    },
+    {
+      "rule_code": "EU-UCPD-ANNEXI-2a",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Annex I point 2a, as inserted by Directive (EU) 2024/825",
+      "title": "Sustainability label not based on certification scheme (blacklist)",
+      "body": "Displaying a sustainability label that is neither based on a certification scheme nor established by public authorities is always considered unfair. Self-created badges or in-house eco labels without independent third-party certification fall under this prohibition.",
+      "claim_types": ["C3_certification", "C6_collection"]
+    },
+    {
+      "rule_code": "EU-UCPD-ANNEXI-4a",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Annex I point 4a, as inserted by Directive (EU) 2024/825",
+      "title": "Generic environmental claim without recognised excellent performance (blacklist)",
+      "body": "Making a generic environmental claim, such as eco-friendly, green or sustainable, for which the trader cannot demonstrate recognised excellent environmental performance relevant to the claim is always considered unfair.",
+      "claim_types": ["C1_generic"]
+    },
+    {
+      "rule_code": "EU-UCPD-ANNEXI-4b",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Annex I point 4b, as inserted by Directive (EU) 2024/825",
+      "title": "Claim about whole product when only one aspect qualifies (blacklist)",
+      "body": "Making an environmental claim about the entire product or the trader's entire business when it concerns only a certain aspect of the product, such as one component or a minority share of the fibre content, or only a specific activity of the business, is always considered unfair.",
+      "claim_types": ["C2_material", "C6_collection"]
+    },
+    {
+      "rule_code": "EU-UCPD-ANNEXI-4c",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Annex I point 4c, as inserted by Directive (EU) 2024/825",
+      "title": "Climate-neutral claims based on offsetting (blacklist)",
+      "body": "Claiming, on the basis of offsetting greenhouse gas emissions, that a product has a neutral, reduced or positive impact on the environment in terms of greenhouse gas emissions, such as carbon neutral, climate neutral or CO2 compensated, is always considered unfair.",
+      "claim_types": ["C4_climate"]
+    },
+    {
+      "rule_code": "EU-UCPD-ANNEXI-10a",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Annex I point 10a, as inserted by Directive (EU) 2024/825",
+      "title": "Presenting legal requirements as a distinctive feature (blacklist)",
+      "body": "Presenting requirements imposed by law on all products of the category on the Union market as a distinctive feature of the trader's offer, for example advertising a garment as free from chemicals that are already banned for all textiles, is always considered unfair.",
+      "claim_types": ["C1_generic", "C2_material"]
+    },
+    {
+      "rule_code": "EU-UCPD-ANNEXI-23e",
+      "source": "EU_2024_825", "jurisdiction": "EU", "effective_from": "2026-09-27",
+      "article_ref": "Directive 2005/29/EC Annex I point 23e, as inserted by Directive (EU) 2024/825",
+      "title": "False durability claims (blacklist)",
+      "body": "Falsely claiming that a good has a certain durability in terms of usage time or intensity under normal conditions of use, such as built to last for years or survives hundreds of washes without support, is always considered unfair.",
+      "claim_types": ["C5_end_of_life"]
+    },
+
+    {
+      "rule_code": "UK-CMA-GCC-P1",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, Principle 1",
+      "title": "Claims must be truthful and accurate",
+      "body": "Businesses must live up to the environmental claims they make. Claims should reflect actual, specific environmental benefits of the product and must not overstate them, explicitly or by implication through images, colours or names.",
+      "claim_types": ["C1_generic", "C2_material", "C3_certification", "C4_climate", "C5_end_of_life", "C6_collection"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-P2",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, Principle 2",
+      "title": "Claims must be clear and unambiguous",
+      "body": "The meaning a consumer is likely to take from a claim must be clear and supported by evidence. Broad or absolute terms such as green, sustainable, eco-friendly or better for the planet are likely to be understood as covering the whole product and life cycle and are therefore hard to substantiate.",
+      "claim_types": ["C1_generic", "C6_collection"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-P3",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, Principle 3",
+      "title": "Claims must not omit or hide important relevant information",
+      "body": "Claims must not focus on one positive environmental aspect while hiding other aspects that would change the consumer's view, such as stating a garment contains recycled fibre without making clear that this is only a small share of its composition.",
+      "claim_types": ["C2_material", "C6_collection"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-P4",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, Principle 4",
+      "title": "Comparisons must be fair and meaningful",
+      "body": "Comparative claims such as greener, less water or lower emissions than before should compare like with like, make the basis of comparison clear, and use consistent and up-to-date methods.",
+      "claim_types": ["C1_generic", "C4_climate"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-P5",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, Principle 5",
+      "title": "Claims must consider the full life cycle",
+      "body": "When making claims, businesses must consider the total impact of the product across its life cycle, from raw materials and production to use and disposal. A claim about one stage can be misleading if it ignores significant impacts elsewhere.",
+      "claim_types": ["C1_generic", "C4_climate", "C5_end_of_life"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-P6",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, Principle 6",
+      "title": "Claims must be substantiated",
+      "body": "Businesses must hold robust, credible and up-to-date evidence to back up their environmental claims before making them, and be able to produce it on request.",
+      "claim_types": ["C1_generic", "C2_material", "C3_certification", "C4_climate", "C5_end_of_life", "C6_collection"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-LOGOS",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, guidance on logos and labels (Principles 1-2)",
+      "title": "Use of logos, labels and certification schemes",
+      "body": "Logos and labels must not suggest that a product has been independently certified when it has not. A business's own scheme or badge should make clear that it is the business's own, and recognised certifications should be displayed accurately with the scope they actually cover.",
+      "claim_types": ["C3_certification", "C6_collection"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-OFFSET",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, guidance on carbon neutral and offsetting claims",
+      "title": "Carbon neutral and offsetting claims",
+      "body": "Claims such as carbon neutral or net zero should make clear whether they rely on offsetting rather than on reducing the product's own emissions, and businesses should give accurate information about the offsetting scheme used.",
+      "claim_types": ["C4_climate"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-RECYCLE",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, guidance on recycled and recyclable claims",
+      "title": "Recycled content and recyclability claims",
+      "body": "Recycled content claims should state what part of the product is recycled and in what proportion. Recyclable claims should reflect whether the item can actually be recycled in practice, for example blended fibres are often not recyclable with current collection and sorting systems.",
+      "claim_types": ["C2_material", "C5_end_of_life"]
+    },
+    {
+      "rule_code": "UK-CMA-GCC-RANGE",
+      "source": "UK_CMA_GCC", "jurisdiction": "UK", "effective_from": "2021-09-20",
+      "article_ref": "CMA Green Claims Code, Principles 2-3 applied to product ranges",
+      "title": "Claims about collections and product ranges",
+      "body": "Branding a range or collection as sustainable, conscious or responsible implies that every product in it has a meaningful environmental benefit. The criteria for inclusion and the proportion of better materials in each product should be clear and not overstated.",
+      "claim_types": ["C6_collection"]
+    },
+
+    {
+      "rule_code": "US-FTC-260.3(a)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.3(a)",
+      "title": "Qualifications and disclosures must be clear and prominent",
+      "body": "Qualifications and disclosures needed to prevent deception should be clear, prominent and understandable, placed close to the claim they qualify, and use plain language and sufficient type size.",
+      "claim_types": ["C1_generic", "C2_material", "C4_climate", "C5_end_of_life"]
+    },
+    {
+      "rule_code": "US-FTC-260.3(b)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.3(b)",
+      "title": "Distinguish benefits of product, package and service",
+      "body": "An environmental claim should make clear whether it refers to the product, the packaging, a service, or only a part or component of any of these, unless the distinction is clear from context.",
+      "claim_types": ["C2_material", "C5_end_of_life"]
+    },
+    {
+      "rule_code": "US-FTC-260.3(c)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.3(c)",
+      "title": "Overstatement of environmental attribute",
+      "body": "A claim should not overstate an environmental attribute or benefit, expressly or by implication, for example by stressing a benefit that is in fact negligible.",
+      "claim_types": ["C1_generic", "C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-260.3(d)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.3(d)",
+      "title": "Comparative environmental claims",
+      "body": "Comparative claims should be clear about the basis of comparison, for example compared with a prior version or a competitor's product, and the marketer should be able to substantiate the comparison.",
+      "claim_types": ["C1_generic", "C4_climate"]
+    },
+    {
+      "rule_code": "US-FTC-260.4(b)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.4(b)",
+      "title": "Unqualified general environmental benefit claims",
+      "body": "Marketers should not make unqualified general environmental benefit claims such as eco-friendly or green, because they are difficult if not impossible to substantiate and consumers may read them as implying specific and far-reaching benefits.",
+      "claim_types": ["C1_generic"]
+    },
+    {
+      "rule_code": "US-FTC-260.4(c)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.4(c)-(d)",
+      "title": "Qualifying general environmental benefit claims",
+      "body": "General environmental claims should be qualified with clear and prominent language that limits them to a particular, substantiated environmental benefit, and the qualification should not imply that the specific benefit is significant if it is not.",
+      "claim_types": ["C1_generic"]
+    },
+    {
+      "rule_code": "US-FTC-260.5",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.5",
+      "title": "Carbon offset claims",
+      "body": "Carbon offset claims require competent and reliable scientific and accounting evidence and must avoid double counting. Marketers should disclose if the offset purchase funds reductions that will not occur for two years or longer, and should not claim offsets for reductions already required by law.",
+      "claim_types": ["C4_climate"]
+    },
+    {
+      "rule_code": "US-FTC-260.6(a)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.6(a)-(c)",
+      "title": "Certifications and seals of approval",
+      "body": "It is deceptive to misrepresent that a product has been endorsed or certified by an independent third party. Material connections with the certifier must be disclosed, and third-party certification does not remove the marketer's duty to substantiate all claims conveyed.",
+      "claim_types": ["C3_certification"]
+    },
+    {
+      "rule_code": "US-FTC-260.6(d)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.6(d)-(e)",
+      "title": "Unqualified seals as general environmental claims",
+      "body": "An environmental seal or certification that does not convey the basis for certification is likely to be read as a general environmental benefit claim. Marketers should use seals that state the specific attributes certified, or accompany them with clear qualifying language.",
+      "claim_types": ["C3_certification", "C1_generic"]
+    },
+    {
+      "rule_code": "US-FTC-260.7",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.7",
+      "title": "Compostable claims",
+      "body": "A compostable claim requires competent and reliable evidence that all materials will break down into usable compost in a timely manner in an appropriate composting facility or home pile, and should be qualified if municipal or institutional facilities are not available to a substantial majority of consumers.",
+      "claim_types": ["C5_end_of_life"]
+    },
+    {
+      "rule_code": "US-FTC-260.8",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.8",
+      "title": "Degradable and biodegradable claims",
+      "body": "Unqualified degradable or biodegradable claims require evidence that the entire item will completely decompose into elements found in nature within a reasonably short period, generally no more than one year, after customary disposal. Items customarily sent to landfills should not carry unqualified degradable claims.",
+      "claim_types": ["C5_end_of_life"]
+    },
+    {
+      "rule_code": "US-FTC-260.9",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.9",
+      "title": "Free-of claims",
+      "body": "A claim that a product is free of a substance can be deceptive if the product contains another substance posing a similar environmental risk, if the substance was never associated with the product category, or if trace amounts remain above background levels.",
+      "claim_types": ["C2_material", "C1_generic"]
+    },
+    {
+      "rule_code": "US-FTC-260.10",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.10",
+      "title": "Non-toxic claims",
+      "body": "A non-toxic claim likely conveys that the product is non-toxic for both humans and the environment and requires competent and reliable scientific evidence for both.",
+      "claim_types": ["C1_generic", "C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-260.12(a)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.12(a)-(b)",
+      "title": "Recyclable claims and availability of facilities",
+      "body": "A product should not be marketed as recyclable unless it can be collected, separated or recovered from the waste stream through an established recycling program. Unqualified claims are appropriate only when facilities are available to a substantial majority, about 60 percent, of consumers or communities where the item is sold; otherwise the claim must be qualified.",
+      "claim_types": ["C5_end_of_life"]
+    },
+    {
+      "rule_code": "US-FTC-260.12(d)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.12(d)",
+      "title": "Components that limit recyclability",
+      "body": "If any component, such as a fibre blend, coating or trim, significantly limits the ability to recycle the item, an unqualified recyclable claim is deceptive.",
+      "claim_types": ["C5_end_of_life"]
+    },
+    {
+      "rule_code": "US-FTC-260.13(a)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.13(a)-(b)",
+      "title": "Recycled content claims",
+      "body": "Recycled content claims may only be made for materials recovered or diverted from the waste stream during manufacturing (pre-consumer) or after consumer use (post-consumer), and marketers should be able to substantiate that the material was diverted from the waste stream.",
+      "claim_types": ["C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-260.13(c)",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.13(c)",
+      "title": "Partially recycled content must be qualified",
+      "body": "Products made partly from recycled material should qualify the claim to avoid deception about the amount, by weight, of recycled content, for example stating the percentage of recycled fibre in the finished product.",
+      "claim_types": ["C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-260.15",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.15",
+      "title": "Renewable energy claims",
+      "body": "Claims that a product is made with renewable energy should not be made unqualified unless all or virtually all significant manufacturing processes are powered by renewable energy or matched by renewable energy certificates; otherwise the share should be specified.",
+      "claim_types": ["C4_climate"]
+    },
+    {
+      "rule_code": "US-FTC-260.16",
+      "source": "US_FTC_GREEN_GUIDES", "jurisdiction": "US", "effective_from": "2012-10-11",
+      "article_ref": "16 CFR 260.16",
+      "title": "Renewable materials claims",
+      "body": "Unqualified renewable materials claims may be read as implying recycled content or other benefits. Marketers should specify the material, how it is sourced and why it is renewable, and qualify the claim if the item is not made entirely of renewable materials.",
+      "claim_types": ["C2_material"]
+    },
+
+    {
+      "rule_code": "US-FTC-303.6",
+      "source": "US_FTC_TEXTILE", "jurisdiction": "US",
+      "article_ref": "16 CFR 303.6",
+      "title": "Generic names of fibers must be used",
+      "body": "Each constituent fiber of a textile product must be identified by its generic name as defined in the Rules, or by the common name for natural fibers, when fiber content is disclosed on labels or in advertising.",
+      "claim_types": ["C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-303.7",
+      "source": "US_FTC_TEXTILE", "jurisdiction": "US",
+      "article_ref": "16 CFR 303.7",
+      "title": "Generic names and definitions for manufactured fibers",
+      "body": "Manufactured fibers must be described using the generic names defined in the Rules, or equivalent ISO 2076 names. Regenerated cellulose fibers such as viscose, modal and lyocell are subcategories of rayon and must not be described only by the plant source.",
+      "claim_types": ["C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-303.7-BAMBOO",
+      "source": "US_FTC_TEXTILE", "jurisdiction": "US",
+      "article_ref": "16 CFR 303.7 as applied by FTC enforcement on bamboo textiles",
+      "title": "Rayon made from bamboo must not be called bamboo",
+      "body": "Textiles made from regenerated cellulose derived from bamboo must be labeled and advertised as rayon or viscose, for example rayon made from bamboo, not as bamboo fabric. Implying that such products retain environmental properties of the bamboo plant is likely deceptive, because the chemical process removes them.",
+      "claim_types": ["C2_material", "C1_generic"]
+    },
+    {
+      "rule_code": "US-FTC-303.3",
+      "source": "US_FTC_TEXTILE", "jurisdiction": "US",
+      "article_ref": "16 CFR 303.3",
+      "title": "Fibers present in amounts under 5 percent",
+      "body": "Fibers present at less than 5 percent of total fiber weight may be designated as other fiber or other fibers unless they have a clearly established functional significance, in which case they must be named with their percentage.",
+      "claim_types": ["C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-303.16",
+      "source": "US_FTC_TEXTILE", "jurisdiction": "US",
+      "article_ref": "16 CFR 303.16",
+      "title": "Fiber content disclosure by weight and predominance",
+      "body": "Required labels must list the generic names of constituent fibers with their percentage of total fiber weight, in order of predominance by weight.",
+      "claim_types": ["C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-303.41",
+      "source": "US_FTC_TEXTILE", "jurisdiction": "US",
+      "article_ref": "16 CFR 303.41-303.42",
+      "title": "Fiber names and trademarks in advertising",
+      "body": "When advertising mentions fibers or uses a fiber trademark, the generic names of the fibers must appear in immediate conjunction and with equal prominence, and fiber content information must be presented consistently with labeling requirements, including in online advertising.",
+      "claim_types": ["C2_material"]
+    },
+    {
+      "rule_code": "US-FTC-303.43",
+      "source": "US_FTC_TEXTILE", "jurisdiction": "US",
+      "article_ref": "16 CFR 303.43",
+      "title": "Fiber content tolerances",
+      "body": "Stated fiber percentages may deviate from actual content only within a limited tolerance of about three percent of total fiber weight, and deviations within tolerance must not be the result of intentional misrepresentation. This tolerance is a useful reference for the attribute-consistency threshold tau.",
+      "claim_types": ["C2_material"]
+    }
+  ]
+}

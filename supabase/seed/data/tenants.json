@@ -1,0 +1,68 @@
+{
+  "_note": "Tenant, người bán và hồ sơ chứng nhận DEMO. Tất cả tên đơn vị là hư cấu; số giấy phép có tiền tố DEMO- và KHÔNG tương ứng với chứng nhận thật nào.",
+  "tenants": [
+    {
+      "key": "marketplace",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Demo Marketplace (VN Fashion Hub)",
+      "type": "marketplace",
+      "settings": { "tau": 3, "costRatio": 5, "lambda": 0.05, "topK": 5, "isDemo": true }
+    },
+    {
+      "key": "brand",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Demo Brand (Lumi Threads)",
+      "type": "brand",
+      "settings": { "tau": 3, "costRatio": 5, "lambda": 0.05, "topK": 5, "isDemo": true }
+    },
+    {
+      "key": "regulator",
+      "id": "00000000-0000-4000-8000-000000000003",
+      "name": "Demo Regulator / NGO Watch",
+      "type": "regulator",
+      "settings": { "tau": 3, "costRatio": 10, "lambda": 0.1, "topK": 5, "isDemo": true }
+    }
+  ],
+  "sellers": [
+    { "tenant": "marketplace", "external_id": "S-LUMI", "name": "Lumi Threads Official", "annual_turnover": 48000000, "currency": "EUR" },
+    { "tenant": "marketplace", "external_id": "S-VERDE", "name": "Verde Mode Store", "annual_turnover": 12500000, "currency": "EUR" },
+    { "tenant": "marketplace", "external_id": "S-NOVA", "name": "Nova Basics", "annual_turnover": null, "currency": "EUR" },
+    { "tenant": "marketplace", "external_id": "S-SAIGON", "name": "Saigon Loom", "annual_turnover": 3200000, "currency": "EUR" },
+    { "tenant": "marketplace", "external_id": "S-KITE", "name": "Urban Kite Apparel", "annual_turnover": null, "currency": "EUR" },
+    { "tenant": "marketplace", "external_id": "S-PURE", "name": "PureLeaf Kids", "annual_turnover": 7800000, "currency": "EUR" },
+    { "tenant": "brand", "external_id": "S-LUMI", "name": "Lumi Threads (own store)", "annual_turnover": 48000000, "currency": "EUR" },
+    { "tenant": "regulator", "external_id": "S-MONITOR", "name": "Monitored sample sellers", "annual_turnover": null, "currency": "EUR" }
+  ],
+  "certifications": [
+    { "scheme": "GOTS", "license_no": "DEMO-GOTS-0001", "holder_name": "Lumi Threads Manufacturing Co. (demo)", "scope": "Knitted apparel, organic cotton", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2027-12-31" },
+    { "scheme": "GOTS", "license_no": "DEMO-GOTS-0002", "holder_name": "Saigon Loom Textiles JSC (demo)", "scope": "Woven fabrics", "status": "valid", "valid_from": "2025-06-01", "valid_to": "2027-05-31" },
+    { "scheme": "GOTS", "license_no": "DEMO-GOTS-0003", "holder_name": "Verde Mode Sourcing Ltd (demo)", "scope": "Basics, T-shirts", "status": "expired", "valid_from": "2023-01-01", "valid_to": "2024-12-31" },
+    { "scheme": "GOTS", "license_no": "DEMO-GOTS-0004", "holder_name": "PureLeaf Kids Garment Co. (demo)", "scope": "Babywear", "status": "valid", "valid_from": "2026-03-01", "valid_to": "2028-02-28" },
+    { "scheme": "GOTS", "license_no": "DEMO-GOTS-0005", "holder_name": "Nova Basics Trading (demo)", "scope": "Underwear", "status": "withdrawn", "valid_from": "2024-01-01", "valid_to": "2026-12-31" },
+    { "scheme": "OCS", "license_no": "DEMO-OCS-0101", "holder_name": "Verde Mode Sourcing Ltd (demo)", "scope": "OCS Blended, cotton", "status": "valid", "valid_from": "2026-02-01", "valid_to": "2027-01-31" },
+    { "scheme": "OCS", "license_no": "DEMO-OCS-0102", "holder_name": "Urban Kite Apparel (demo)", "scope": "OCS 100, denim", "status": "suspended", "valid_from": "2025-04-01", "valid_to": "2026-03-31" },
+    { "scheme": "GRS", "license_no": "DEMO-GRS-0201", "holder_name": "Lumi Threads Manufacturing Co. (demo)", "scope": "Recycled polyester outerwear", "status": "valid", "valid_from": "2026-01-15", "valid_to": "2027-01-14" },
+    { "scheme": "GRS", "license_no": "DEMO-GRS-0202", "holder_name": "Urban Kite Apparel (demo)", "scope": "Recycled nylon swimwear", "status": "valid", "valid_from": "2025-09-01", "valid_to": "2026-08-31" },
+    { "scheme": "GRS", "license_no": "DEMO-GRS-0203", "holder_name": "Nova Basics Trading (demo)", "scope": "Recycled polyester activewear", "status": "expired", "valid_from": "2023-05-01", "valid_to": "2024-04-30" },
+    { "scheme": "RCS", "license_no": "DEMO-RCS-0301", "holder_name": "Verde Mode Sourcing Ltd (demo)", "scope": "RCS Blended, polyester", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2026-12-31" },
+    { "scheme": "RCS", "license_no": "DEMO-RCS-0302", "holder_name": "Saigon Loom Textiles JSC (demo)", "scope": "RCS 100, cotton", "status": "valid", "valid_from": "2025-11-01", "valid_to": "2026-10-31" },
+    { "scheme": "RWS", "license_no": "DEMO-RWS-0401", "holder_name": "Lumi Threads Manufacturing Co. (demo)", "scope": "Knitwear wool", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2027-12-31" },
+    { "scheme": "RDS", "license_no": "DEMO-RDS-0501", "holder_name": "Urban Kite Apparel (demo)", "scope": "Down jackets", "status": "valid", "valid_from": "2025-10-01", "valid_to": "2026-09-30" },
+    { "scheme": "OEKO_TEX_100", "license_no": "DEMO-OTX-0601", "holder_name": "Nova Basics Trading (demo)", "scope": "Class II, cotton underwear", "status": "valid", "valid_from": "2026-04-01", "valid_to": "2027-03-31" },
+    { "scheme": "OEKO_TEX_100", "license_no": "DEMO-OTX-0602", "holder_name": "PureLeaf Kids Garment Co. (demo)", "scope": "Class I, babywear", "status": "valid", "valid_from": "2026-02-01", "valid_to": "2027-01-31" },
+    { "scheme": "OEKO_TEX_100", "license_no": "DEMO-OTX-0603", "holder_name": "Verde Mode Sourcing Ltd (demo)", "scope": "Class II, viscose dresses", "status": "expired", "valid_from": "2024-02-01", "valid_to": "2025-01-31" },
+    { "scheme": "OEKO_TEX_MIG", "license_no": "DEMO-MIG-0701", "holder_name": "Saigon Loom Textiles JSC (demo)", "scope": "Woven shirts", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2026-12-31" },
+    { "scheme": "BLUESIGN", "license_no": "DEMO-BLU-0801", "holder_name": "Urban Kite Apparel (demo)", "scope": "Technical shells", "status": "valid", "valid_from": "2025-07-01", "valid_to": "2027-06-30" },
+    { "scheme": "EU_ECOLABEL", "license_no": "DEMO-ECO-0901", "holder_name": "Lumi Threads Manufacturing Co. (demo)", "scope": "Textile products, organic cotton tees", "status": "valid", "valid_from": "2026-03-01", "valid_to": "2029-02-28" },
+    { "scheme": "EU_ECOLABEL", "license_no": "DEMO-ECO-0902", "holder_name": "Nova Basics Trading (demo)", "scope": "Textile products", "status": "withdrawn", "valid_from": "2024-01-01", "valid_to": "2026-12-31" },
+    { "scheme": "C2C", "license_no": "DEMO-C2C-1001", "holder_name": "Lumi Threads Manufacturing Co. (demo)", "scope": "Mono-material cotton tee (Silver)", "status": "valid", "valid_from": "2025-12-01", "valid_to": "2027-11-30" },
+    { "scheme": "FSC", "license_no": "DEMO-FSC-1101", "holder_name": "Verde Mode Sourcing Ltd (demo)", "scope": "FSC-certified viscose supply chain", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2030-12-31" },
+    { "scheme": "FSC", "license_no": "DEMO-FSC-1102", "holder_name": "Nova Basics Trading (demo)", "scope": "Lyocell", "status": "suspended", "valid_from": "2025-01-01", "valid_to": "2029-12-31" },
+    { "scheme": "BETTER_COTTON", "license_no": "DEMO-BC-1201", "holder_name": "Saigon Loom Textiles JSC (demo)", "scope": "Member, mass balance sourcing", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2026-12-31" },
+    { "scheme": "BETTER_COTTON", "license_no": "DEMO-BC-1202", "holder_name": "Nova Basics Trading (demo)", "scope": "Member, mass balance sourcing", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2026-12-31" },
+    { "scheme": "FAIRTRADE_COTTON", "license_no": "DEMO-FT-1301", "holder_name": "PureLeaf Kids Garment Co. (demo)", "scope": "Cotton babywear", "status": "valid", "valid_from": "2025-08-01", "valid_to": "2027-07-31" },
+    { "scheme": "CLIMATE_PARTNER", "license_no": "DEMO-CP-1401", "holder_name": "Urban Kite Apparel (demo)", "scope": "Product carbon offsetting", "status": "valid", "valid_from": "2026-01-01", "valid_to": "2026-12-31" },
+    { "scheme": "CLIMATE_PARTNER", "license_no": "DEMO-CP-1402", "holder_name": "Verde Mode Sourcing Ltd (demo)", "scope": "Corporate carbon offsetting", "status": "expired", "valid_from": "2024-01-01", "valid_to": "2024-12-31" },
+    { "scheme": "GRS", "license_no": "DEMO-GRS-0204", "holder_name": "Saigon Loom Textiles JSC (demo)", "scope": "Recycled cotton blends", "status": "valid", "valid_from": "2026-05-01", "valid_to": "2027-04-30" }
+  ]
+}
