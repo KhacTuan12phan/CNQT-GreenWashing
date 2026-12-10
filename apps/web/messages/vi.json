@@ -43,14 +43,23 @@
   },
   "login": {
     "title": "Đăng nhập",
-    "subtitle": "Nhập email để nhận liên kết đăng nhập.",
+    "subtitle": "Nhập email để nhận mã xác thực.",
     "email": "Email",
     "submit": "Tiếp tục",
     "sending": "Đang gửi…",
     "sentTitle": "Kiểm tra email",
-    "sentDesc": "Đã gửi liên kết đăng nhập tới {email}.",
+    "sentDesc": "Đã gửi mã xác thực tới {email}.",
+    "verifyTitle": "Nhập mã xác thực",
+    "verifyDesc": "Đã gửi mã 6 chữ số tới {email}.",
+    "code": "Mã xác thực (6 chữ số)",
+    "verify": "Xác nhận",
+    "verifying": "Đang xác nhận…",
+    "invalidCode": "Vui lòng nhập đủ 6 chữ số",
+    "resend": "Gửi lại mã",
+    "resent": "Đã gửi lại mã mới.",
+    "changeEmail": "Đổi email",
     "invalidEmail": "Email không hợp lệ",
-    "callbackError": "Liên kết đã hết hạn hoặc không hợp lệ. Vui lòng thử lại."
+    "callbackError": "Phiên xác thực đã hết hạn hoặc không hợp lệ. Vui lòng thử lại."
   },
   "onboarding": {
     "title": "Tạo không gian làm việc",

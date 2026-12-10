@@ -43,14 +43,23 @@
   },
   "login": {
     "title": "Sign in",
-    "subtitle": "Enter your email to receive a sign-in link.",
+    "subtitle": "Enter your email to receive a verification code.",
     "email": "Email",
     "submit": "Continue",
     "sending": "Sending…",
     "sentTitle": "Check your email",
-    "sentDesc": "Sign-in link sent to {email}.",
+    "sentDesc": "Verification code sent to {email}.",
+    "verifyTitle": "Enter verification code",
+    "verifyDesc": "We sent a 6-digit code to {email}.",
+    "code": "6-digit code",
+    "verify": "Verify",
+    "verifying": "Verifying…",
+    "invalidCode": "Please enter the 6-digit code",
+    "resend": "Resend code",
+    "resent": "A new code has been sent.",
+    "changeEmail": "Change email",
     "invalidEmail": "Invalid email",
-    "callbackError": "The sign-in link is invalid or expired. Please try again."
+    "callbackError": "The sign-in session is invalid or expired. Please try again."
   },
   "onboarding": {
     "title": "Create workspace",
