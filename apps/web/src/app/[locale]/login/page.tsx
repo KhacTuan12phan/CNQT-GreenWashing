@@ -47,7 +47,7 @@ function LoginForm() {
     e.preventDefault();
     if (!sentTo) return;
     const token = code.replace(/\D/g, '');
-    if (token.length !== 6) return setError(t('invalidCode'));
+    if (token.length < 6) return setError(t('invalidCode'));
     setPending(true);
     setError(null);
     const { error: err } = await getSupabaseBrowser().auth.verifyOtp({
@@ -100,17 +100,17 @@ function LoginForm() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 autoFocus
-                maxLength={6}
+                maxLength={10}
                 value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder="000000"
-                className="text-center font-mono text-lg tracking-[0.4em]"
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                placeholder="12345678"
+                className="text-center font-mono text-lg tracking-[0.3em]"
                 required
               />
             </Field>
             {error && <p className="text-sm text-destructive">{error}</p>}
             {resent && <p className="text-xs text-muted-foreground">{t('resent')}</p>}
-            <Button type="submit" disabled={pending || code.length !== 6} className="w-full">
+            <Button type="submit" disabled={pending || code.length < 6} className="w-full">
               {pending && <Loader2Icon className="animate-spin" />}
               {pending ? t('verifying') : t('verify')}
             </Button>
