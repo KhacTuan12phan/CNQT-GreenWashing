@@ -1,21 +1,18 @@
 import type { ClaimType } from '@cnqt/shared';
 
-/**
- * Màu nhận diện theo loại claim — bảng categorical 6 slot theo thứ tự cố định (đã chạy validator:
- * CVD ΔE ≥ 11.8, normal ΔE ≥ 20.5). Một số màu < 3:1 so với nền trắng nên luôn đi kèm nhãn chữ (mã C1–C6).
- */
+/** Balanced Google-inspired semantic palette for claim categories */
 export const CLAIM_COLORS: Record<ClaimType, string> = {
-  C1_generic: '#257de0',
-  C2_material: '#f47230',
-  C3_certification: '#00b894',
-  C4_climate: '#f2a600',
-  C5_end_of_life: '#ee7fac',
-  C6_collection: '#008a17',
+  C1_generic: '#1a73e8',
+  C2_material: '#e37400',
+  C3_certification: '#188038',
+  C4_climate: '#007b83',
+  C5_end_of_life: '#9334e6',
+  C6_collection: '#d93025',
 };
 
-/** Mã ngắn hiển thị cạnh màu (để không phụ thuộc màu). */
+/** Short code displayed next to color indicator */
 export const claimCode = (t: ClaimType) => t.slice(0, 2);
 
-/** Màu cho thành phần sợi theo thứ tự xuất hiện của tên sợi (màu đi theo sợi, không theo thứ hạng). */
-export const FIBER_COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
-export const FIBER_OTHER = '#9c9c9c';
+/** Fiber chart palette */
+export const FIBER_COLORS = ['#1a73e8', '#188038', '#e37400', '#007b83', '#9334e6', '#d93025', '#5f6368', '#f9ab00'];
+export const FIBER_OTHER = '#bdc1c6';

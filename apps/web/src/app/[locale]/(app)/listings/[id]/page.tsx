@@ -6,7 +6,6 @@ import {
   ArrowLeftIcon,
   ClockIcon,
   ImagePlusIcon,
-  InfoIcon,
   Loader2Icon,
   RefreshCwIcon,
 } from 'lucide-react';
@@ -20,7 +19,7 @@ import { FiberChart } from '@/components/listing/fiber-chart';
 import { HighlightedText } from '@/components/listing/highlighted-text';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select } from '@/components/ui/form-controls';
 import { Table, TBody, TD, TH, THead, TR } from '@/components/ui/table';
 import { Link } from '@/i18n/navigation';
@@ -33,7 +32,6 @@ const WRITER = ['owner', 'admin', 'reviewer', 'analyst'];
 export default function ListingDetailPage() {
   const { id } = useParams<{ id: string }>();
   const t = useTranslations('listing');
-  const tc = useTranslations('common');
   const locale = useLocale();
   const me = useMe();
   const listing = useListing(id);
@@ -47,7 +45,7 @@ export default function ListingDetailPage() {
 
   return (
     <>
-      <Link href="/listings" className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <Link href="/listings" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" /> {t('back')}
       </Link>
       <PageHeader
@@ -73,12 +71,12 @@ export default function ListingDetailPage() {
         }
       />
 
-      <div className="mb-6 flex items-start gap-2 rounded-lg border bg-secondary/40 p-3 text-sm">
-        <InfoIcon className="mt-0.5 size-4 shrink-0 text-primary" />
-        <span>{tc('responsibleNote')}</span>
-      </div>
-
-      <AnalysisMeta d={d} locale={locale} />
+      {d.analyzedAt && (
+        <div className="mb-6 flex items-center gap-2 text-xs text-muted-foreground">
+          <ClockIcon className="size-3.5" />
+          <span>{t('analyzedAt', { time: formatDateTime(d.analyzedAt, locale) ?? '' })}</span>
+        </div>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0 space-y-6">
@@ -91,44 +89,7 @@ export default function ListingDetailPage() {
           <AssetsCard d={d} canWrite={canWrite} />
         </div>
       </div>
-
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        <Pending title={t('pending.verification')} desc={t('pending.verificationDesc')} phase={3} />
-        <Pending title={t('pending.risk')} desc={t('pending.riskDesc')} phase={4} />
-        <Pending title={t('pending.rewrite')} desc={t('pending.rewriteDesc')} phase={3} />
-      </div>
     </>
-  );
-}
-
-function AnalysisMeta({ d, locale }: { d: ListingDetail; locale: string }) {
-  const t = useTranslations('listing');
-  const a = d.analysis;
-  const fallbackKey = a.fallbackReason as 'no_api_key' | 'llm_error' | 'llm_refused' | 'llm_invalid_output' | null | undefined;
-  return (
-    <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-      {d.analyzedAt && (
-        <span className="inline-flex items-center gap-1.5">
-          <ClockIcon className="size-4" /> {t('analyzedAt', { time: formatDateTime(d.analyzedAt, locale) ?? '' })}
-        </span>
-      )}
-      {a.detector && (
-        <span>
-          {t('meta.detector')}: <span className="font-medium text-foreground">{t(`meta.detectors.${a.detector}`)}</span>
-        </span>
-      )}
-      {a.model && a.detector === 'llm' && (
-        <span>
-          {t('meta.model')}: <span className="font-mono text-xs text-foreground">{a.model}</span>
-        </span>
-      )}
-      {fallbackKey && (
-        <span>
-          {t('meta.fallback')}: <span className="text-foreground">{t(`meta.fallbacks.${fallbackKey}`)}</span>
-        </span>
-      )}
-      {!!a.droppedClaims && <span>{t('meta.dropped', { count: a.droppedClaims })}</span>}
-    </div>
   );
 }
 
@@ -149,11 +110,10 @@ function HighlightCard({ d }: { d: ListingDetail }) {
     <Card>
       <CardHeader>
         <CardTitle>{t('highlighted')}</CardTitle>
-        <CardDescription>{t('highlightedHelp')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <ClaimLegend />
-        <div className="space-y-3 border-t pt-4">
+        <div className="space-y-3 border-t border-border pt-4">
           <Row label={ts('title')}>
             <span className="font-medium">
               <HighlightedText text={d.title} claims={of('title')} />
@@ -179,7 +139,7 @@ function HighlightCard({ d }: { d: ListingDetail }) {
             <Row label={ts('badge')}>
               <div className="flex flex-wrap gap-2">
                 {d.badges.map((b, i) => (
-                  <span key={i} className="rounded-full border px-2.5 py-0.5">
+                  <span key={i} className="rounded-full border border-border px-2.5 py-0.5">
                     <HighlightedText text={b} claims={of('badge', i)} />
                   </span>
                 ))}
@@ -200,13 +160,11 @@ function HighlightCard({ d }: { d: ListingDetail }) {
 function ClaimsCard({ claims }: { claims: Claim[] }) {
   const t = useTranslations('listing');
   const ts = useTranslations('sources');
-  const tm = useTranslations('listing.meta.detectors');
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   return (
     <Card>
       <CardHeader>
         <CardTitle>{t('claims', { count: claims.length })}</CardTitle>
-        <CardDescription>{t('shareHelp')}</CardDescription>
       </CardHeader>
       <CardContent>
         {claims.length === 0 ? (
@@ -234,14 +192,9 @@ function ClaimsCard({ claims }: { claims: Claim[] }) {
                       <div className="font-medium">“{c.text}”</div>
                       <div className="mt-0.5 text-xs text-muted-foreground">
                         {ts(c.source)}
-                        {c.sourceIndex !== null ? ` #${c.sourceIndex + 1}` : ''} · {tm(c.detector)}
+                        {c.sourceIndex !== null ? ` #${c.sourceIndex + 1}` : ''}
                       </div>
                       {c.rationale && <div className="mt-1 text-xs text-muted-foreground">{c.rationale}</div>}
-                      {c.cues.length > 0 && (
-                        <div className="mt-1 text-xs text-muted-foreground">
-                          {t('cues')}: {c.cues.join(', ')}
-                        </div>
-                      )}
                     </TD>
                     <TD className="text-sm whitespace-nowrap">
                       {[c.targetFiber, c.targetQualifier ? t(`flags.${c.targetQualifier}`) : null].filter(Boolean).join(' · ') || '—'}
@@ -258,8 +211,8 @@ function ClaimsCard({ claims }: { claims: Claim[] }) {
                     </TD>
                     <TD>
                       <div className="flex items-center gap-2" title={pct(c.specificity)}>
-                        <div className="h-1.5 w-16 overflow-hidden rounded-full bg-muted">
-                          <div className="h-full rounded-full bg-foreground/60" style={{ width: pct(c.specificity) }} />
+                        <div className="h-1.5 w-16 overflow-hidden rounded-full bg-secondary">
+                          <div className="h-full rounded-full bg-foreground" style={{ width: pct(c.specificity) }} />
                         </div>
                         <span className="text-xs text-muted-foreground tabular-nums">{c.specificity.toFixed(2)}</span>
                       </div>
@@ -339,8 +292,8 @@ function FibersCard({ d }: { d: ListingDetail }) {
         {f.warnings.length > 0 && (
           <ul className="space-y-1.5">
             {f.warnings.map((w, i) => (
-              <li key={i} className="flex items-start gap-2 rounded-md bg-warning/10 p-2 text-xs">
-                <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
+              <li key={i} className="flex items-start gap-2 rounded-lg bg-warning/10 p-2.5 text-xs text-foreground">
+                <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0 text-warning" />
                 <span>{warn(w)}</span>
               </li>
             ))}
@@ -357,15 +310,14 @@ function CertificationsCard({ d }: { d: ListingDetail }) {
     <Card>
       <CardHeader>
         <CardTitle>{t('certifications')}</CardTitle>
-        <CardDescription>{t('certPending')}</CardDescription>
       </CardHeader>
       <CardContent>
         {d.certifications.length === 0 ? (
           <EmptyBlock>{t('certsEmpty')}</EmptyBlock>
         ) : (
-          <ul className="divide-y text-sm">
+          <ul className="divide-y divide-border text-sm">
             {d.certifications.map((c) => (
-              <li key={c.id} className="flex items-center justify-between gap-3 py-2">
+              <li key={c.id} className="flex items-center justify-between gap-3 py-2.5">
                 <div>
                   <div className="font-medium">{c.rawLabel}</div>
                   {c.licenseNo && <div className="font-mono text-xs text-muted-foreground">{c.licenseNo}</div>}
@@ -399,7 +351,7 @@ function AssetsCard({ d, canWrite }: { d: ListingDetail; canWrite: boolean }) {
           <div className="grid grid-cols-3 gap-2">
             {d.assets.map((a) => (
               <a key={a.id} href={a.url} target="_blank" rel="noreferrer" className="group block" title={t(`assetKinds.${a.kind}`)}>
-                <img src={a.url} alt={t(`assetKinds.${a.kind}`)} className="aspect-square w-full rounded-md border object-cover" />
+                <img src={a.url} alt={t(`assetKinds.${a.kind}`)} className="aspect-square w-full rounded-lg border border-border object-cover" />
                 <span className="mt-1 block text-[11px] text-muted-foreground">{t(`assetKinds.${a.kind}`)}</span>
               </a>
             ))}
@@ -430,21 +382,6 @@ function AssetsCard({ d, canWrite }: { d: ListingDetail; canWrite: boolean }) {
           </div>
         )}
       </CardContent>
-    </Card>
-  );
-}
-
-function Pending({ title, desc, phase }: { title: string; desc: string; phase: number }) {
-  const t = useTranslations('listing');
-  return (
-    <Card className="border-dashed bg-muted/30">
-      <CardHeader>
-        <div className="flex items-center justify-between gap-2">
-          <CardTitle className="text-base">{title}</CardTitle>
-          <Badge variant="muted">{t('pending.phase', { phase })}</Badge>
-        </div>
-        <CardDescription>{desc}</CardDescription>
-      </CardHeader>
     </Card>
   );
 }

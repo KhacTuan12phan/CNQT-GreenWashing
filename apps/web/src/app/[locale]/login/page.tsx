@@ -1,6 +1,6 @@
 'use client';
 
-import { Loader2Icon, MailCheckIcon, LeafIcon } from 'lucide-react';
+import { LeafIcon, Loader2Icon, MailCheckIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
@@ -38,18 +38,20 @@ function LoginForm() {
 
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader>
-        <div className="mb-2 flex items-center gap-2 text-primary">
-          <LeafIcon className="size-5" />
-          <span className="text-sm font-semibold">{tc('appName')}</span>
+      <CardHeader className="pb-5">
+        <div className="mb-3 flex items-center gap-2.5">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <LeafIcon className="size-4" />
+          </span>
+          <span className="text-sm font-semibold tracking-tight">{tc('appName')}</span>
         </div>
-        <CardTitle className="text-xl">{sentTo ? t('sentTitle') : t('title')}</CardTitle>
-        <CardDescription>{sentTo ? t('sentDesc', { email: sentTo }) : t('subtitle')}</CardDescription>
+        <CardTitle className="text-xl font-semibold">{sentTo ? t('sentTitle') : t('title')}</CardTitle>
+        {sentTo && <CardDescription>{t('sentDesc', { email: sentTo })}</CardDescription>}
       </CardHeader>
       <CardContent>
         {sentTo ? (
-          <div className="flex justify-center py-4 text-primary">
-            <MailCheckIcon className="size-10" />
+          <div className="flex justify-center py-6 text-foreground">
+            <MailCheckIcon className="size-10 stroke-[1.5]" />
           </div>
         ) : (
           <form onSubmit={onSubmit} className="grid gap-4" noValidate>
@@ -66,7 +68,7 @@ function LoginForm() {
               />
             </Field>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" disabled={pending}>
+            <Button type="submit" disabled={pending} className="w-full">
               {pending && <Loader2Icon className="animate-spin" />}
               {pending ? t('sending') : t('submit')}
             </Button>
@@ -78,14 +80,12 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
-  const tc = useTranslations('common');
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-gradient-to-b from-secondary/60 to-background p-6">
-      <LocaleSwitcher />
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-background p-6">
       <Suspense>
         <LoginForm />
       </Suspense>
-      <p className="max-w-sm text-center text-xs text-muted-foreground">{tc('responsibleNote')}</p>
+      <LocaleSwitcher />
     </main>
   );
 }

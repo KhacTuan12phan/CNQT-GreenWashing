@@ -25,7 +25,6 @@ export default function ListingsPage() {
   const [claimType, setClaimType] = useState<ClaimType | ''>('');
   const [offset, setOffset] = useState(0);
 
-  // Chờ người dùng gõ xong rồi mới truy vấn
   useEffect(() => {
     const h = setTimeout(() => {
       setQ(search.trim());
@@ -41,7 +40,6 @@ export default function ListingsPage() {
     <>
       <PageHeader
         title={t('title')}
-        description={t('description')}
         actions={
           <Button asChild size="sm">
             <Link href="/analyze">
@@ -51,10 +49,10 @@ export default function ListingsPage() {
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div className="mb-5 flex flex-wrap items-center gap-3">
         <div className="relative w-full max-w-sm">
-          <SearchIcon className="pointer-events-none absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
-          <Input className="pl-8" placeholder={t('search')} value={search} onChange={(e) => setSearch(e.target.value)} />
+          <SearchIcon className="pointer-events-none absolute top-3 left-3 size-4 text-muted-foreground" />
+          <Input className="pl-9" placeholder={t('search')} value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <Select
           className="w-56"
@@ -81,7 +79,7 @@ export default function ListingsPage() {
         <EmptyBlock>{t('empty')}</EmptyBlock>
       ) : (
         <>
-          <div className="rounded-lg border">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card">
             <Table>
               <THead>
                 <TR>
@@ -95,7 +93,7 @@ export default function ListingsPage() {
                 {data.items.map((l) => (
                   <TR key={l.id}>
                     <TD className="max-w-md">
-                      <Link href={`/listings/${l.id}`} className="font-medium hover:underline">
+                      <Link href={`/listings/${l.id}`} className="font-medium text-foreground hover:underline">
                         {l.title}
                       </Link>
                       <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
@@ -103,7 +101,7 @@ export default function ListingsPage() {
                         {l.isSynthetic && <Badge variant="muted">{t('synthetic')}</Badge>}
                       </div>
                     </TD>
-                    <TD className="text-sm">{l.brand ?? '—'}</TD>
+                    <TD className="text-sm text-muted-foreground">{l.brand ?? '—'}</TD>
                     <TD>
                       <div className="flex flex-wrap items-center gap-1">
                         {l.claimTypes.map((ct) => (
@@ -122,7 +120,7 @@ export default function ListingsPage() {
               </TBody>
             </Table>
           </div>
-          <div className="mt-3 flex items-center justify-between text-sm text-muted-foreground">
+          <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
             <span className="tabular-nums">
               {t('pageInfo', {
                 from: formatNumber(data.offset + 1, locale),

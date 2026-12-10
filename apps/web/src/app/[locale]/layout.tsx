@@ -9,7 +9,7 @@ import '../globals.css';
 
 export const metadata: Metadata = {
   title: 'CNQT Greenwashing',
-  description: 'Phát hiện, thẩm định và chấm điểm rủi ro tẩy xanh trên trang sản phẩm thời trang',
+  description: 'Greenwashing detection and verification platform',
 };
 
 export function generateStaticParams() {

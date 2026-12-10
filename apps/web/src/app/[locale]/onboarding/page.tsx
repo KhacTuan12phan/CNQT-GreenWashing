@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { LoadingBlock } from '@/components/common';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, Input, Label } from '@/components/ui/form-controls';
 import { useRouter } from '@/i18n/navigation';
 import { useMe, useOnboarding } from '@/lib/queries';
@@ -38,14 +38,13 @@ export default function OnboardingPage() {
   const done = () => router.replace('/dashboard');
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 p-6">
+    <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 bg-background p-6">
       <div className="flex justify-end">
         <LocaleSwitcher />
       </div>
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl">{t('title')}</CardTitle>
-          <CardDescription>{t('subtitle')}</CardDescription>
+          <CardTitle className="text-xl font-semibold">{t('title')}</CardTitle>
         </CardHeader>
         <CardContent>
           <form
@@ -76,8 +75,8 @@ export default function OnboardingPage() {
                     <label
                       key={tt}
                       className={cn(
-                        'cursor-pointer rounded-lg border p-3 text-sm transition-colors',
-                        type === tt ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'hover:bg-muted',
+                        'cursor-pointer rounded-xl border p-3.5 text-sm transition-colors',
+                        type === tt ? 'border-primary bg-secondary/70 ring-1 ring-primary' : 'border-border hover:bg-muted',
                       )}
                     >
                       <input
@@ -88,9 +87,8 @@ export default function OnboardingPage() {
                         onChange={() => setType(tt)}
                         className="sr-only"
                       />
-                      <Icon className="mb-2 size-5 text-primary" />
+                      <Icon className="mb-2 size-4 text-foreground" />
                       <div className="font-medium">{t(`types.${tt}`)}</div>
-                      <div className="mt-1 text-xs text-muted-foreground">{t(`typeDesc.${tt}`)}</div>
                     </label>
                   );
                 })}
@@ -103,9 +101,8 @@ export default function OnboardingPage() {
           </form>
 
           {me.data?.demoJoinAllowed && (
-            <div className="mt-6 border-t pt-6">
-              <p className="mb-1 text-sm font-medium">{t('joinDemo')}</p>
-              <p className="mb-3 text-xs text-muted-foreground">{t('joinDemoDesc')}</p>
+            <div className="mt-6 border-t border-border pt-5">
+              <p className="mb-3 text-sm font-medium">{t('joinDemo')}</p>
               <div className="flex flex-wrap gap-2">
                 {TENANT_TYPES.map((tt) => (
                   <Button

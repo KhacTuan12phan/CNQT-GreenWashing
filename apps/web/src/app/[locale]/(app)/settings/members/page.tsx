@@ -28,7 +28,7 @@ function InviteDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>
+        <Button size="sm">
           <UserPlusIcon /> {t('invite')}
         </Button>
       </DialogTrigger>
@@ -92,13 +92,13 @@ export default function MembersPage() {
 
   return (
     <>
-      <PageHeader title={t('title')} description={t('desc')} actions={<InviteDialog />} />
+      <PageHeader title={t('title')} actions={<InviteDialog />} />
       {members.isLoading ? (
         <LoadingBlock />
       ) : members.error ? (
         <ErrorBlock error={members.error} onRetry={() => members.refetch()} />
       ) : (
-        <Card>
+        <Card className="overflow-hidden">
           <CardContent className="p-0">
             <Table>
               <THead>

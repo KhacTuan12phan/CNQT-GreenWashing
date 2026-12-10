@@ -16,10 +16,10 @@ import { useApiErrorMessage } from '@/lib/use-api-error';
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+    <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>}
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </div>
@@ -29,7 +29,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
 export function LoadingBlock() {
   const t = useTranslations('common');
   return (
-    <div className="flex items-center gap-2 py-10 text-sm text-muted-foreground">
+    <div className="flex items-center gap-2 py-12 text-sm text-muted-foreground">
       <Loader2Icon className="size-4 animate-spin" /> {t('loading')}
     </div>
   );
@@ -39,7 +39,7 @@ export function ErrorBlock({ error, onRetry }: { error: unknown; onRetry?: () =>
   const msg = useApiErrorMessage();
   const t = useTranslations('common');
   return (
-    <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm">
+    <div className="rounded-xl border border-destructive/25 bg-destructive/5 p-5 text-sm">
       <p className="text-destructive">{msg(error)}</p>
       {onRetry && (
         <Button variant="outline" size="sm" className="mt-3" onClick={onRetry}>
@@ -51,7 +51,7 @@ export function ErrorBlock({ error, onRetry }: { error: unknown; onRetry?: () =>
 }
 
 export function EmptyBlock({ children }: { children: ReactNode }) {
-  return <div className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">{children}</div>;
+  return <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">{children}</div>;
 }
 
 export function CopyField({ value }: { value: string }) {
@@ -59,7 +59,7 @@ export function CopyField({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex items-center gap-2">
-      <code className="flex-1 break-all rounded-md bg-muted px-3 py-2 font-mono text-xs">{value}</code>
+      <code className="flex-1 break-all rounded-lg bg-muted px-3 py-2 font-mono text-xs">{value}</code>
       <Button
         type="button"
         variant="outline"

@@ -14,7 +14,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const [pending, start] = useTransition();
 
   return (
-    <div className={cn('inline-flex items-center rounded-md border p-0.5 text-xs', className)} aria-label={t('language')}>
+    <div className={cn('inline-flex items-center rounded-full border border-border bg-background p-0.5 text-xs', className)} aria-label={t('language')}>
       {routing.locales.map((l) => (
         <button
           key={l}
@@ -22,7 +22,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
           disabled={pending}
           onClick={() => start(() => router.replace(pathname, { locale: l }))}
           className={cn(
-            'rounded px-2 py-1 font-medium uppercase transition-colors',
+            'cursor-pointer rounded-full px-2.5 py-0.5 font-medium uppercase transition-colors',
             l === locale ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
           )}
         >

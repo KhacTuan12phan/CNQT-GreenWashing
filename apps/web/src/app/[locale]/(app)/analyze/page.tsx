@@ -1,14 +1,14 @@
 'use client';
 
 import type { ListingInput } from '@cnqt/shared';
-import { Loader2Icon, ShieldAlertIcon } from 'lucide-react';
+import { Loader2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/common';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldHelp, Input, Label, Textarea } from '@/components/ui/form-controls';
+import { Field, Input, Label, Textarea } from '@/components/ui/form-controls';
 import { useRouter } from '@/i18n/navigation';
 import { useListingMutations } from '@/lib/queries';
 import { useToastError } from '@/lib/use-api-error';
@@ -43,7 +43,6 @@ const EMPTY: FormState = {
   currency: 'EUR',
 };
 
-/** Ví dụ hư cấu (không phải dữ liệu thật) để thử nhanh. */
 const EXAMPLE: FormState = {
   title: 'Recycled Polyester Puffer Jacket – Eco Collection',
   description:
@@ -111,7 +110,6 @@ export default function AnalyzePage() {
     <>
       <PageHeader
         title={t('title')}
-        description={t('description')}
         actions={
           <>
             <Button type="button" variant="outline" size="sm" onClick={() => setForm(EXAMPLE)}>
@@ -123,11 +121,6 @@ export default function AnalyzePage() {
           </>
         }
       />
-
-      <div className="mb-6 flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
-        <ShieldAlertIcon className="mt-0.5 size-4 shrink-0" />
-        <span>{t('privacy')}</span>
-      </div>
 
       <form onSubmit={submit} className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Card>
@@ -146,24 +139,44 @@ export default function AnalyzePage() {
             <div className="grid gap-4 md:grid-cols-2">
               <Field>
                 <Label htmlFor="bullets">{t('fields.bullets')}</Label>
-                <Textarea id="bullets" rows={4} value={form.bullets} onChange={set('bullets')} />
-                <FieldHelp>{t('fields.bulletsHelp')}</FieldHelp>
+                <Textarea
+                  id="bullets"
+                  rows={4}
+                  placeholder={t('fields.bulletsHelp')}
+                  value={form.bullets}
+                  onChange={set('bullets')}
+                />
               </Field>
               <Field>
                 <Label htmlFor="badges">{t('fields.badges')}</Label>
-                <Textarea id="badges" rows={4} value={form.badges} onChange={set('badges')} />
-                <FieldHelp>{t('fields.badgesHelp')}</FieldHelp>
+                <Textarea
+                  id="badges"
+                  rows={4}
+                  placeholder={t('fields.badgesHelp')}
+                  value={form.badges}
+                  onChange={set('badges')}
+                />
               </Field>
             </div>
             <Field>
               <Label htmlFor="composition">{t('fields.composition')}</Label>
-              <Input id="composition" maxLength={1000} value={form.composition} onChange={set('composition')} />
-              <FieldHelp>{t('fields.compositionHelp')}</FieldHelp>
+              <Input
+                id="composition"
+                maxLength={1000}
+                placeholder={t('fields.compositionHelp')}
+                value={form.composition}
+                onChange={set('composition')}
+              />
             </Field>
             <Field>
               <Label htmlFor="certifications">{t('fields.certifications')}</Label>
-              <Textarea id="certifications" rows={2} value={form.certifications} onChange={set('certifications')} />
-              <FieldHelp>{t('fields.certificationsHelp')}</FieldHelp>
+              <Textarea
+                id="certifications"
+                rows={2}
+                placeholder={t('fields.certificationsHelp')}
+                value={form.certifications}
+                onChange={set('certifications')}
+              />
             </Field>
           </CardContent>
         </Card>
@@ -177,7 +190,6 @@ export default function AnalyzePage() {
               <Field>
                 <Label htmlFor="externalId">{t('fields.externalId')}</Label>
                 <Input id="externalId" maxLength={120} value={form.externalId} onChange={set('externalId')} />
-                <FieldHelp>{t('fields.externalIdHelp')}</FieldHelp>
               </Field>
               <Field>
                 <Label htmlFor="sellerExternalId">{t('fields.sellerExternalId')}</Label>
@@ -203,7 +215,7 @@ export default function AnalyzePage() {
               </div>
             </CardContent>
           </Card>
-          <Button type="submit" className="w-full" disabled={analyze.isPending || form.title.trim() === ''}>
+          <Button type="submit" size="lg" className="w-full" disabled={analyze.isPending || form.title.trim() === ''}>
             {analyze.isPending && <Loader2Icon className="size-4 animate-spin" />}
             {analyze.isPending ? t('submitting') : t('submit')}
           </Button>

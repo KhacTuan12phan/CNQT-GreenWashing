@@ -2,77 +2,39 @@
 
 import type { Me } from '@cnqt/shared';
 import {
-  BarChart3Icon,
-  BookOpenIcon,
-  ClipboardCheckIcon,
-  FileSpreadsheetIcon,
-  GaugeIcon,
-  KeyRoundIcon,
   LayoutDashboardIcon,
   LeafIcon,
   ListChecksIcon,
   LogOutIcon,
-  ScaleIcon,
   ScanSearchIcon,
   SettingsIcon,
   UsersIcon,
-  WebhookIcon,
   type LucideIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
-import { publicEnv } from '@/lib/env';
 import { getSupabaseBrowser } from '@/lib/supabase/client';
 import { cn } from '@/lib/utils';
 import { LocaleSwitcher } from './locale-switcher';
-import { Badge } from './ui/badge';
 
-type NavKey =
-  | 'dashboard'
-  | 'analyze'
-  | 'listings'
-  | 'batch'
-  | 'review'
-  | 'financial'
-  | 'rules'
-  | 'metrics'
-  | 'apiKeys'
-  | 'webhooks'
-  | 'members'
-  | 'tenant';
+type NavKey = 'dashboard' | 'analyze' | 'listings' | 'members' | 'tenant';
 
 interface NavItem {
   key: NavKey;
   href: string;
   icon: LucideIcon;
-  /** Giai đoạn sẽ triển khai; có giá trị = chưa dùng được */
-  phase?: number;
   adminOnly?: boolean;
 }
 
-const SECTIONS: { title: 'overview' | 'workspace' | 'settings'; items: NavItem[] }[] = [
-  { title: 'overview', items: [{ key: 'dashboard', href: '/dashboard', icon: LayoutDashboardIcon }] },
-  {
-    title: 'workspace',
-    items: [
-      { key: 'analyze', href: '/analyze', icon: ScanSearchIcon },
-      { key: 'listings', href: '/listings', icon: ListChecksIcon },
-      { key: 'batch', href: '/batch', icon: FileSpreadsheetIcon, phase: 5 },
-      { key: 'review', href: '/review', icon: ClipboardCheckIcon, phase: 5 },
-      { key: 'financial', href: '/financial', icon: BarChart3Icon, phase: 6 },
-      { key: 'rules', href: '/rules', icon: ScaleIcon, phase: 3 },
-      { key: 'metrics', href: '/metrics', icon: GaugeIcon, phase: 7 },
-    ],
-  },
-  {
-    title: 'settings',
-    items: [
-      { key: 'apiKeys', href: '/settings/api-keys', icon: KeyRoundIcon, adminOnly: true },
-      { key: 'webhooks', href: '/settings/webhooks', icon: WebhookIcon, adminOnly: true },
-      { key: 'members', href: '/settings/members', icon: UsersIcon, adminOnly: true },
-      { key: 'tenant', href: '/settings/tenant', icon: SettingsIcon, adminOnly: true },
-    ],
-  },
+const PRIMARY_ITEMS: NavItem[] = [
+  { key: 'dashboard', href: '/dashboard', icon: LayoutDashboardIcon },
+  { key: 'analyze', href: '/analyze', icon: ScanSearchIcon },
+  { key: 'listings', href: '/listings', icon: ListChecksIcon },
+];
+
+const SETTINGS_ITEMS: NavItem[] = [
+  { key: 'members', href: '/settings/members', icon: UsersIcon, adminOnly: true },
+  { key: 'tenant', href: '/settings/tenant', icon: SettingsIcon, adminOnly: true },
 ];
 
 export function AppSidebar({ me }: { me: Me }) {
@@ -81,83 +43,68 @@ export function AppSidebar({ me }: { me: Me }) {
   const pathname = usePathname();
   const router = useRouter();
   const isAdmin = me.user.role === 'owner' || me.user.role === 'admin';
+  const settings = SETTINGS_ITEMS.filter((i) => !i.adminOnly || isAdmin);
 
   async function signOut() {
     await getSupabaseBrowser().auth.signOut();
     router.replace('/login');
   }
 
+  const renderItem = (item: NavItem) => {
+    const active = pathname === item.href || pathname.startsWith(item.href + '/');
+    const Icon = item.icon;
+    return (
+      <li key={item.key}>
+        <Link
+          href={item.href}
+          className={cn(
+            'flex items-center gap-3 rounded-full px-3.5 py-2 text-sm transition-colors',
+            active
+              ? 'bg-primary font-medium text-primary-foreground'
+              : 'text-foreground/75 hover:bg-black/[0.05] hover:text-foreground dark:hover:bg-white/[0.06]',
+          )}
+        >
+          <Icon className="size-4 shrink-0" />
+          <span className="truncate">{t(item.key)}</span>
+        </Link>
+      </li>
+    );
+  };
+
   return (
-    <aside className="flex w-64 shrink-0 flex-col border-r bg-sidebar">
-      <div className="flex items-center gap-2 px-5 py-4">
-        <LeafIcon className="size-5 text-primary" />
-        <span className="text-sm font-semibold">{tc('appName')}</span>
-      </div>
-      <div className="px-5 pb-3 text-xs text-muted-foreground">
-        <div className="truncate font-medium text-foreground">{me.tenant?.name}</div>
-        <div className="truncate">{me.user.email}</div>
+    <aside className="flex w-60 shrink-0 flex-col border-r border-border bg-sidebar">
+      <div className="flex items-center gap-2.5 px-5 pt-5 pb-4">
+        <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <LeafIcon className="size-4" />
+        </span>
+        <span className="text-sm font-semibold tracking-tight">{tc('appName')}</span>
       </div>
 
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-2">
-        {SECTIONS.map((section) => {
-          const items = section.items.filter((i) => !i.adminOnly || isAdmin);
-          if (items.length === 0) return null;
-          return (
-            <div key={section.title}>
-              <div className="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-                {t(section.title)}
-              </div>
-              <ul className="space-y-0.5">
-                {items.map((item) => {
-                  const active = pathname === item.href || pathname.startsWith(item.href + '/');
-                  const Icon = item.icon;
-                  const content = (
-                    <>
-                      <Icon className="size-4" />
-                      <span className="flex-1 truncate">{t(item.key)}</span>
-                      {item.phase && <Badge variant="muted">{t('comingIn', { phase: item.phase })}</Badge>}
-                    </>
-                  );
-                  const cls = cn(
-                    'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm',
-                    active ? 'bg-primary/10 font-medium text-primary' : 'text-foreground/80',
-                    item.phase ? 'cursor-not-allowed opacity-60' : 'hover:bg-accent',
-                  );
-                  return (
-                    <li key={item.key}>
-                      {item.phase ? (
-                        <span className={cls} aria-disabled>
-                          {content}
-                        </span>
-                      ) : (
-                        <Link href={item.href} className={cls}>
-                          {content}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+      <div className="mx-3 mb-4 rounded-xl border border-border/80 bg-background px-3.5 py-2.5">
+        <div className="truncate text-xs font-medium text-foreground">{me.tenant?.name}</div>
+        <div className="truncate text-[11px] text-muted-foreground">{me.user.email}</div>
+      </div>
+
+      <nav className="flex-1 space-y-6 overflow-y-auto px-3">
+        <ul className="space-y-1">{PRIMARY_ITEMS.map(renderItem)}</ul>
+
+        {settings.length > 0 && (
+          <div>
+            <div className="px-3.5 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              {t('settings')}
             </div>
-          );
-        })}
+            <ul className="space-y-1">{settings.map(renderItem)}</ul>
+          </div>
+        )}
       </nav>
 
-      <div className="space-y-2 border-t p-3">
-        <a
-          href={`${publicEnv.apiUrl}/docs`}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-foreground/80 hover:bg-accent"
-        >
-          <BookOpenIcon className="size-4" /> {t('apiDocs')}
-        </a>
-        <div className="flex items-center justify-between px-2">
+      <div className="border-t border-border p-4">
+        <div className="flex items-center justify-between">
           <LocaleSwitcher />
           <button
             type="button"
             onClick={signOut}
-            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <LogOutIcon className="size-3.5" /> {tc('signOut')}
           </button>

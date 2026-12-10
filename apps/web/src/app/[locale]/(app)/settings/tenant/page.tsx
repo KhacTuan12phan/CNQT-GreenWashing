@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { LoadingBlock, PageHeader } from '@/components/common';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Field, FieldHelp, Input, Label } from '@/components/ui/form-controls';
+import { Field, Input, Label } from '@/components/ui/form-controls';
 import { useMe, useUpdateTenant } from '@/lib/queries';
 import { useToastError } from '@/lib/use-api-error';
 
@@ -38,9 +38,9 @@ export default function TenantSettingsPage() {
 
   return (
     <>
-      <PageHeader title={t('title')} description={t('desc')} />
-      <Card className="max-w-2xl">
-        <CardContent className="pt-5">
+      <PageHeader title={t('title')} />
+      <Card className="max-w-xl">
+        <CardContent className="pt-6">
           <form
             className="grid gap-5"
             onSubmit={(e) => {
@@ -58,26 +58,24 @@ export default function TenantSettingsPage() {
               <Label htmlFor="s-name">{t('name')}</Label>
               <Input id="s-name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} minLength={2} required />
             </Field>
-            <Field>
-              <Label htmlFor="s-tau">{t('tau')}</Label>
-              <Input id="s-tau" type="number" step="0.5" min={0} max={100} {...num('tau')} />
-              <FieldHelp>{t('tauHelp')}</FieldHelp>
-            </Field>
-            <Field>
-              <Label htmlFor="s-cr">{t('costRatio')}</Label>
-              <Input id="s-cr" type="number" step="0.5" min={0.1} {...num('costRatio')} />
-              <FieldHelp>{t('costRatioHelp')}</FieldHelp>
-            </Field>
-            <Field>
-              <Label htmlFor="s-l">{t('lambda')}</Label>
-              <Input id="s-l" type="number" step="0.01" min={0} max={1} {...num('lambda')} />
-              <FieldHelp>{t('lambdaHelp')}</FieldHelp>
-            </Field>
-            <Field>
-              <Label htmlFor="s-k">{t('topK')}</Label>
-              <Input id="s-k" type="number" min={1} max={20} {...num('topK')} />
-              <FieldHelp>{t('topKHelp')}</FieldHelp>
-            </Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field>
+                <Label htmlFor="s-tau">{t('tau')}</Label>
+                <Input id="s-tau" type="number" step="0.5" min={0} max={100} {...num('tau')} />
+              </Field>
+              <Field>
+                <Label htmlFor="s-cr">{t('costRatio')}</Label>
+                <Input id="s-cr" type="number" step="0.5" min={0.1} {...num('costRatio')} />
+              </Field>
+              <Field>
+                <Label htmlFor="s-l">{t('lambda')}</Label>
+                <Input id="s-l" type="number" step="0.01" min={0} max={1} {...num('lambda')} />
+              </Field>
+              <Field>
+                <Label htmlFor="s-k">{t('topK')}</Label>
+                <Input id="s-k" type="number" min={1} max={20} {...num('topK')} />
+              </Field>
+            </div>
             <div>
               <Button type="submit" disabled={update.isPending}>
                 {update.isPending && <Loader2Icon className="animate-spin" />}
