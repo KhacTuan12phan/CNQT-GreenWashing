@@ -14,7 +14,7 @@ const LLM_SOURCES = ['title', 'description', 'bullet', 'badge'] as const;
 
 const nullable = (schema: Record<string, unknown>) => ({ anyOf: [schema, { type: 'null' }] });
 
-/** JSON Schema cho output_config.format (không dùng min/max — API không hỗ trợ; kiểm tra bằng zod phía server). */
+/** JSON Schema cho output_config.format (không dùng min/max - API không hỗ trợ; kiểm tra bằng zod phía server). */
 export const CLAIM_EXTRACTION_JSON_SCHEMA: Record<string, unknown> = {
   type: 'object',
   additionalProperties: false,
@@ -116,7 +116,7 @@ export function locateQuote(text: string, quote: string, taken: Set<string>): [n
     if (!needle) return null;
     let from = 0;
     let first: [number, number] | null = null;
-    for (;;) {
+    for (; ;) {
       const i = hay.indexOf(needle, from);
       if (i < 0) break;
       const span: [number, number] = [i, i + needle.length];

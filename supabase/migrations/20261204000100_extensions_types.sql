@@ -1,4 +1,4 @@
--- G1 · 0001 — Extensions, schema phụ trợ và kiểu enum
+-- G1 · 0001 - Extensions, schema phụ trợ và kiểu enum
 -- Giữ đồng bộ với packages/shared/src/enums.ts
 
 create extension if not exists vector with schema extensions;   -- pgvector

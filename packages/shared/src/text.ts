@@ -18,7 +18,7 @@ export function foldKeepLength(s: string): string {
   return out;
 }
 
-/** Fold + gộp khoảng trắng (không giữ độ dài) — dùng để so khớp từ điển. */
+/** Fold + gộp khoảng trắng (không giữ độ dài) - dùng để so khớp từ điển. */
 export function foldText(s: string): string {
   return foldKeepLength(s).replace(/\s+/g, ' ').trim();
 }

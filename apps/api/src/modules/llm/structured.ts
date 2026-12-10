@@ -5,7 +5,7 @@ import { computeCostUsd, type ModelPrice } from './pricing';
 
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 
-/** Bản ghi một lệnh gọi LLM — ghi vào bảng llm_calls (không lưu prompt thô, chỉ hash). */
+/** Bản ghi một lệnh gọi LLM - ghi vào bảng llm_calls (không lưu prompt thô, chỉ hash). */
 export interface LlmCallRecord {
   purpose: string;
   model: string;
@@ -109,10 +109,10 @@ export async function callStructured<T>(
     latencyMs: Math.round(performance.now() - started),
     costUsd: sawUsage
       ? computeCostUsd(
-          settings.model,
-          { inputTokens, outputTokens, cacheCreationInputTokens: cacheCreation, cacheReadInputTokens: cacheRead },
-          settings.priceOverride,
-        )
+        settings.model,
+        { inputTokens, outputTokens, cacheCreationInputTokens: cacheCreation, cacheReadInputTokens: cacheRead },
+        settings.priceOverride,
+      )
       : null,
     status,
     retries: Math.max(0, attempts - 1),

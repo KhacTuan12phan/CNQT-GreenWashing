@@ -1,4 +1,4 @@
--- G1 · 0004 — Tri thức dùng chung: bộ quy tắc pháp lý, hệ thống chứng nhận, hồ sơ chứng nhận
+-- G1 · 0004 - Tri thức dùng chung: bộ quy tắc pháp lý, hệ thống chứng nhận, hồ sơ chứng nhận
 -- Các bảng này dùng chung cho mọi tenant; chỉ platform admin được ghi (xem RLS).
 
 create table public.rules (

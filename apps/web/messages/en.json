@@ -335,7 +335,7 @@
       "sum_not_100": "Shares for {part} add up to {total}% (not 100%).",
       "missing_share": "No percentage for “{token}”.",
       "unknown_fiber": "Unrecognised fibre “{token}”.",
-      "bamboo_unqualified": "“{token}”: “bamboo” textiles are almost always regenerated viscose/rayon; the label should say so (e.g. “viscose from bamboo”) — FTC 16 CFR 303.7.",
+      "bamboo_unqualified": "“{token}”: “bamboo” textiles are almost always regenerated viscose/rayon; the label should say so (e.g. “viscose from bamboo”) - FTC 16 CFR 303.7.",
       "share_out_of_range": "Invalid percentage in “{token}”."
     },
     "certifications": "Certifications",

@@ -14,7 +14,7 @@
  *   - "bamboo lyocell" / "bamboo modal" → lyocell / modal, bambooMarketing = true
  *   - "mechanically processed bamboo" / "bamboo linen" → bamboo (sợi tự nhiên), bambooMarketing = false
  *
- * Hàm thuần, không I/O — dùng chung cho API, worker và test.
+ * Hàm thuần, không I/O - dùng chung cho API, worker và test.
  */
 import type { FiberFamily } from './enums';
 import { escapeRegExp as escapeRe, foldKeepLength, foldText, phraseRegExp as wordRe } from './text';
@@ -329,7 +329,7 @@ export function parseFiberComposition(raw: string | null | undefined): FiberPars
   for (const seg of splitParts(input)) {
     for (const token of tokenize(seg.text)) {
       const folded = foldText(token);
-      // bỏ các mảnh không chứa chữ cái (vd "100%")? — vẫn giữ nếu có %: sẽ thành unknown
+      // bỏ các mảnh không chứa chữ cái (vd "100%")? - vẫn giữ nếu có %: sẽ thành unknown
       if (!/[a-z]/.test(folded)) {
         if (SHARE_RE.test(token)) warnings.push({ code: 'unknown_fiber', token });
         continue;
@@ -398,9 +398,9 @@ export function mainPart(components: FiberComponent[]): FiberPart | null {
 }
 
 export interface StatedShareQuery {
-  /** Sợi đích (chuẩn hoá) — null nghĩa là mọi sợi. */
+  /** Sợi đích (chuẩn hoá) - null nghĩa là mọi sợi. */
   fiber?: string | null;
-  /** Thuộc tính đích: recycled / organic — null nghĩa là không lọc. */
+  /** Thuộc tính đích: recycled / organic - null nghĩa là không lọc. */
   qualifier?: 'recycled' | 'organic' | null;
 }
 

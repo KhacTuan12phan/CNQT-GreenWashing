@@ -1,4 +1,4 @@
--- G1 · 0002 — Tenant, người dùng, API key, webhook
+-- G1 · 0002 - Tenant, người dùng, API key, webhook
 
 create table public.tenants (
   id          uuid primary key default gen_random_uuid(),

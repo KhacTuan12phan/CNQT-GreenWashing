@@ -1,4 +1,4 @@
--- G2 · 0010 — Sửa current_tenant_id / current_user_id để role app_api không cần quyền trên schema auth
+-- G2 · 0010 - Sửa current_tenant_id / current_user_id để role app_api không cần quyền trên schema auth
 --
 -- Bản SQL ở 0008 bị planner inline vào policy RLS; khi inline, Postgres kiểm tra quyền trên mọi hàm
 -- trong biểu thức (kể cả auth.uid() ở nhánh CASE không bao giờ chạy) → app_api gặp

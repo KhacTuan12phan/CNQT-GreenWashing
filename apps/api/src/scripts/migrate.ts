@@ -1,7 +1,7 @@
 /**
  * Áp các file supabase/migrations/*.sql theo thứ tự tên, mỗi file một transaction.
  * Theo dõi phiên bản đã áp trong app.schema_migrations. Tương thích với cấu trúc thư mục của Supabase CLI,
- * nhưng KHÔNG dùng chung bảng theo dõi với `supabase db push` — chỉ chọn một trong hai cách.
+ * nhưng KHÔNG dùng chung bảng theo dõi với `supabase db push` - chỉ chọn một trong hai cách.
  *
  * Dùng: pnpm db:migrate           (áp các file chưa áp)
  *       pnpm db:migrate --status  (chỉ liệt kê)

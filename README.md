@@ -68,7 +68,7 @@ flowchart TD
 - **API key:** `cnqt_<test|live>_<prefix8>_<secret32>`, DB chỉ lưu SHA-256; hiển thị một lần. Có scope, giới hạn/phút, hạn mức/tháng, hết hạn, xoay key, thu hồi.
 - **Webhook:** secret mã hoá AES-256-GCM (`APP_ENCRYPTION_KEY`), ký `x-cnqt-signature: t=<unix>,v1=<HMAC-SHA256>`.
 - **Audit log:** bảng chỉ ghi thêm (trigger chặn UPDATE/DELETE), chuỗi băm theo tenant.
-- **Trích dẫn pháp lý ép ở tầng DB:** ràng buộc `legal_citation_in_retrieved` — kết luận nhánh pháp lý phải trích rule nằm trong tập đã truy xuất.
+- **Trích dẫn pháp lý ép ở tầng DB:** ràng buộc `legal_citation_in_retrieved` - kết luận nhánh pháp lý phải trích rule nằm trong tập đã truy xuất.
 
 ## Cấu trúc monorepo
 
@@ -94,7 +94,7 @@ supabase/
 
 1. Tạo project tại <https://supabase.com/dashboard> (gói Free là đủ cho dev).
 2. **Project Settings → API:** lấy Project URL, anon/publishable key, service_role/secret key, và JWT secret (nếu project còn dùng legacy JWT secret).
-3. **Connect → Connection string:** chọn **Session pooler** (cổng 5432, user `postgres.<project-ref>`), thay `[YOUR-PASSWORD]` bằng mật khẩu DB — **bỏ cả dấu `[ ]`** → `DATABASE_URL`. Không dùng *Direct* (`db.<ref>.supabase.co`) nếu mạng không có IPv6: host đó chỉ có IPv6, sẽ lỗi `ENOTFOUND`. *Transaction pooler* (6543) chưa được kiểm thử với script migrate/seed.
+3. **Connect → Connection string:** chọn **Session pooler** (cổng 5432, user `postgres.<project-ref>`), thay `[YOUR-PASSWORD]` bằng mật khẩu DB - **bỏ cả dấu `[ ]`** → `DATABASE_URL`. Không dùng *Direct* (`db.<ref>.supabase.co`) nếu mạng không có IPv6: host đó chỉ có IPv6, sẽ lỗi `ENOTFOUND`. *Transaction pooler* (6543) chưa được kiểm thử với script migrate/seed.
 4. **Authentication → URL Configuration:**
    - Site URL: `http://localhost:3000`
    - Redirect URLs: thêm `http://localhost:3000/auth/callback` (và URL production sau này).
@@ -158,7 +158,7 @@ Batch (`/listings/batch`, `GET /api/v1/jobs/:id`) bổ sung ở G5.
 ### 5. Kiểm thử
 
 ```bash
-pnpm test        # unit test (shared, api) — không cần DB
+pnpm test        # unit test (shared, api) - không cần DB
 pnpm typecheck
 pnpm lint
 ```
@@ -178,7 +178,7 @@ uvicorn app.main:app --reload --port 8000
 ### Docker Compose (tuỳ chọn)
 
 ```bash
-docker compose up --build    # api :4000, web :3000, ml :8000 — DB vẫn là Supabase cloud
+docker compose up --build    # api :4000, web :3000, ml :8000 - DB vẫn là Supabase cloud
 ```
 
 ## Biến môi trường
@@ -211,11 +211,11 @@ Xem chú thích đầy đủ trong [.env.example](.env.example).
 | ML | Railway / Render / Fly.io | Dockerfile `services/ml/Dockerfile`; đặt `ML_INTERNAL_TOKEN` ở cả API và ML |
 | DB/Auth/Storage | **Supabase** | chạy `pnpm db:migrate` với `DATABASE_URL` production trước khi deploy API |
 
-Khi chạy nhiều instance API, rate limit hiện lưu trong bộ nhớ tiến trình — cần chuyển sang store dùng chung (Postgres/Redis).
+Khi chạy nhiều instance API, rate limit hiện lưu trong bộ nhớ tiến trình - cần chuyển sang store dùng chung (Postgres/Redis).
 
-## Dữ liệu mẫu — lưu ý
+## Dữ liệu mẫu - lưu ý
 
 - **Bộ quy tắc** (`supabase/seed/data/rules.json`): 51 điều khoản từ EU Directive 2024/825 (sửa đổi UCPD), CMA Green Claims Code, FTC Green Guides (16 CFR 260) và FTC Textile Rules (16 CFR 303). Nội dung là **bản diễn giải** (`is_paraphrase = true`) kèm số điều khoản và link nguồn, **không phải trích nguyên văn**. Cần người có chuyên môn pháp lý đối chiếu trước khi dùng thực tế. Mở rộng lên ~120 điều khoản ở G3.
 - **Hồ sơ chứng nhận** là dữ liệu DEMO: đơn vị hư cấu, số giấy phép tiền tố `DEMO-`, không tương ứng chứng nhận thật nào.
-- **Sản phẩm demo** (50) được sinh tất định từ các mẫu tẩy xanh điển hình và mẫu mô tả trung thực, đánh dấu `is_synthetic = true`. Nhãn thật (`gt_label`) để trống — chỉ đến từ người rà soát hoặc dataset có nhãn.
+- **Sản phẩm demo** (50) được sinh tất định từ các mẫu tẩy xanh điển hình và mẫu mô tả trung thực, đánh dấu `is_synthetic = true`. Nhãn thật (`gt_label`) để trống - chỉ đến từ người rà soát hoặc dataset có nhãn.
 - Không có số liệu kết quả nào được hard-code: dashboard và các trang số liệu tính trực tiếp từ DB, hiển thị "Chưa có dữ liệu" khi trống.

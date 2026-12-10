@@ -84,7 +84,7 @@ describe('detectClaimsHeuristic', () => {
 
   it('reports spans that slice back to the claim text', () => {
     const inp = input({
-      title: 'Áo khoác polyester tái chế — bộ sưu tập bền vững',
+      title: 'Áo khoác polyester tái chế - bộ sưu tập bền vững',
       description: 'Stay warm while saving the planet. Made from recycled materials.',
       bullets: ['Eco-friendly fabric', 'Machine washable'],
       badges: ['♻ Recycled'],

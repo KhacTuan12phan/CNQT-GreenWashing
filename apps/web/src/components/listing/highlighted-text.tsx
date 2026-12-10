@@ -37,7 +37,7 @@ export function HighlightedText({ text, claims }: { text: string; claims: Claim[
               backgroundColor: `${CLAIM_COLORS[p.claim.type]}2e`,
               boxShadow: `inset 0 -2px 0 ${CLAIM_COLORS[p.claim.type]}`,
             }}
-            title={`${claimCode(p.claim.type)} · ${t(p.claim.type)}${p.claim.rationale ? ` — ${p.claim.rationale}` : ''}`}
+            title={`${claimCode(p.claim.type)} · ${t(p.claim.type)}${p.claim.rationale ? ` - ${p.claim.rationale}` : ''}`}
           >
             {p.text}
             <sup className="ml-0.5 text-[10px] font-semibold text-muted-foreground">{claimCode(p.claim.type)}</sup>

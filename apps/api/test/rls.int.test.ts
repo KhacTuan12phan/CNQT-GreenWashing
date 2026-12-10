@@ -1,5 +1,5 @@
 /**
- * Integration test RLS — chạy với DB Supabase thật đã migrate:
+ * Integration test RLS - chạy với DB Supabase thật đã migrate:
  *   TEST_DATABASE_URL=postgres://... pnpm --filter @cnqt/api test
  * Mọi thay đổi nằm trong một transaction và bị ROLLBACK ở cuối, không để lại dữ liệu.
  */

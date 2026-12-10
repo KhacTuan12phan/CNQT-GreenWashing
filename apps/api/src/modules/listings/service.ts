@@ -5,7 +5,7 @@ import type { AuditActor } from '../../lib/audit';
 import type { ClaimDetector } from '../claims/detector';
 import type { ListingStore } from './store';
 
-/** JSON với khoá sắp xếp ổn định — để băm đầu vào (phát hiện trùng lặp, tái lập). */
+/** JSON với khoá sắp xếp ổn định - để băm đầu vào (phát hiện trùng lặp, tái lập). */
 export function stableStringify(value: unknown): string {
   if (value === null || typeof value !== 'object') return JSON.stringify(value) ?? 'null';
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;

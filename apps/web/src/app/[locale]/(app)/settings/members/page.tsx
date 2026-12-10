@@ -116,7 +116,7 @@ export default function MembersPage() {
                   return (
                     <TR key={m.id}>
                       <TD>
-                        {m.email ?? '—'} {isMe && <Badge variant="muted">{t('you')}</Badge>}
+                        {m.email ?? '-'} {isMe && <Badge variant="muted">{t('you')}</Badge>}
                       </TD>
                       <TD>
                         <Select

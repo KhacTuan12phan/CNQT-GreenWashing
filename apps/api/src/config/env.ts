@@ -19,7 +19,7 @@ const envSchema = z.object({
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).default(10),
 
   SUPABASE_URL: z.url(),
-  /** Khoá service_role (hoặc secret key) — chỉ dùng phía server cho Auth admin (mời thành viên). */
+  /** Khoá service_role (hoặc secret key) - chỉ dùng phía server cho Auth admin (mời thành viên). */
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
   /** Legacy JWT secret (HS256). Để trống nếu project dùng JWT signing keys bất đối xứng (JWKS). */
   SUPABASE_JWT_SECRET: z.string().optional(),
@@ -27,7 +27,7 @@ const envSchema = z.object({
   /** Origin của web app, phân tách bằng dấu phẩy (CORS + link mời). */
   WEB_ORIGIN: z.string().default('http://localhost:3000'),
 
-  /** 32 byte mã hoá base64 — dùng AES-256-GCM cho secret webhook. Tạo bằng: openssl rand -base64 32 */
+  /** 32 byte mã hoá base64 - dùng AES-256-GCM cho secret webhook. Tạo bằng: openssl rand -base64 32 */
   APP_ENCRYPTION_KEY: z
     .string()
     .refine((s) => Buffer.from(s, 'base64').length === 32, 'APP_ENCRYPTION_KEY phải là 32 byte base64'),

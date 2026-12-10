@@ -1,5 +1,5 @@
 /**
- * Nạp dữ liệu mẫu (idempotent — chạy lại an toàn):
+ * Nạp dữ liệu mẫu (idempotent - chạy lại an toàn):
  *  - bộ quy tắc pháp lý (bản diễn giải), danh mục hệ thống chứng nhận, hồ sơ chứng nhận DEMO
  *  - 3 tenant demo (marketplace/brand/regulator), người bán, ~50 sản phẩm tổng hợp
  * Không tạo người dùng: người dùng đăng nhập bằng magic link rồi tự tạo tenant hoặc tham gia tenant demo.
@@ -67,7 +67,7 @@ async function main() {
   await client.connect();
   await client.query('begin');
   try {
-    // 1) Rules — cập nhật nội dung, giữ nguyên embedding nếu body không đổi
+    // 1) Rules - cập nhật nội dung, giữ nguyên embedding nếu body không đổi
     for (const r of rulesFile.rules) {
       await client.query(
         `insert into public.rules (rule_code, source, jurisdiction, article_ref, title, body, is_paraphrase,

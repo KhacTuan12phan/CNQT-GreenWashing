@@ -21,6 +21,6 @@ export function supabaseDir(): string {
   // src/scripts → ../../../../supabase ; dist → ../../../supabase
   const candidates = [path.resolve(here, '../../../../supabase'), path.resolve(here, '../../../supabase')];
   const found = candidates.find((c) => fs.existsSync(path.join(c, 'migrations')));
-  if (!found) throw new Error('Không tìm thấy thư mục supabase/ — đặt SUPABASE_DIR');
+  if (!found) throw new Error('Không tìm thấy thư mục supabase/ - đặt SUPABASE_DIR');
   return found;
 }

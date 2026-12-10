@@ -1,10 +1,10 @@
 """Dịch vụ ML nội bộ của CNQT_Greenwashing.
 
 G1 chỉ dựng khung và /health. Các endpoint dự kiến (Fastify gọi qua HTTP nội bộ):
-  G3: POST /embed            — sinh embedding 384 chiều cho rules / truy vấn
-      POST /retrieve/bm25    — BM25 trên tập rule
-  G4: POST /score            — XGBoost cost-sensitive + hiệu chỉnh xác suất + SHAP
-  G6: POST /finance/hedonic  — hồi quy hedonic, SE phân cụm theo thương hiệu
+  G3: POST /embed            - sinh embedding 384 chiều cho rules / truy vấn
+      POST /retrieve/bm25    - BM25 trên tập rule
+  G4: POST /score            - XGBoost cost-sensitive + hiệu chỉnh xác suất + SHAP
+  G6: POST /finance/hedonic  - hồi quy hedonic, SE phân cụm theo thương hiệu
 """
 
 from fastapi import Depends, FastAPI, Header, HTTPException

@@ -10,7 +10,7 @@ interface Stored {
   detail: ListingDetail;
 }
 
-/** ListingStore trong bộ nhớ — mô phỏng cách ly tenant như RLS để test tầng HTTP + pipeline. */
+/** ListingStore trong bộ nhớ - mô phỏng cách ly tenant như RLS để test tầng HTTP + pipeline. */
 export function memoryListingStore(opts: { quota?: Record<string, number> } = {}) {
   const listings = new Map<string, Stored>();
   const llmCalls: (LlmCallRecord & { id: string; tenantId: string })[] = [];

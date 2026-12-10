@@ -101,14 +101,14 @@ export default function ListingsPage() {
                         {l.isSynthetic && <Badge variant="muted">{t('synthetic')}</Badge>}
                       </div>
                     </TD>
-                    <TD className="text-sm text-muted-foreground">{l.brand ?? '—'}</TD>
+                    <TD className="text-sm text-muted-foreground">{l.brand ?? '-'}</TD>
                     <TD>
                       <div className="flex flex-wrap items-center gap-1">
                         {l.claimTypes.map((ct) => (
                           <ClaimTypeBadge key={ct} type={ct} compact />
                         ))}
                         <span className="ml-1 text-xs text-muted-foreground tabular-nums">
-                          {l.claimCount > 0 ? `(${formatNumber(l.claimCount, locale)})` : '—'}
+                          {l.claimCount > 0 ? `(${formatNumber(l.claimCount, locale)})` : '-'}
                         </span>
                       </div>
                     </TD>

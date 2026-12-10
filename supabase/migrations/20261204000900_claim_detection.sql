@@ -1,11 +1,11 @@
--- G2 · 0009 — Bổ sung cột cho phát hiện/phân loại claim và siêu dữ liệu phân tích
+-- G2 · 0009 - Bổ sung cột cho phát hiện/phân loại claim và siêu dữ liệu phân tích
 --
 -- claims:
 --   target_qualifier  thuộc tính môi trường được claim gắn cho sợi (recycled / organic), null nếu không có
 --   share_implied     true khi claim KHÔNG ghi % nhưng ngụ ý toàn bộ sản phẩm (vd "Recycled Polyester Jacket");
 --                     khi đó claimed_share_pct = 100 theo cách hiểu của người tiêu dùng (FTC 16 CFR 260.3(c), 260.13)
 --   cues              từ khoá/cụm từ đã kích hoạt phát hiện (giải thích được, phục vụ người rà soát)
---   rationale         lý do ngắn do bộ phát hiện đưa ra (LLM) — không phải kết luận pháp lý
+--   rationale         lý do ngắn do bộ phát hiện đưa ra (LLM) - không phải kết luận pháp lý
 --   llm_call_id       lệnh gọi LLM đã sinh ra claim (nếu có)
 -- listings:
 --   analysis_meta     bộ phát hiện đã dùng, model, lý do fallback, phiên bản parser, thời gian xử lý

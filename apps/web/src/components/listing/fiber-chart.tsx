@@ -10,7 +10,7 @@ type Component = FiberAnalysis['components'][number];
 /**
  * Cột ngang xếp chồng: mỗi hàng là một phần sản phẩm (vỏ/lót/… hoặc toàn sản phẩm), mỗi đoạn là một
  * thành phần (sợi + thuộc tính). Màu gán theo thứ tự xuất hiện của thành phần, cố định giữa các hàng.
- * Thành phần không ghi % không vẽ được — bảng bên dưới luôn liệt kê đầy đủ (table view).
+ * Thành phần không ghi % không vẽ được - bảng bên dưới luôn liệt kê đầy đủ (table view).
  */
 export function FiberChart({ fibers }: { fibers: FiberAnalysis }) {
   const t = useTranslations('listing');

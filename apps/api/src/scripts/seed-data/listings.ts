@@ -3,7 +3,7 @@
  * và các mẫu mô tả trung thực để đối chứng.
  *
  * Tất định (seed PRNG cố định) để chạy lại cho cùng kết quả. Dữ liệu này là ĐẦU VÀO demo,
- * không phải kết quả thực nghiệm; nhãn thật (gt_label) để trống — chỉ đến từ người rà soát.
+ * không phải kết quả thực nghiệm; nhãn thật (gt_label) để trống - chỉ đến từ người rà soát.
  */
 
 export interface DemoCert {
@@ -73,7 +73,7 @@ const TEMPLATES: Template[] = [
   {
     pattern: 'bamboo_mislabel',
     seller: 'S-VERDE', brand: 'Verde Mode', category: 'Loungewear', basePrice: 45,
-    title: 'Bamboo Lounge Set — Naturally Antibacterial',
+    title: 'Bamboo Lounge Set - Naturally Antibacterial',
     description: 'Made from sustainable bamboo, a fast-growing plant that needs no pesticides. Naturally antibacterial and biodegradable.',
     bullets: ['Natural bamboo fabric', 'Antibacterial', 'Biodegradable'],
     composition: '95% bamboo, 5% spandex',
@@ -172,7 +172,7 @@ const TEMPLATES: Template[] = [
     pattern: 'green_edit_no_basis',
     seller: 'S-NOVA', brand: 'Nova Basics', category: 'Dresses', basePrice: 32,
     title: 'Green Edit Wrap Dress',
-    description: 'From our Green Edit — responsible fashion you can feel good about.',
+    description: 'From our Green Edit - responsible fashion you can feel good about.',
     bullets: ['Green Edit', 'Wrap tie waist'],
     badges: ['Green Edit'],
     composition: '100% polyester',
@@ -230,7 +230,7 @@ const TEMPLATES: Template[] = [
   {
     pattern: 'legal_requirement_as_feature',
     seller: 'S-PURE', brand: 'PureLeaf Kids', category: 'Babywear', basePrice: 22,
-    title: 'Kids Pyjama Set — Free From Harmful Azo Dyes',
+    title: 'Kids Pyjama Set - Free From Harmful Azo Dyes',
     description: 'Safe and eco: free from banned azo dyes and harmful chemicals.',
     bullets: ['Azo-dye free', 'Eco safe colours'],
     composition: '100% cotton',
@@ -255,7 +255,7 @@ const TEMPLATES: Template[] = [
   {
     pattern: 'natural_claim_suspended_cert',
     seller: 'S-NOVA', brand: 'Nova Basics', category: 'Dresses', basePrice: 48,
-    title: 'Lyocell Shirt Dress — 100% Natural',
+    title: 'Lyocell Shirt Dress - 100% Natural',
     description: 'Made from wood, 100% natural and FSC certified.',
     bullets: ['100% natural fibre', 'FSC certified'],
     composition: '100% lyocell',
@@ -292,7 +292,7 @@ const TEMPLATES: Template[] = [
 
 const COLOURS = ['Black', 'Ivory', 'Navy', 'Sage', 'Sand', 'Charcoal', 'Terracotta'];
 
-/** PRNG mulberry32 — tất định theo seed. */
+/** PRNG mulberry32 - tất định theo seed. */
 function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {

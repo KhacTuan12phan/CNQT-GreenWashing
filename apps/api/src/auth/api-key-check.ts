@@ -14,7 +14,7 @@ export function effectiveUsage(rec: Pick<ApiKeyRecord, 'usedInPeriod' | 'periodS
 
 /**
  * Kiểm tra một API key đã tra được: còn hiệu lực, chưa hết hạn, còn hạn mức, đủ scope.
- * Hàm thuần — tách khỏi DB để kiểm thử.
+ * Hàm thuần - tách khỏi DB để kiểm thử.
  */
 export function checkApiKeyRecord(
   rec: ApiKeyRecord | null,

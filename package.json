@@ -2,7 +2,7 @@
   "name": "cnqt-greenwashing",
   "private": true,
   "version": "0.1.0",
-  "description": "CNQT_Greenwashing — nền tảng PaaS phát hiện, thẩm định và chấm điểm rủi ro tẩy xanh trên trang sản phẩm thời trang",
+  "description": "CNQT_Greenwashing - nền tảng PaaS phát hiện, thẩm định và chấm điểm rủi ro tẩy xanh trên trang sản phẩm thời trang",
   "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22.12"

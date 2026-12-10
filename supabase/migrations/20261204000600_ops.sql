@@ -1,4 +1,4 @@
--- G1 · 0006 — Audit log (chỉ ghi thêm, có chuỗi băm), số liệu sử dụng, khảo sát SUS, kịch bản tài chính
+-- G1 · 0006 - Audit log (chỉ ghi thêm, có chuỗi băm), số liệu sử dụng, khảo sát SUS, kịch bản tài chính
 
 create table public.audit_logs (
   id                bigint generated always as identity primary key,

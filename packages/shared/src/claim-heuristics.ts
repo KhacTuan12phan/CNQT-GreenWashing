@@ -1,5 +1,5 @@
 /**
- * Bộ phát hiện tuyên bố xanh dựa trên luật (heuristic) — chạy không cần LLM, tất định, giải thích được.
+ * Bộ phát hiện tuyên bố xanh dựa trên luật (heuristic) - chạy không cần LLM, tất định, giải thích được.
  * Dùng khi CLAIM_DETECTOR=heuristic, khi chưa cấu hình ANTHROPIC_API_KEY, hoặc làm phương án dự phòng khi gọi LLM lỗi.
  *
  * Phân loại C1–C6:
@@ -30,7 +30,7 @@ export interface SourceField {
   text: string;
 }
 
-/** Các trường văn bản marketing được quét (không gồm composition — đó là thông tin khai báo, không phải claim). */
+/** Các trường văn bản marketing được quét (không gồm composition - đó là thông tin khai báo, không phải claim). */
 export function sourceFields(input: ClaimDetectionInput): SourceField[] {
   return [
     { source: 'title' as const, sourceIndex: null, text: input.title },

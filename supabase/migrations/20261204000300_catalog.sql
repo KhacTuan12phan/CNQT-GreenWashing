@@ -1,4 +1,4 @@
--- G1 · 0003 — Người bán, lô xử lý, sản phẩm, thành phần sợi, tuyên bố xanh
+-- G1 · 0003 - Người bán, lô xử lý, sản phẩm, thành phần sợi, tuyên bố xanh
 
 create table public.sellers (
   id               uuid primary key default gen_random_uuid(),

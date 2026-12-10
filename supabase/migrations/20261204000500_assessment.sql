@@ -1,4 +1,4 @@
--- G1 · 0005 — Gọi LLM, thẩm định ba nhánh, điểm rủi ro, rà soát của con người
+-- G1 · 0005 - Gọi LLM, thẩm định ba nhánh, điểm rủi ro, rà soát của con người
 
 -- Đặt trước verifications vì verifications tham chiếu llm_calls
 create table public.llm_calls (

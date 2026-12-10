@@ -335,7 +335,7 @@
       "sum_not_100": "Tổng tỷ lệ {part} là {total}% (khác 100%).",
       "missing_share": "Thiếu tỷ lệ % cho “{token}”.",
       "unknown_fiber": "Không nhận diện được sợi “{token}”.",
-      "bamboo_unqualified": "“{token}”: sợi tre trên thị trường hầu hết là viscose/rayon tái sinh; nhãn nên ghi rõ (vd “viscose from bamboo”) — FTC 16 CFR 303.7.",
+      "bamboo_unqualified": "“{token}”: sợi tre trên thị trường hầu hết là viscose/rayon tái sinh; nhãn nên ghi rõ (vd “viscose from bamboo”) - FTC 16 CFR 303.7.",
       "share_out_of_range": "Tỷ lệ không hợp lệ ở “{token}”."
     },
     "certifications": "Chứng nhận",

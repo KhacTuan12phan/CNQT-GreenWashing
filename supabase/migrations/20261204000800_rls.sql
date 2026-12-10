@@ -1,4 +1,4 @@
--- G1 · 0008 — Row Level Security tách dữ liệu theo tenant
+-- G1 · 0008 - Row Level Security tách dữ liệu theo tenant
 
 -- SECURITY DEFINER để tránh đệ quy RLS khi đọc bảng users từ trong policy
 create or replace function app.tenant_of_user(p_user uuid) returns uuid

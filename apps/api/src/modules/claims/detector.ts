@@ -13,7 +13,7 @@ import { detectClaimsWithLlm } from './llm-detector';
 export interface DetectionOutcome {
   claims: DetectedClaim[];
   meta: AnalysisMeta;
-  /** Bản ghi lệnh gọi LLM (cả khi lỗi) — cần ghi vào llm_calls. */
+  /** Bản ghi lệnh gọi LLM (cả khi lỗi) - cần ghi vào llm_calls. */
   llmCall: LlmCallRecord | null;
 }
 

@@ -18,5 +18,5 @@ export const Errors = {
   badRequest: (msg: string, details?: unknown) => new AppError(400, 'BAD_REQUEST', msg, details),
   quotaExceeded: (msg = 'Đã vượt hạn mức tháng của API key') => new AppError(429, 'QUOTA_EXCEEDED', msg),
   notConfigured: (what: string) => new AppError(503, 'NOT_CONFIGURED', `Chưa cấu hình ${what} trên máy chủ`),
-  tenantRequired: () => new AppError(403, 'TENANT_REQUIRED', 'Tài khoản chưa thuộc tenant nào — hãy hoàn tất onboarding'),
+  tenantRequired: () => new AppError(403, 'TENANT_REQUIRED', 'Tài khoản chưa thuộc tenant nào - hãy hoàn tất onboarding'),
 };

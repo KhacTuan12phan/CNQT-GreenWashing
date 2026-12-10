@@ -1,4 +1,4 @@
--- G1 · 0007 — Role ứng dụng và phân quyền
+-- G1 · 0007 - Role ứng dụng và phân quyền
 --
 -- Mô hình truy cập:
 --  * Fastify kết nối bằng user `postgres` (DATABASE_URL). Mỗi request của tenant chạy trong transaction:
@@ -33,7 +33,7 @@ to app_api;
 grant select on public.tenants to app_api;
 grant update (name, settings) on public.tenants to app_api;
 
--- users: đọc thành viên cùng tenant; chỉ sửa được role/tên/ngôn ngữ — KHÔNG sửa được is_platform_admin, tenant_id
+-- users: đọc thành viên cùng tenant; chỉ sửa được role/tên/ngôn ngữ - KHÔNG sửa được is_platform_admin, tenant_id
 grant select, delete on public.users to app_api;
 grant update (role, display_name, locale) on public.users to app_api;
 

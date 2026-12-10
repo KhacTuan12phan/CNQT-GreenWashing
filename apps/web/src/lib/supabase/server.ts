@@ -12,7 +12,7 @@ export async function getSupabaseServer() {
         try {
           for (const { name, value, options } of toSet) cookieStore.set(name, value, options);
         } catch {
-          // Gọi từ Server Component (không ghi được cookie) — proxy sẽ làm mới phiên.
+          // Gọi từ Server Component (không ghi được cookie) - proxy sẽ làm mới phiên.
         }
       },
     },

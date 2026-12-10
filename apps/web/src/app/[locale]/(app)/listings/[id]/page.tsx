@@ -197,11 +197,11 @@ function ClaimsCard({ claims }: { claims: Claim[] }) {
                       {c.rationale && <div className="mt-1 text-xs text-muted-foreground">{c.rationale}</div>}
                     </TD>
                     <TD className="text-sm whitespace-nowrap">
-                      {[c.targetFiber, c.targetQualifier ? t(`flags.${c.targetQualifier}`) : null].filter(Boolean).join(' · ') || '—'}
+                      {[c.targetFiber, c.targetQualifier ? t(`flags.${c.targetQualifier}`) : null].filter(Boolean).join(' · ') || '-'}
                     </TD>
                     <TD className="text-right text-sm whitespace-nowrap tabular-nums">
                       {c.claimedSharePct === null ? (
-                        '—'
+                        '-'
                       ) : (
                         <>
                           {c.claimedSharePct}%
@@ -275,7 +275,7 @@ function FibersCard({ d }: { d: ListingDetail }) {
                         {t(`families.${c.family}`)} · <span className="font-mono">{c.rawToken}</span>
                       </div>
                     </TD>
-                    <TD className="text-right tabular-nums">{c.sharePct === null ? '—' : `${c.sharePct}%`}</TD>
+                    <TD className="text-right tabular-nums">{c.sharePct === null ? '-' : `${c.sharePct}%`}</TD>
                     <TD>
                       <div className="flex flex-wrap gap-1">
                         {c.isRecycled && <Badge variant="secondary">{t('flags.recycled')}</Badge>}
