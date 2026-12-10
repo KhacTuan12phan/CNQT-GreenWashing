@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   ApiKey,
   ApiKeyWithSecret,
@@ -157,6 +157,22 @@ export function useListings(q: Partial<ListingListQuery>) {
 
 export const useListing = (id: string) =>
   useQuery({ queryKey: qk.listing(id), queryFn: () => api<ListingDetail>('GET', `/api/v1/listings/${id}`) });
+
+/** Chi tiết nhiều sản phẩm cùng lúc (dùng chung cache với trang chi tiết). */
+export function useListingDetails(ids: readonly string[]) {
+  return useQueries({
+    queries: ids.map((id) => ({
+      queryKey: qk.listing(id),
+      queryFn: () => api<ListingDetail>('GET', `/api/v1/listings/${id}`),
+    })),
+    combine: (results) => ({
+      data: results.flatMap((r) => (r.data ? [r.data] : [])),
+      isLoading: results.some((r) => r.isLoading),
+      error: results.find((r) => r.error)?.error ?? null,
+      refetch: () => results.forEach((r) => void r.refetch()),
+    }),
+  });
+}
 
 export function useListingMutations() {
   const qc = useQueryClient();

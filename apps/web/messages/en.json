@@ -20,7 +20,8 @@
     "signOut": "Sign out",
     "language": "Language",
     "confirm": "Confirm",
-    "responsibleNote": "The system only RANKS and SUGGESTS for human review; it does not make legal determinations or impose penalties."
+    "responsibleNote": "The system only RANKS and SUGGESTS for human review; it does not make legal determinations or impose penalties.",
+    "auditTagline": "Greenwashing audit"
   },
   "nav": {
     "overview": "Overview",
@@ -104,7 +105,89 @@
       "g6": "P6 · Financial impact: hedonic, EC(t), EPE, ROI/NPV",
       "g7": "P7 · System metrics, SUS, API docs, deployment"
     },
-    "welcomeName": "Welcome, {name}"
+    "welcomeName": "Welcome, {name}",
+    "breadcrumb": "Breadcrumb",
+    "searchLabel": "Search claims, products",
+    "demoTag": "Demo",
+    "newAnalysis": "New analysis",
+    "eyebrow": "Audit report · {date}",
+    "headline": "{count, plural, one {# green claim.} other {# green claims.}}",
+    "headlineNoneVerified": "Not a single one has been verified.",
+    "headlineVerified": "{count, number} verified.",
+    "headlineEmpty": "Analyze your first product.",
+    "lede": "The system has flagged the phrases in product descriptions that need evidence. Start with absolute claims: they are the most likely to be seen as greenwashing.",
+    "ledeEmpty": "Paste a product description into Analyze and the system will flag the phrases that need evidence.",
+    "startReview": "Start verifying →",
+    "startAnalyze": "Analyze your first product →",
+    "notable": {
+      "title": "Claim to watch",
+      "empty": "No claims need attention yet.",
+      "reasons": {
+        "absolute": "Absolute claim",
+        "vague": "Vague",
+        "unquantified": "No figures",
+        "specific": "Fairly specific"
+      },
+      "noCert": "no certification at all!",
+      "certUnchecked": "certification not checked yet.",
+      "open": "View product →"
+    },
+    "metrics": {
+      "label": "Key figures",
+      "listingsNote": "{count, plural, one {# product} other {# products}} with green claims",
+      "claimsNote": "{avg} per product on average",
+      "verificationsNote": "{pct}% of claims",
+      "reviewsNote": "{pct}% of claims"
+    },
+    "assessments": {
+      "greenwash": "Greenwashing",
+      "no_evidence": "Lacks evidence",
+      "specific": "Specific",
+      "substantiated": "Substantiated"
+    },
+    "claimsTable": {
+      "title": "Claims that need evidence",
+      "summary": "{shown} / {total} claims, most urgent first",
+      "cols": {
+        "claim": "Claim",
+        "product": "Product",
+        "specificity": "Specificity",
+        "assessment": "Preliminary rating"
+      },
+      "specificity": {
+        "low": "Low",
+        "mid": "Medium",
+        "high": "High"
+      },
+      "footnote": "Preliminary ratings are based on wording and declared certifications, not on verification. The system only ranks claims for human review.",
+      "sample": "Based on the {count, number} products with the most claims.",
+      "empty": "No green claims yet.",
+      "noMatch": "No claims match “{q}”.",
+      "viewAll": "View all →",
+      "verifiedTag": "verified"
+    },
+    "conclusion": {
+      "title": "Conclusion",
+      "lead": "{weak, number} of {total, number} claims come with no figures or certification.",
+      "leadClean": "Every current claim cites specific figures or a certification.",
+      "distribution": "Distribution of {total, number} claims",
+      "striped": "Diagonal stripes: preliminary, not yet verified.",
+      "next": "Next steps",
+      "steps": {
+        "absolute": "Remove or quantify {count, plural, one {# absolute claim} other {# absolute claims}}, starting with “{example}”.",
+        "noCert": "Add certifications for {count, plural, one {# product} other {# products}} making green claims without any declared certification.",
+        "verify": "Verify the {count, plural, one {# claim} other {# claims}} rated “Greenwashing” before they go on sale.",
+        "review": "Review the remaining {count, plural, one {# unverified claim} other {# unverified claims}}."
+      }
+    },
+    "byProduct": {
+      "title": "By product",
+      "desc": "Each bar shows one product's claims, colored by rating. Products with the most “Greenwashing” claims come first.",
+      "all": "All products →",
+      "claims": "{count, plural, one {# claim} other {# claims}}",
+      "none": "No green claims",
+      "noMatch": "No products match “{q}”."
+    }
   },
   "apiKeys": {
     "title": "API keys",

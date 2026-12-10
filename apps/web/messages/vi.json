@@ -20,7 +20,8 @@
     "signOut": "Đăng xuất",
     "language": "Ngôn ngữ",
     "confirm": "Xác nhận",
-    "responsibleNote": "Hệ thống chỉ XẾP HẠNG và GỢI Ý để con người rà soát; không đưa ra kết luận pháp lý hay xử phạt."
+    "responsibleNote": "Hệ thống chỉ XẾP HẠNG và GỢI Ý để con người rà soát; không đưa ra kết luận pháp lý hay xử phạt.",
+    "auditTagline": "Greenwashing audit"
   },
   "nav": {
     "overview": "Tổng quan",
@@ -104,7 +105,89 @@
       "g6": "G6 · Tác động tài chính: hedonic, EC(t), EPE, ROI/NPV",
       "g7": "G7 · Số liệu hệ thống, SUS, tài liệu API, triển khai"
     },
-    "welcomeName": "Xin chào, {name}"
+    "welcomeName": "Xin chào, {name}",
+    "breadcrumb": "Đường dẫn",
+    "searchLabel": "Tìm tuyên bố, sản phẩm",
+    "demoTag": "Bản demo",
+    "newAnalysis": "Phân tích mới",
+    "eyebrow": "Báo cáo kiểm định · {date}",
+    "headline": "{count, number} tuyên bố xanh.",
+    "headlineNoneVerified": "Chưa một tuyên bố nào được kiểm chứng.",
+    "headlineVerified": "{count, number} đã được kiểm chứng.",
+    "headlineEmpty": "Hãy phân tích sản phẩm đầu tiên.",
+    "lede": "Hệ thống đã đánh dấu những cụm từ cần bằng chứng trong mô tả sản phẩm. Nên bắt đầu từ các tuyên bố tuyệt đối hoá, vì đây là nhóm dễ bị coi là tẩy xanh nhất.",
+    "ledeEmpty": "Dán mô tả sản phẩm vào trang Phân tích, hệ thống sẽ đánh dấu những cụm từ cần bằng chứng.",
+    "startReview": "Bắt đầu thẩm định →",
+    "startAnalyze": "Phân tích sản phẩm đầu tiên →",
+    "notable": {
+      "title": "Tuyên bố đáng chú ý",
+      "empty": "Chưa có tuyên bố nào cần chú ý.",
+      "reasons": {
+        "absolute": "Tuyệt đối hoá",
+        "vague": "Mơ hồ",
+        "unquantified": "Chưa có số liệu",
+        "specific": "Khá cụ thể"
+      },
+      "noCert": "không kèm chứng nhận nào!",
+      "certUnchecked": "chứng nhận chưa được đối chiếu.",
+      "open": "Xem sản phẩm →"
+    },
+    "metrics": {
+      "label": "Chỉ số",
+      "listingsNote": "{count, number} sản phẩm có tuyên bố xanh",
+      "claimsNote": "Trung bình {avg} / sản phẩm",
+      "verificationsNote": "{pct}% số tuyên bố",
+      "reviewsNote": "{pct}% số tuyên bố"
+    },
+    "assessments": {
+      "greenwash": "Tẩy xanh",
+      "no_evidence": "Thiếu bằng chứng",
+      "specific": "Cụ thể",
+      "substantiated": "Có căn cứ"
+    },
+    "claimsTable": {
+      "title": "Tuyên bố cần bằng chứng",
+      "summary": "{shown} / {total} tuyên bố, xếp theo mức cần xem trước",
+      "cols": {
+        "claim": "Tuyên bố",
+        "product": "Sản phẩm",
+        "specificity": "Độ cụ thể",
+        "assessment": "Đánh giá sơ bộ"
+      },
+      "specificity": {
+        "low": "Thấp",
+        "mid": "Vừa",
+        "high": "Cao"
+      },
+      "footnote": "Đánh giá sơ bộ dựa trên câu chữ và chứng nhận khai báo, chưa phải kết luận thẩm định. Hệ thống chỉ xếp hạng để con người rà soát.",
+      "sample": "Tính trên {count, number} sản phẩm có nhiều tuyên bố nhất.",
+      "empty": "Chưa có tuyên bố xanh nào.",
+      "noMatch": "Không có tuyên bố nào khớp “{q}”.",
+      "viewAll": "Xem tất cả →",
+      "verifiedTag": "đã thẩm định"
+    },
+    "conclusion": {
+      "title": "Kết luận",
+      "lead": "{weak, number} trên {total, number} tuyên bố chưa có số liệu hay chứng nhận đi kèm.",
+      "leadClean": "Các tuyên bố hiện có đều nêu số liệu hoặc chứng nhận cụ thể.",
+      "distribution": "Phân bố {total, number} tuyên bố",
+      "striped": "Sọc chéo: đánh giá sơ bộ, chưa thẩm định.",
+      "next": "Nên làm tiếp",
+      "steps": {
+        "absolute": "Bỏ hoặc định lượng {count, number} tuyên bố tuyệt đối hoá, bắt đầu từ “{example}”.",
+        "noCert": "Bổ sung chứng nhận cho {count, number} sản phẩm đang có tuyên bố xanh nhưng chưa khai báo chứng nhận.",
+        "verify": "Thẩm định {count, number} tuyên bố bị đánh giá “Tẩy xanh” trước khi đăng bán.",
+        "review": "Rà soát {count, number} tuyên bố còn lại chưa được thẩm định."
+      }
+    },
+    "byProduct": {
+      "title": "Theo sản phẩm",
+      "desc": "Mỗi thanh là các tuyên bố của một sản phẩm, tô theo đánh giá. Sản phẩm nhiều tuyên bố “Tẩy xanh” đứng đầu.",
+      "all": "Tất cả sản phẩm →",
+      "claims": "{count, plural, other {# tuyên bố}}",
+      "none": "Không có tuyên bố xanh",
+      "noMatch": "Không có sản phẩm nào khớp “{q}”."
+    }
   },
   "apiKeys": {
     "title": "API key",

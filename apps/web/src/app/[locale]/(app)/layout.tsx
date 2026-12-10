@@ -33,10 +33,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-dvh bg-background">
+    <div className="flex min-h-screen flex-wrap bg-paper text-ink lg:flex-nowrap">
       <AppSidebar me={me.data} />
-      <main className="min-w-0 flex-1 px-8 py-8 lg:px-12">
-        <div className="mx-auto max-w-6xl">{children}</div>
+      <main className="w-full min-w-0 px-5 pt-7 pb-16 sm:px-8 lg:w-auto lg:flex-1 lg:px-12">
+        <div className="mx-auto max-w-[1160px]">{children}</div>
       </main>
     </div>
   );

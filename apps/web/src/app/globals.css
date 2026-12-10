@@ -51,8 +51,40 @@
   --sidebar: #141619;
 }
 
+/*
+ * Design tokens của giao diện "kiểm định" (Tổng quan + sidebar).
+ * Tailwind v4 không dùng tailwind.config: token khai báo bằng @theme, sinh ra utility
+ * (bg-ink, text-muted-1, border-line…) và biến CSS (--color-highlight…) đổi được lúc chạy.
+ * "muted" của bản thiết kế đặt tên muted-1 để không đè token muted (nền) của shadcn.
+ */
+@theme {
+  --color-ink: #0a0f0d;
+  --color-paper: #f4f3ee;
+  --color-white: #ffffff;
+  --color-line: #e4e2d9;
+  --color-line-2: #d9d7ce;
+  --color-dash: #b9b7ad;
+  --color-muted-1: #6b6a63;
+  --color-muted-2: #8a8a80;
+  --color-body-2: #4a4943;
+  --color-side-text: #a3a39a;
+  --color-side-dim: #6e6e66;
+  --color-side-active: #151c18;
+  --color-side-border: #262d29;
+  /* Bút dạ quang: đổi --color-highlight để đổi màu tô trên toàn giao diện */
+  --color-highlight: #c6f432;
+  /* Chỉ dùng cho nhãn "Tẩy xanh" và ghi chú viết tay */
+  --color-red-pen: #d92d20;
+  --color-moss: #2f6b3a;
+  --color-amber: #b7791f;
+}
+
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:
+    var(--font-be-vietnam-pro), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-hand: var(--font-patrick-hand), 'Comic Sans MS', cursive;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
