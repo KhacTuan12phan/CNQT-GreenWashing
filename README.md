@@ -94,7 +94,7 @@ supabase/
 
 1. Tạo project tại <https://supabase.com/dashboard> (gói Free là đủ cho dev).
 2. **Project Settings → API:** lấy Project URL, anon/publishable key, service_role/secret key, và JWT secret (nếu project còn dùng legacy JWT secret).
-3. **Project Settings → Database → Connection string:** chọn *Session pooler* (cổng 5432) hoặc *Direct*, điền mật khẩu DB → `DATABASE_URL`.
+3. **Connect → Connection string:** chọn **Session pooler** (cổng 5432, user `postgres.<project-ref>`), thay `[YOUR-PASSWORD]` bằng mật khẩu DB — **bỏ cả dấu `[ ]`** → `DATABASE_URL`. Không dùng *Direct* (`db.<ref>.supabase.co`) nếu mạng không có IPv6: host đó chỉ có IPv6, sẽ lỗi `ENOTFOUND`. *Transaction pooler* (6543) chưa được kiểm thử với script migrate/seed.
 4. **Authentication → URL Configuration:**
    - Site URL: `http://localhost:3000`
    - Redirect URLs: thêm `http://localhost:3000/auth/callback` (và URL production sau này).

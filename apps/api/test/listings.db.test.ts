@@ -14,7 +14,7 @@ import { memoryStore, signUserToken, testApp } from './helpers';
 
 const url = process.env.TEST_DATABASE_URL;
 
-describe.skipIf(!url)('POST /api/v1/listings/analyze trên Postgres (cần TEST_DATABASE_URL)', () => {
+describe.skipIf(!url)('POST /api/v1/listings/analyze trên Postgres (cần TEST_DATABASE_URL)', { timeout: 60_000 }, () => {
   const database = url ? createDatabase({ DATABASE_URL: url, DATABASE_SSL: true, DATABASE_POOL_MAX: 4 }) : null;
   const db = database?.db as NonNullable<typeof database>['db'];
   const userId = randomUUID();

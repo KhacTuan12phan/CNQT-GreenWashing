@@ -8,7 +8,7 @@ import pg from 'pg';
 
 const url = process.env.TEST_DATABASE_URL;
 
-describe.skipIf(!url)('RLS cách ly tenant (cần TEST_DATABASE_URL)', () => {
+describe.skipIf(!url)('RLS cách ly tenant (cần TEST_DATABASE_URL)', { timeout: 30_000 }, () => {
   let c: pg.Client;
   let tenantA: string;
   let tenantB: string;
