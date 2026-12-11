@@ -11,7 +11,7 @@ export function LocaleSwitcher({
   variant = 'default',
 }: {
   className?: string;
-  variant?: 'default' | 'sidebar';
+  variant?: 'default' | 'sidebar' | 'paper';
 }) {
   const locale = useLocale();
   const t = useTranslations('common');
@@ -19,12 +19,13 @@ export function LocaleSwitcher({
   const pathname = usePathname();
   const [pending, start] = useTransition();
   const sidebar = variant === 'sidebar';
+  const paper = variant === 'paper';
 
   return (
     <div
       role="group"
       className={cn(
-        sidebar
+        sidebar || paper
           ? 'inline-flex items-center gap-1 text-xs'
           : 'inline-flex items-center rounded-full border border-border bg-background p-0.5 text-xs',
         className,
@@ -40,12 +41,16 @@ export function LocaleSwitcher({
           onClick={() => start(() => router.replace(pathname, { locale: l }))}
           className={cn(
             'cursor-pointer font-medium uppercase transition-colors',
-            sidebar ? 'rounded-[3px] px-2 py-0.5' : 'rounded-full px-2.5 py-0.5',
+            sidebar || paper ? 'rounded-[3px] px-2 py-0.5' : 'rounded-full px-2.5 py-0.5',
             sidebar
               ? l === locale
                 ? 'bg-paper text-ink'
                 : 'text-side-text hover:text-white'
-              : l === locale
+              : paper
+                ? l === locale
+                  ? 'bg-ink text-paper'
+                  : 'text-muted-1 hover:text-ink'
+                : l === locale
                 ? 'bg-primary text-primary-foreground'
                 : 'text-muted-foreground hover:text-foreground',
           )}

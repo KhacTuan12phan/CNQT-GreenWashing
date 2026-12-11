@@ -1,13 +1,13 @@
 'use client';
 
 import type { Me } from '@cnqt/shared';
-import { LeafIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { brandName, initials } from '@/lib/claim-insights';
 import { useOverview } from '@/lib/queries';
 import { getSupabaseBrowser } from '@/lib/supabase/client';
 import { cn, formatNumber } from '@/lib/utils';
+import { CnqtMark } from './brand/cnqt-logo';
 import { LocaleSwitcher } from './locale-switcher';
 
 type NavKey = 'dashboard' | 'analyze' | 'listings' | 'members' | 'tenant';
@@ -83,7 +83,7 @@ export function AppSidebar({ me }: { me: Me }) {
       <div className="flex flex-col gap-9 px-4 pt-7 pb-5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         <Link href="/dashboard" className="block px-3">
           <span className="flex items-center gap-2">
-            <LeafIcon className="size-5 shrink-0 text-highlight" strokeWidth={1.8} aria-hidden />
+            <CnqtMark size={20} ribColor="var(--color-ink)" />
             <span className="font-semibold tracking-[0.02em] text-paper">CNQT</span>
           </span>
           <span className="mt-1 block font-serif text-[15px] italic text-muted-2">{tc('auditTagline')}</span>

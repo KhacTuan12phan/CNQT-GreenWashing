@@ -51,7 +51,7 @@
     "sentTitle": "Kiểm tra email",
     "sentDesc": "Đã gửi mã xác thực tới {email}.",
     "verifyTitle": "Nhập mã xác thực",
-    "verifyDesc": "Đã gửi mã xác thực tới {email}.",
+    "verifyDesc": "Đã gửi mã xác thực tới <b>{email}</b>. Mã có hiệu lực trong vài phút.",
     "code": "Mã xác thực",
     "verify": "Xác nhận",
     "verifying": "Đang xác nhận…",
@@ -60,7 +60,52 @@
     "resent": "Đã gửi lại mã mới.",
     "changeEmail": "Đổi email",
     "invalidEmail": "Email không hợp lệ",
-    "callbackError": "Phiên xác thực đã hết hạn hoặc không hợp lệ. Vui lòng thử lại."
+    "callbackError": "Phiên xác thực đã hết hạn hoặc không hợp lệ. Vui lòng thử lại.",
+    "step1": "Bước 1/2 · Email",
+    "step2": "Bước 2/2 · Mã xác thực",
+    "emailPlaceholder": "ban@thuonghieu.vn",
+    "noPassword": "Không cần mật khẩu: mỗi lần đăng nhập, một mã mới sẽ được gửi tới email của bạn.",
+    "brand": {
+      "slogan": "Bốn góc nhìn, một <mark>chữ tín</mark>.",
+      "membersNote": "Chữ cái đầu tên bốn thành viên",
+      "membersLabel": "Bốn thành viên",
+      "footer": "Thẩm định tuyên bố xanh cho thời trang"
+    },
+    "scene": {
+      "regionLabel": "Ví dụ: CNQT thẩm định một tuyên bố xanh",
+      "live": "Đang thẩm định",
+      "counter": "Tuyên bố mẫu {n}/{total}",
+      "label": "Mô tả sản phẩm",
+      "specificity": "Độ cụ thể",
+      "stamp": "CẦN BẰNG CHỨNG · CNQT THẨM ĐỊNH ·",
+      "goTo": "Xem ví dụ {n}",
+      "items": {
+        "a": {
+          "product": "Áo thun cotton hữu cơ",
+          "code": "LT-TS-014",
+          "before": "Chất liệu ",
+          "mark": "100% thân thiện môi trường",
+          "after": ", an toàn cho hành tinh.",
+          "note": "Bằng chứng đâu?"
+        },
+        "b": {
+          "product": "Áo khoác phao tái chế",
+          "code": "LT-OW-003",
+          "before": "Sản phẩm ",
+          "mark": "trung hoà carbon",
+          "after": " nhờ chương trình bù đắp.",
+          "note": "Bù ở đâu, bao nhiêu tấn?"
+        },
+        "c": {
+          "product": "Quần jean ống đứng",
+          "code": "LT-PT-011",
+          "before": "Thuộc bộ sưu tập ",
+          "mark": "Thời trang có ý thức",
+          "after": " của Lumi.",
+          "note": "Ý thức theo chuẩn nào?"
+        }
+      }
+    }
   },
   "onboarding": {
     "title": "Tạo không gian làm việc",

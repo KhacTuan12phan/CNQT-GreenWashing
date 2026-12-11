@@ -50,8 +50,8 @@
     "sending": "Sending…",
     "sentTitle": "Check your email",
     "sentDesc": "Verification code sent to {email}.",
-    "verifyTitle": "Enter verification code",
-    "verifyDesc": "We sent a verification code to {email}.",
+    "verifyTitle": "Enter your code",
+    "verifyDesc": "We sent a verification code to <b>{email}</b>. It expires in a few minutes.",
     "code": "Verification code",
     "verify": "Verify",
     "verifying": "Verifying…",
@@ -60,7 +60,52 @@
     "resent": "A new code has been sent.",
     "changeEmail": "Change email",
     "invalidEmail": "Invalid email",
-    "callbackError": "The sign-in session is invalid or expired. Please try again."
+    "callbackError": "The sign-in session is invalid or expired. Please try again.",
+    "step1": "Step 1 of 2 · Email",
+    "step2": "Step 2 of 2 · Verification code",
+    "emailPlaceholder": "you@brand.com",
+    "noPassword": "No password needed: each time you sign in, we email you a fresh code.",
+    "brand": {
+      "slogan": "Four points of view, one word that’s <mark>true</mark>.",
+      "membersNote": "Our four members’ initials",
+      "membersLabel": "Four team members",
+      "footer": "Green-claim audits for fashion"
+    },
+    "scene": {
+      "regionLabel": "Example: CNQT auditing a green claim",
+      "live": "Auditing",
+      "counter": "Sample claim {n}/{total}",
+      "label": "Product description",
+      "specificity": "Specificity",
+      "stamp": "EVIDENCE NEEDED · AUDITED BY CNQT ·",
+      "goTo": "Show example {n}",
+      "items": {
+        "a": {
+          "product": "Organic cotton tee",
+          "code": "LT-TS-014",
+          "before": "Made from ",
+          "mark": "100% eco-friendly materials",
+          "after": ", safe for the planet.",
+          "note": "Where’s the proof?"
+        },
+        "b": {
+          "product": "Recycled puffer jacket",
+          "code": "LT-OW-003",
+          "before": "This jacket is ",
+          "mark": "carbon neutral",
+          "after": " thanks to offsetting.",
+          "note": "Offset where? How much?"
+        },
+        "c": {
+          "product": "Straight-leg jeans",
+          "code": "LT-PT-011",
+          "before": "Part of Lumi’s ",
+          "mark": "Conscious Fashion",
+          "after": " collection.",
+          "note": "By which standard?"
+        }
+      }
+    }
   },
   "onboarding": {
     "title": "Create workspace",
