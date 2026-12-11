@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { CLAIM_SOURCES, CLAIM_TYPES, FIBER_FAMILIES, JOB_STATUSES, VERDICTS } from '../enums';
+import { CLAIM_SOURCES, CLAIM_TYPES, CONTENT_LANGUAGES, FIBER_FAMILIES, JOB_STATUSES, VERDICTS, type ContentLanguage } from '../enums';
+import { displayLanguage } from '../language';
+import { listingTranslationsSchema } from './listing';
 import { paginationQuerySchema } from './common';
 import { verificationMetaSchema, verificationSchema } from './verification';
 
@@ -43,6 +45,8 @@ export type DetectedClaim = z.infer<typeof detectedClaimSchema>;
 
 export const claimSchema = detectedClaimSchema.extend({
   id: z.uuid(),
+  /** Ngôn ngữ của bản văn bản chứa claim (span tính trên bản đó). */
+  language: z.enum(CONTENT_LANGUAGES),
   finalVerdict: z.enum(VERDICTS).nullable(),
   needsReview: z.boolean(),
 });
@@ -119,6 +123,11 @@ export const listingDetailSchema = z.object({
   id: z.uuid(),
   externalId: z.string().nullable(),
   sellerExternalId: z.string().nullable(),
+  /** Ngôn ngữ gốc của title/description/bullets/badges. */
+  language: z.enum(CONTENT_LANGUAGES),
+  /** Các ngôn ngữ có nội dung (gốc + bản dịch). */
+  languages: z.array(z.enum(CONTENT_LANGUAGES)),
+  translations: listingTranslationsSchema,
   title: z.string(),
   description: z.string(),
   bullets: z.array(z.string()),
@@ -146,9 +155,64 @@ export const listingDetailSchema = z.object({
 });
 export type ListingDetail = z.infer<typeof listingDetailSchema>;
 
+/** Nội dung của một sản phẩm theo ngôn ngữ hiển thị (locale của URL; thiếu bản dịch → ngôn ngữ gốc). */
+export interface LocalizedListing {
+  language: ContentLanguage;
+  /** true khi locale không có bản dịch và đang hiển thị ngôn ngữ gốc. */
+  fallback: boolean;
+  title: string;
+  description: string;
+  bullets: string[];
+  badges: string[];
+  claims: Claim[];
+}
+
+export function localizeListing(
+  d: Pick<ListingDetail, 'language' | 'languages' | 'translations' | 'title' | 'description' | 'bullets' | 'badges' | 'claims'>,
+  locale: string,
+): LocalizedListing {
+  const language = displayLanguage(d, locale);
+  const text = language === d.language ? d : (d.translations[language] ?? d);
+  return {
+    language,
+    fallback: language !== locale,
+    title: text.title,
+    description: text.description,
+    bullets: text.bullets,
+    badges: text.badges,
+    claims: d.claims.filter((c) => c.language === language),
+  };
+}
+
+/**
+ * Bản chi tiết đã đổi sang ngôn ngữ hiển thị: title/description/bullets/badges của bản đó, chỉ giữ claim
+ * và kết quả thẩm định của bản đó (kết quả cấp sản phẩm luôn giữ). Các component cũ dùng được nguyên.
+ */
+export type LocalizedListingDetail = ListingDetail & { displayLanguage: ContentLanguage; fallback: boolean };
+
+export function localizeListingDetail(d: ListingDetail, locale: string): LocalizedListingDetail {
+  const l = localizeListing(d, locale);
+  const ids = new Set(l.claims.map((c) => c.id));
+  return {
+    ...d,
+    title: l.title,
+    description: l.description,
+    bullets: l.bullets,
+    badges: l.badges,
+    claims: l.claims,
+    verifications: d.verifications.filter((v) => v.claimId === null || ids.has(v.claimId)),
+    displayLanguage: l.language,
+    fallback: l.fallback,
+  };
+}
+
 export const listingSummarySchema = z.object({
   id: z.uuid(),
   externalId: z.string().nullable(),
+  language: z.enum(CONTENT_LANGUAGES),
+  languages: z.array(z.enum(CONTENT_LANGUAGES)),
+  /** Ngôn ngữ của title/claimCount/claimTypes trong bản tóm tắt này (theo query `lang`). */
+  displayLanguage: z.enum(CONTENT_LANGUAGES),
   title: z.string(),
   brand: z.string().nullable(),
   category: z.string().nullable(),
@@ -165,6 +229,8 @@ export const listingListQuerySchema = paginationQuerySchema.extend({
   q: z.string().trim().max(200).optional(),
   status: z.enum(JOB_STATUSES).optional(),
   claimType: z.enum(CLAIM_TYPES).optional(),
+  /** Ngôn ngữ hiển thị (locale web). Bỏ trống → ngôn ngữ gốc của từng sản phẩm. */
+  lang: z.enum(CONTENT_LANGUAGES).optional(),
 });
 export type ListingListQuery = z.infer<typeof listingListQuerySchema>;
 

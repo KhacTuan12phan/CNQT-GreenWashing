@@ -371,9 +371,21 @@
     },
     "submit": "Analyze",
     "submitting": "Analyzing…",
-    "fillExample": "Fill sample",
+    "fillExample": "Fill random sample",
     "clear": "Clear",
-    "done": "Analysis complete"
+    "done": "Analysis complete",
+    "language": {
+      "label": "Original language",
+      "tabs": "Content by language",
+      "names": {
+        "vi": "Vietnamese",
+        "en": "English"
+      },
+      "original": "original",
+      "translation": "translation, optional",
+      "help": "Fill in both languages so the product shows correctly when switching the interface between VI and EN. Each version is checked for claims separately.",
+      "shared": "Fibre composition and certifications are shared by both languages."
+    }
   },
   "listings": {
     "title": "Products",
@@ -571,6 +583,16 @@
         "no_basis": "Not enough basis to conclude",
         "rule_not_retrieved": "The fitting rule was not retrieved"
       }
+    },
+    "languages": {
+      "names": {
+        "vi": "Vietnamese",
+        "en": "English"
+      },
+      "original": "Original language: {lang}",
+      "available": "versions: {list}",
+      "fallback": "This product has no translation for the selected language, so the {lang} version is shown. Re-analyse it with a translation to see it in this language.",
+      "badgeTitle": "Only in {lang}"
     }
   }
 }

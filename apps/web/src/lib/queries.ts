@@ -1,6 +1,8 @@
 'use client';
 
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+import { localizeListingDetail, type LocalizedListingDetail } from '@cnqt/shared';
+import { useLocale } from 'next-intl';
 import type {
   ApiKey,
   ApiKeyWithSecret,
@@ -36,8 +38,19 @@ export const qk = {
 
 export const useMe = () => useQuery({ queryKey: qk.me, queryFn: () => api<Me>('GET', '/api/v1/me') });
 
-export const useOverview = (enabled = true) =>
-  useQuery({ queryKey: qk.overview, queryFn: () => api<Overview>('GET', '/api/v1/tenant/overview'), enabled });
+/** Ngôn ngữ nội dung theo locale của URL (vi | en). */
+export function useContentLanguage(): 'vi' | 'en' {
+  return useLocale() === 'en' ? 'en' : 'vi';
+}
+
+export function useOverview(enabled = true) {
+  const lang = useContentLanguage();
+  return useQuery({
+    queryKey: [...qk.overview, lang],
+    queryFn: () => api<Overview>('GET', `/api/v1/tenant/overview?lang=${lang}`),
+    enabled,
+  });
+}
 
 export function useOnboarding() {
   const qc = useQueryClient();
@@ -145,7 +158,9 @@ export function useMemberMutations() {
 
 /* ---------- Sản phẩm / phân tích (G2) ---------- */
 
-export function useListings(q: Partial<ListingListQuery>) {
+export function useListings(query: Partial<ListingListQuery>) {
+  const lang = useContentLanguage();
+  const q = { ...query, lang };
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(q)) if (v !== undefined && v !== '') params.set(k, String(v));
   return useQuery({
@@ -155,18 +170,26 @@ export function useListings(q: Partial<ListingListQuery>) {
   });
 }
 
-export const useListing = (id: string) =>
-  useQuery({ queryKey: qk.listing(id), queryFn: () => api<ListingDetail>('GET', `/api/v1/listings/${id}`) });
+/** Chi tiết sản phẩm, đã đổi sang ngôn ngữ của URL (thiếu bản dịch → ngôn ngữ gốc, `fallback = true`). */
+export function useListing(id: string) {
+  const lang = useContentLanguage();
+  return useQuery({
+    queryKey: qk.listing(id),
+    queryFn: () => api<ListingDetail>('GET', `/api/v1/listings/${id}`),
+    select: (d): LocalizedListingDetail => localizeListingDetail(d, lang),
+  });
+}
 
-/** Chi tiết nhiều sản phẩm cùng lúc (dùng chung cache với trang chi tiết). */
+/** Chi tiết nhiều sản phẩm cùng lúc (dùng chung cache với trang chi tiết), theo ngôn ngữ của URL. */
 export function useListingDetails(ids: readonly string[]) {
+  const lang = useContentLanguage();
   return useQueries({
     queries: ids.map((id) => ({
       queryKey: qk.listing(id),
       queryFn: () => api<ListingDetail>('GET', `/api/v1/listings/${id}`),
     })),
     combine: (results) => ({
-      data: results.flatMap((r) => (r.data ? [r.data] : [])),
+      data: results.flatMap((r) => (r.data ? [localizeListingDetail(r.data, lang)] : [])),
       isLoading: results.some((r) => r.isLoading),
       error: results.find((r) => r.error)?.error ?? null,
       refetch: () => results.forEach((r) => void r.refetch()),

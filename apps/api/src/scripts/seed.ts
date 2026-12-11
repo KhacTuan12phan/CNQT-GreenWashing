@@ -168,18 +168,19 @@ async function main() {
       const tenantId = tenantIds.get(l.tenantKey)!;
       const sellerId = sellerIds.get(`${l.tenantKey}:${l.sellerExternalId}`) ?? null;
       const inputHash = createHash('sha256')
-        .update(JSON.stringify([l.title, l.description, l.bullets, l.badges, l.composition, l.certifications]))
+        .update(JSON.stringify([l.title, l.description, l.bullets, l.badges, l.translations, l.composition, l.certifications]))
         .digest();
       const res = await client.query<{ id: string }>(
         `insert into public.listings (tenant_id, seller_id, external_id, title, description, bullets, badges,
                                       composition_raw, price, currency, brand, category, review_count, est_revenue,
-                                      status, input_hash, is_synthetic)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'queued', $15, true)
+                                      status, input_hash, is_synthetic, language, translations)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'queued', $15, true, 'en', $16)
          on conflict (tenant_id, external_id) do update set
            seller_id = excluded.seller_id, title = excluded.title, description = excluded.description,
            bullets = excluded.bullets, badges = excluded.badges, composition_raw = excluded.composition_raw,
            price = excluded.price, currency = excluded.currency, brand = excluded.brand, category = excluded.category,
-           review_count = excluded.review_count, est_revenue = excluded.est_revenue, input_hash = excluded.input_hash
+           review_count = excluded.review_count, est_revenue = excluded.est_revenue, input_hash = excluded.input_hash,
+           language = excluded.language, translations = excluded.translations
          returning id`,
         [
           tenantId,
@@ -197,6 +198,7 @@ async function main() {
           l.reviewCount,
           l.estRevenue,
           inputHash,
+          JSON.stringify(l.translations),
         ],
       );
       const listingId = res.rows[0]!.id;

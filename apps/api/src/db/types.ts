@@ -7,9 +7,11 @@ import type {
   CertStatus,
   ClaimSource,
   ClaimType,
+  ContentLanguage,
   FiberFamily,
   JobStatus,
   Jurisdiction,
+  ListingTranslations,
   MemberRole,
   ReviewDecision,
   RuleSource,
@@ -123,6 +125,8 @@ export interface ListingsTable {
   seller_id: string | null;
   batch_job_id: string | null;
   external_id: string | null;
+  language: Generated<ContentLanguage>;
+  translations: JsonGen<ListingTranslations>;
   title: string;
   description: Generated<string>;
   bullets: Generated<string[]>;
@@ -196,6 +200,7 @@ export interface ClaimsTable {
   cues: Generated<string[]>;
   rationale: string | null;
   llm_call_id: string | null;
+  language: Generated<ContentLanguage>;
   created_at: CreatedAt;
 }
 

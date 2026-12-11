@@ -85,11 +85,22 @@ export default function ListingDetailPage() {
         }
       />
 
-      {d.analyzedAt && (
-        <div className="mb-6 flex items-center gap-2 text-xs text-muted-foreground">
-          <ClockIcon className="size-3.5" />
-          <span>{t('analyzedAt', { time: formatDateTime(d.analyzedAt, locale) ?? '' })}</span>
-        </div>
+      <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+        {d.analyzedAt && (
+          <span className="inline-flex items-center gap-2">
+            <ClockIcon className="size-3.5" />
+            {t('analyzedAt', { time: formatDateTime(d.analyzedAt, locale) ?? '' })}
+          </span>
+        )}
+        <span>
+          {t('languages.original', { lang: t(`languages.names.${d.language}`) })}
+          {d.languages.length > 1 && ` · ${t('languages.available', { list: d.languages.map((l) => l.toUpperCase()).join(', ') })}`}
+        </span>
+      </div>
+      {d.fallback && (
+        <p role="note" className="mb-6 rounded-lg border border-warning/30 bg-warning/10 px-3.5 py-2.5 text-sm text-foreground/85">
+          {t('languages.fallback', { lang: t(`languages.names.${d.displayLanguage}`) })}
+        </p>
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

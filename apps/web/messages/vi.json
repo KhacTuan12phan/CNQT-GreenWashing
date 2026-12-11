@@ -371,9 +371,21 @@
     },
     "submit": "Phân tích",
     "submitting": "Đang phân tích…",
-    "fillExample": "Điền mẫu",
+    "fillExample": "Điền mẫu ngẫu nhiên",
     "clear": "Xoá",
-    "done": "Hoàn tất phân tích"
+    "done": "Hoàn tất phân tích",
+    "language": {
+      "label": "Ngôn ngữ gốc",
+      "tabs": "Nội dung theo ngôn ngữ",
+      "names": {
+        "vi": "Tiếng Việt",
+        "en": "Tiếng Anh"
+      },
+      "original": "gốc",
+      "translation": "bản dịch, tuỳ chọn",
+      "help": "Điền cả hai ngôn ngữ để sản phẩm hiển thị đúng khi đổi giao diện VI/EN. Mỗi bản được phân tích tuyên bố riêng.",
+      "shared": "Thành phần sợi và chứng nhận dùng chung cho cả hai ngôn ngữ."
+    }
   },
   "listings": {
     "title": "Sản phẩm",
@@ -571,6 +583,16 @@
         "no_basis": "Chưa đủ căn cứ để kết luận",
         "rule_not_retrieved": "Quy tắc phù hợp không nằm trong tập truy xuất"
       }
+    },
+    "languages": {
+      "names": {
+        "vi": "tiếng Việt",
+        "en": "tiếng Anh"
+      },
+      "original": "Ngôn ngữ gốc: {lang}",
+      "available": "có bản: {list}",
+      "fallback": "Sản phẩm chưa có bản dịch cho ngôn ngữ đang chọn, đang hiển thị bản {lang}. Phân tích lại với bản dịch để xem đúng ngôn ngữ.",
+      "badgeTitle": "Chỉ có bản {lang}"
     }
   }
 }

@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input, Select } from '@/components/ui/form-controls';
 import { Table, TBody, TD, TH, THead, TR } from '@/components/ui/table';
 import { Link } from '@/i18n/navigation';
-import { useListings } from '@/lib/queries';
+import { useContentLanguage, useListings } from '@/lib/queries';
 import { formatDateTime, formatNumber } from '@/lib/utils';
 
 const PAGE = 25;
@@ -20,6 +20,8 @@ export default function ListingsPage() {
   const t = useTranslations('listings');
   const tt = useTranslations('claimTypes');
   const locale = useLocale();
+  const tl = useTranslations('listing.languages');
+  const contentLang = useContentLanguage();
   const [search, setSearch] = useState('');
   const [q, setQ] = useState('');
   const [claimType, setClaimType] = useState<ClaimType | ''>('');
@@ -99,6 +101,9 @@ export default function ListingsPage() {
                       <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
                         {l.externalId && <span className="font-mono">{l.externalId}</span>}
                         {l.isSynthetic && <Badge variant="muted">{t('synthetic')}</Badge>}
+                        {l.displayLanguage !== contentLang && (
+                          <Badge variant="outline">{tl('badgeTitle', { lang: tl(`names.${l.displayLanguage}`) })}</Badge>
+                        )}
                       </div>
                     </TD>
                     <TD className="text-sm text-muted-foreground">{l.brand ?? '-'}</TD>

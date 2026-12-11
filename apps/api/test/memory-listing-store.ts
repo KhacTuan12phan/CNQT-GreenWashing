@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import type { ListingDetail, ListingInput } from '@cnqt/shared';
+import { localizeListing, type ListingDetail, type ListingInput } from '@cnqt/shared';
 import type { AuditActor, AuditEntry } from '../src/lib/audit';
 import type { LlmCallRecord } from '../src/modules/llm/structured';
-import { derivedCertifications, sortClaims, type ListingStore } from '../src/modules/listings/store';
+import { derivedCertifications, listingLanguages, sortClaims, type ListingStore } from '../src/modules/listings/store';
 
 interface Stored {
   tenantId: string;
@@ -41,12 +41,15 @@ export function memoryListingStore(opts: { quota?: Record<string, number> } = {}
       const created = id === null;
       const prev = id ? listings.get(id) : undefined;
       id ??= randomUUID();
-      const claims = args.claims.map((c) => ({ ...c, id: randomUUID(), finalVerdict: null, needsReview: false }));
+      const claims = args.claims.map(({ llmCallId: _llm, ...c }) => ({ ...c, id: randomUUID(), finalVerdict: null, needsReview: false }));
       const { input } = args;
       const detail: ListingDetail = {
         id,
         externalId: input.externalId ?? null,
         sellerExternalId: input.sellerExternalId ?? null,
+        language: input.language,
+        languages: listingLanguages(input.language, input.translations),
+        translations: input.translations,
         title: input.title,
         description: input.description,
         bullets: input.bullets,
@@ -72,7 +75,7 @@ export function memoryListingStore(opts: { quota?: Record<string, number> } = {}
           ...input.certifications.map((c) => ({ id: randomUUID(), rawLabel: c.label, licenseNo: c.licenseNo ?? null, claimId: null })),
           ...derivedCertifications(
             input.certifications,
-            args.claims.map((claim, index) => ({ index, claim })),
+            args.claims.map((claim, index) => ({ index, claim })).filter((x) => x.claim.language === input.language),
           ).map((d) => ({ id: randomUUID(), rawLabel: d.label, licenseNo: null, claimId: claims[d.index]!.id })),
         ],
         assets: input.imageUrls.map((url) => ({ id: randomUUID(), kind: 'product' as const, url, width: null, height: null })),
@@ -97,19 +100,25 @@ export function memoryListingStore(opts: { quota?: Record<string, number> } = {}
         .filter((s) => !q.q || s.detail.title.toLowerCase().includes(q.q.toLowerCase()))
         .filter((s) => !q.claimType || s.detail.claims.some((c) => c.type === q.claimType));
       return {
-        items: all.slice(q.offset, q.offset + q.limit).map((s) => ({
+        items: all.slice(q.offset, q.offset + q.limit).map((s) => {
+          const shown = localizeListing(s.detail, q.lang ?? s.detail.language);
+          return {
           id: s.detail.id,
           externalId: s.detail.externalId,
-          title: s.detail.title,
+          language: s.detail.language,
+          languages: s.detail.languages,
+          displayLanguage: shown.language,
+          title: shown.title,
           brand: s.detail.brand,
           category: s.detail.category,
           status: s.detail.status,
           isSynthetic: s.detail.isSynthetic,
           createdAt: s.detail.createdAt,
           analyzedAt: s.detail.analyzedAt,
-          claimCount: s.detail.claims.length,
-          claimTypes: [...new Set(s.detail.claims.map((c) => c.type))].sort(),
-        })),
+          claimCount: shown.claims.length,
+          claimTypes: [...new Set(shown.claims.map((c) => c.type))].sort(),
+          };
+        }),
         total: all.length,
         limit: q.limit,
         offset: q.offset,

@@ -6,6 +6,7 @@ export * from './schemas/webhook';
 export * from './schemas/listing';
 export * from './fiber';
 export * from './text';
+export * from './language';
 export * from './schemas/claim';
 export * from './claim-heuristics';
 export * from './schemas/verification';

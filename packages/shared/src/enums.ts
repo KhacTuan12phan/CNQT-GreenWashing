@@ -68,3 +68,7 @@ export type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 /** Nhóm sợi sau chuẩn hoá. */
 export const FIBER_FAMILIES = ['natural', 'synthetic', 'regenerated_cellulosic', 'animal', 'other'] as const;
 export type FiberFamily = (typeof FIBER_FAMILIES)[number];
+
+/** Ngôn ngữ nội dung sản phẩm (trùng với locale của giao diện web). */
+export const CONTENT_LANGUAGES = ['vi', 'en'] as const;
+export type ContentLanguage = (typeof CONTENT_LANGUAGES)[number];

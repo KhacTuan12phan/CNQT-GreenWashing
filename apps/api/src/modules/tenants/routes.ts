@@ -6,6 +6,7 @@ import {
   createTenantInputSchema,
   joinDemoInputSchema,
   meSchema,
+  overviewQuerySchema,
   overviewSchema,
   tenantSchema,
   tenantSettingsSchema,
@@ -167,11 +168,25 @@ export const tenantRoutes: FastifyPluginAsyncZod = async (app) => {
     '/api/v1/tenant/overview',
     {
       config: { auth: { mode: 'user' } },
-      schema: { tags: ['account'], summary: 'Số liệu tổng quan tính từ DB', response: { 200: overviewSchema } },
+      schema: {
+        tags: ['account'],
+        summary: 'Số liệu tổng quan tính từ DB',
+        description: 'Claim đếm theo ngôn ngữ hiển thị `lang`: mỗi sản phẩm lấy bản đúng `lang` nếu có, không thì bản gốc.',
+        querystring: overviewQuerySchema,
+        response: { 200: overviewSchema },
+      },
     },
     async (req) =>
       withTenant(db, tenantCtx(req), async (trx) => {
-        const count = async (table: 'listings' | 'claims' | 'reviews') =>
+        const lang = req.query.lang ?? null;
+        // Claim thuộc bản ngôn ngữ đang hiển thị của sản phẩm chứa nó
+        const shownClaims = (verifiedOnly: boolean) =>
+          sql<{ n: string }>`
+            select count(*) as n from public.claims c join public.listings l on l.id = c.listing_id
+            where c.language = (case when ${lang}::text is not null and (l.language = ${lang}::text or l.translations ? ${lang}::text)
+                                     then ${lang}::text else l.language end)
+              ${verifiedOnly ? sql`and c.final_verdict is not null` : sql``}`;
+        const count = async (table: 'listings' | 'reviews') =>
           Number((await trx.selectFrom(table).select((eb) => eb.fn.countAll().as('n')).executeTakeFirstOrThrow()).n);
         const activeApiKeys = Number(
           (
@@ -184,17 +199,9 @@ export const tenantRoutes: FastifyPluginAsyncZod = async (app) => {
         );
         return {
           listings: await count('listings'),
-          claims: await count('claims'),
+          claims: Number((await shownClaims(false).execute(trx)).rows[0]?.n ?? 0),
           // Số claim đã được thẩm định ba nhánh (có kết luận gộp), không phải số dòng verifications
-          verifications: Number(
-            (
-              await trx
-                .selectFrom('claims')
-                .select((eb) => eb.fn.countAll().as('n'))
-                .where('final_verdict', 'is not', null)
-                .executeTakeFirstOrThrow()
-            ).n,
-          ),
+          verifications: Number((await shownClaims(true).execute(trx)).rows[0]?.n ?? 0),
           reviews: await count('reviews'),
           activeApiKeys,
         };

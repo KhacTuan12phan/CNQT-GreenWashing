@@ -4,6 +4,7 @@ import {
   parseFiberComposition,
   type AnalysisMeta,
   type Claim,
+  type ContentLanguage,
   type DetectedClaim,
   type FiberAnalysis,
   type FiberParseResult,
@@ -11,6 +12,7 @@ import {
   type ListingInput,
   type ListingListQuery,
   type ListingListResponse,
+  type ListingTranslations,
   type RetrievedRule,
   type RuleRef,
   type Verification,
@@ -32,10 +34,11 @@ import { consumeApiKeyQuota } from '../api-keys/service';
 import type { LlmCallRecord } from '../llm/structured';
 
 export interface SaveAnalysisArgs {
-  input: ListingInput;
+  input: ListingInput & { language: ContentLanguage };
   inputHash: Buffer;
   fibers: FiberParseResult;
-  claims: DetectedClaim[];
+  /** Claim của mọi bản ngôn ngữ; llmCallId là lệnh gọi LLM đã sinh ra claim (null nếu heuristic). */
+  claims: (DetectedClaim & { language: ContentLanguage; llmCallId: string | null })[];
   meta: AnalysisMeta;
   llmCallId: string | null;
   /** Phân tích lại một listing đã có (theo id). */
@@ -85,6 +88,7 @@ export function sortClaims<T extends Pick<Claim, 'source' | 'sourceIndex' | 'spa
 export function toClaimDto(c: ClaimRow): Claim {
   return {
     id: c.id,
+    language: c.language,
     type: c.type,
     source: c.source,
     sourceIndex: c.source_index,
@@ -173,6 +177,11 @@ export function toVerificationDto(v: VerificationRow, rules: Map<string, RuleRef
   };
 }
 
+/** Ngôn ngữ gốc trước, rồi các bản dịch có nội dung. */
+export function listingLanguages(language: ContentLanguage, translations: ListingTranslations): ContentLanguage[] {
+  return [language, ...(['vi', 'en'] as const).filter((x) => x !== language && translations[x])];
+}
+
 const BRANCH_ORDER = { attribute: 0, certification: 1, legal: 2 } as const;
 
 export function toListingDetail(
@@ -189,10 +198,14 @@ export function toListingDetail(
 ): ListingDetail {
   const meta = (typeof l.analysis_meta === 'string' ? JSON.parse(l.analysis_meta) : l.analysis_meta) as AnalysisMeta;
   const rules = extra.rules ?? new Map<string, RuleRefRow>();
+  const translations = json<ListingTranslations>(l.translations ?? {});
   return {
     id: l.id,
     externalId: l.external_id,
     sellerExternalId: extra.sellerExternalId,
+    language: l.language,
+    languages: listingLanguages(l.language, translations),
+    translations,
     title: l.title,
     description: l.description,
     bullets: l.bullets,
@@ -340,6 +353,8 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
         const fields = {
           seller_id: sellerId,
           external_id: input.externalId ?? null,
+          language: input.language,
+          translations: JSON.stringify(input.translations),
           title: input.title,
           description: input.description,
           bullets: input.bullets,
@@ -436,7 +451,8 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
                 rationale: c.rationale,
                 detector: c.detector,
                 confidence: c.confidence,
-                llm_call_id: c.detector === 'llm' ? args.llmCallId : null,
+                llm_call_id: c.llmCallId,
+                language: c.language,
               })),
             )
             .returning('id')
@@ -446,9 +462,10 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
 
         const certRows = [
           ...input.certifications.map((c) => ({ raw_label: c.label, license_no_raw: c.licenseNo ?? null, claim_id: null })),
+          // Chỉ lấy chứng nhận từ bản gốc để không nhân đôi khi bản dịch nhắc lại cùng nhãn
           ...derivedCertifications(
             input.certifications,
-            args.claims.map((claim, index) => ({ index, claim })),
+            args.claims.map((claim, index) => ({ index, claim })).filter((x) => x.claim.language === input.language),
           ).map((d) => ({ raw_label: d.label, license_no_raw: null, claim_id: claimIds[d.index] ?? null })),
         ];
         if (certRows.length > 0) {
@@ -481,6 +498,8 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
           before,
           after: {
             inputHash: args.inputHash.toString('hex'),
+            language: input.language,
+            languages: listingLanguages(input.language, input.translations),
             claimCount: args.claims.length,
             claimTypes: [...new Set(args.claims.map((c) => c.type))],
             detector: args.meta.detector,
@@ -503,7 +522,13 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
         if (q.q) {
           const like = `%${q.q.replace(/[\\%_]/g, (m) => `\\${m}`)}%`;
           base = base.where((eb) =>
-            eb.or([eb('l.title', 'ilike', like), eb('l.external_id', 'ilike', like), eb('l.brand', 'ilike', like)]),
+            eb.or([
+              eb('l.title', 'ilike', like),
+              eb(sql<string>`l.translations->'vi'->>'title'`, 'ilike', like),
+              eb(sql<string>`l.translations->'en'->>'title'`, 'ilike', like),
+              eb('l.external_id', 'ilike', like),
+              eb('l.brand', 'ilike', like),
+            ]),
           );
         }
         if (q.claimType) {
@@ -518,11 +543,17 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
             ),
           );
         }
+        // Ngôn ngữ hiển thị của từng dòng: `lang` nếu sản phẩm có bản đó, không thì ngôn ngữ gốc
+        const lang = q.lang ?? null;
+        const display = sql<ContentLanguage>`(case when ${lang}::text is not null and (l.language = ${lang}::text or l.translations ? ${lang}::text) then ${lang}::text else l.language end)`;
         const [rows, total] = await Promise.all([
           base
             .select([
               'l.id',
               'l.external_id',
+              'l.language',
+              'l.translations',
+              display.as('display_language'),
               'l.title',
               'l.brand',
               'l.category',
@@ -530,8 +561,8 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
               'l.is_synthetic',
               'l.created_at',
               'l.analyzed_at',
-              sql<number>`(select count(*)::int from public.claims c where c.listing_id = l.id)`.as('claim_count'),
-              sql<string[]>`(select coalesce(array_agg(distinct c.type::text order by c.type::text), '{}') from public.claims c where c.listing_id = l.id)`.as(
+              sql<number>`(select count(*)::int from public.claims c where c.listing_id = l.id and c.language = ${display})`.as('claim_count'),
+              sql<string[]>`(select coalesce(array_agg(distinct c.type::text order by c.type::text), '{}') from public.claims c where c.listing_id = l.id and c.language = ${display})`.as(
                 'claim_types',
               ),
             ])
@@ -543,10 +574,16 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
           base.select((eb) => eb.fn.countAll<string>().as('n')).executeTakeFirst(),
         ]);
         return {
-          items: rows.map((r) => ({
+          items: rows.map((r) => {
+            const translations = json<ListingTranslations>(r.translations ?? {});
+            const shown = r.display_language;
+            return {
             id: r.id,
             externalId: r.external_id,
-            title: r.title,
+            language: r.language,
+            languages: listingLanguages(r.language, translations),
+            displayLanguage: shown,
+            title: shown === r.language ? r.title : (translations[shown]?.title ?? r.title),
             brand: r.brand,
             category: r.category,
             status: r.status,
@@ -555,7 +592,8 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
             analyzedAt: iso(r.analyzed_at),
             claimCount: Number(r.claim_count),
             claimTypes: r.claim_types as ListingListResponse['items'][number]['claimTypes'],
-          })),
+            };
+          }),
           total: Number(total?.n ?? 0),
           limit: q.limit,
           offset: q.offset,
@@ -587,6 +625,8 @@ export function createPgListingStore(db: Kysely<DB>): ListingStore {
         ]);
         return {
           externalId: l.external_id ?? undefined,
+          language: l.language,
+          translations: json<ListingTranslations>(l.translations ?? {}),
           title: l.title,
           description: l.description,
           bullets: l.bullets,

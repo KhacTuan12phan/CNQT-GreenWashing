@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { JURISDICTIONS, MEMBER_ROLES, TENANT_TYPES } from '../enums';
+import { CONTENT_LANGUAGES, JURISDICTIONS, MEMBER_ROLES, TENANT_TYPES } from '../enums';
 
 /** Tham số nghiệp vụ mặc định cấu hình theo tenant. */
 export const tenantSettingsSchema = z.object({
@@ -69,6 +69,9 @@ export type InviteMemberInput = z.infer<typeof inviteMemberInputSchema>;
 export const updateMemberRoleInputSchema = z.object({
   role: z.enum(MEMBER_ROLES),
 });
+
+/** Đếm claim theo ngôn ngữ hiển thị (mỗi sản phẩm: bản đúng `lang` nếu có, không thì bản gốc). */
+export const overviewQuerySchema = z.object({ lang: z.enum(CONTENT_LANGUAGES).optional() });
 
 export const overviewSchema = z.object({
   listings: z.number().int(),

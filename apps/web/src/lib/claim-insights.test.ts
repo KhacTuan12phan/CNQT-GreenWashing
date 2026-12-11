@@ -13,6 +13,7 @@ import {
 
 const claim = (over: Partial<Claim>): Claim => ({
   id: '00000000-0000-4000-8000-000000000001',
+  language: 'vi',
   type: 'C1_generic',
   source: 'description',
   sourceIndex: null,
