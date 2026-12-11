@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Suspense, useState, type ReactNode } from 'react';
 import { z } from 'zod';
 import { AuditScene } from '@/components/auth/audit-scene';
-import { OtpInput } from '@/components/auth/otp-input';
+import { OTP_LENGTH, OtpInput } from '@/components/auth/otp-input';
 import { CnqtMark, CnqtWordmark, LEAF_COLORS, MEMBER_LETTERS } from '@/components/brand/cnqt-logo';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import { useRouter } from '@/i18n/navigation';
@@ -116,7 +116,7 @@ function LoginForm() {
     e.preventDefault();
     if (!sentTo) return;
     const token = code.replace(/\D/g, '');
-    if (token.length < 6) return setError(t('invalidCode'));
+    if (token.length < OTP_LENGTH) return setError(t('invalidCode'));
     setPending(true);
     setError(null);
     const { error: err } = await getSupabaseBrowser().auth.verifyOtp({
@@ -184,7 +184,7 @@ function LoginForm() {
           </div>
           {errorText}
           {resent && <p className="text-[13px] text-moss">{t('resent')}</p>}
-          <PrimaryButton pending={pending} disabled={code.length < 6}>
+          <PrimaryButton pending={pending} disabled={code.length < OTP_LENGTH}>
             {pending ? t('verifying') : t('verify')}
           </PrimaryButton>
           <div className="flex items-center justify-between text-[13px]">

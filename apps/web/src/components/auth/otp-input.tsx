@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 
-const MIN_CELLS = 6;
-const MAX_LENGTH = 10;
+/** Supabase gửi mã 8 chữ số (Authentication → Email OTP length). */
+export const OTP_LENGTH = 8;
 
 /**
  * Ô nhập mã xác thực tách từng chữ số. Bên dưới là MỘT <input> thật (trong suốt, phủ kín dãy ô) nên gõ,
@@ -24,9 +24,7 @@ export function OtpInput({
   autoFocus?: boolean;
 }) {
   const [focused, setFocused] = useState(false);
-  // Mặc định 6 ô; khi đã đủ 6 số thì thêm 1 ô cho mã dài hơn, tối đa 10.
-  const cells = value.length >= MIN_CELLS ? Math.min(value.length + 1, MAX_LENGTH) : MIN_CELLS;
-  const activeIndex = Math.min(value.length, cells - 1);
+  const activeIndex = Math.min(value.length, OTP_LENGTH - 1);
 
   return (
     <div className="relative">
@@ -35,17 +33,17 @@ export function OtpInput({
         type="text"
         inputMode="numeric"
         autoComplete="one-time-code"
-        maxLength={MAX_LENGTH}
+        maxLength={OTP_LENGTH}
         autoFocus={autoFocus}
         value={value}
         aria-invalid={invalid || undefined}
-        onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, MAX_LENGTH))}
+        onChange={(e) => onChange(e.target.value.replace(/\D/g, '').slice(0, OTP_LENGTH))}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="absolute inset-0 z-10 h-full w-full cursor-text text-base opacity-0"
       />
       <div aria-hidden className="flex gap-2">
-        {Array.from({ length: cells }, (_, i) => {
+        {Array.from({ length: OTP_LENGTH }, (_, i) => {
           const digit = value[i];
           const active = focused && i === activeIndex;
           return (
