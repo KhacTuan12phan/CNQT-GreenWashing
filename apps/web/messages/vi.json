@@ -143,7 +143,7 @@
     "statsNote": "Số liệu tính trực tiếp từ cơ sở dữ liệu của tenant.",
     "roadmapTitle": "Lộ trình chức năng",
     "roadmap": {
-      "g2": "G2 · Tách thành phần sợi, phát hiện & phân loại tuyên bố C1–C6, trang Phân tích",
+      "g2": "G2 · Tách thành phần sợi, phát hiện & phân loại tuyên bố C1-C6, trang Phân tích",
       "g3": "G3 · Thẩm định ba chiều (thuộc tính, chứng nhận, quy tắc pháp lý có trích dẫn)",
       "g4": "G4 · Chấm điểm rủi ro XGBoost + giải thích SHAP",
       "g5": "G5 · Sàng lọc CSV theo lô, hàng đợi rà soát, audit log",
@@ -392,7 +392,7 @@
     "notAnalyzed": "Chưa phân tích",
     "prev": "Trước",
     "next": "Sau",
-    "pageInfo": "{from}–{to} / {total}"
+    "pageInfo": "{from}-{to} / {total}"
   },
   "listing": {
     "back": "Danh sách sản phẩm",

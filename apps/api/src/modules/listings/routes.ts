@@ -18,7 +18,9 @@ import type { ListingStore } from './store';
 const idParams = z.object({ id: z.uuid() });
 const ASSET_KINDS = ['product', 'certificate'] as const;
 
-const writeAuth = { auth: { mode: 'any' as const, scopes: ['listings:write' as const], roles: WRITER_ROLES } };
+const writeAuth = {
+  auth: { mode: 'any' as const, scopes: ['listings:write' as const], roles: WRITER_ROLES },
+};
 const readAuth = { auth: { mode: 'any' as const, scopes: ['listings:read' as const] } };
 const writerUserAuth = { auth: { mode: 'user' as const, roles: WRITER_ROLES } };
 
@@ -54,7 +56,7 @@ export const listingRoutes: FastifyPluginAsyncZod<ListingRoutesOptions> = async 
       config: writeAuth,
       schema: {
         tags: ['listings'],
-        summary: 'Phân tích một sản phẩm: thành phần sợi + phát hiện, phân loại tuyên bố xanh (C1–C6)',
+        summary: 'Phân tích một sản phẩm: thành phần sợi + phát hiện, phân loại tuyên bố xanh (C1-C6)',
         description:
           'Kết quả là gợi ý để con người rà soát, không phải kết luận pháp lý. Nếu gửi externalId đã tồn tại, ' +
           'sản phẩm được cập nhật và phân tích lại. Mỗi lần gọi bằng API key trừ 1 đơn vị hạn mức tháng.',

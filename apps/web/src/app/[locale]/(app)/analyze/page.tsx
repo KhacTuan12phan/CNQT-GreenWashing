@@ -44,7 +44,7 @@ const EMPTY: FormState = {
 };
 
 const EXAMPLE: FormState = {
-  title: 'Recycled Polyester Puffer Jacket – Eco Collection',
+  title: 'Recycled Polyester Puffer Jacket - Eco Collection',
   description:
     'Stay warm while saving the planet. This puffer is made with recycled materials and is fully recyclable at end of life. Carbon neutral shipping.',
   bullets: 'Eco-friendly fabric\nWater-repellent finish\nMachine washable',
@@ -93,7 +93,8 @@ export default function AnalyzePage() {
   const toastError = useToastError();
   const [form, setForm] = useState<FormState>(EMPTY);
 
-  const set = (k: keyof FormState) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: keyof FormState) => (e: { target: { value: string } }) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }));
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -134,7 +135,13 @@ export default function AnalyzePage() {
             </Field>
             <Field>
               <Label htmlFor="description">{t('fields.description')}</Label>
-              <Textarea id="description" rows={5} maxLength={20000} value={form.description} onChange={set('description')} />
+              <Textarea
+                id="description"
+                rows={5}
+                maxLength={20000}
+                value={form.description}
+                onChange={set('description')}
+              />
             </Field>
             <div className="grid gap-4 md:grid-cols-2">
               <Field>
@@ -193,7 +200,12 @@ export default function AnalyzePage() {
               </Field>
               <Field>
                 <Label htmlFor="sellerExternalId">{t('fields.sellerExternalId')}</Label>
-                <Input id="sellerExternalId" maxLength={120} value={form.sellerExternalId} onChange={set('sellerExternalId')} />
+                <Input
+                  id="sellerExternalId"
+                  maxLength={120}
+                  value={form.sellerExternalId}
+                  onChange={set('sellerExternalId')}
+                />
               </Field>
               <div className="grid grid-cols-2 gap-4">
                 <Field>
@@ -215,7 +227,12 @@ export default function AnalyzePage() {
               </div>
             </CardContent>
           </Card>
-          <Button type="submit" size="lg" className="w-full" disabled={analyze.isPending || form.title.trim() === ''}>
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full"
+            disabled={analyze.isPending || form.title.trim() === ''}
+          >
             {analyze.isPending && <Loader2Icon className="size-4 animate-spin" />}
             {analyze.isPending ? t('submitting') : t('submit')}
           </Button>

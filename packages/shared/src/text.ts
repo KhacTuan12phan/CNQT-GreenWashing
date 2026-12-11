@@ -6,12 +6,8 @@
 export function foldKeepLength(s: string): string {
   let out = '';
   for (const ch of s) {
-    let f = ch
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/[đĐ]/g, 'd')
-      .toLowerCase();
-    if (f === '-' || f === '_' || f === '‐' || f === '‑' || f === '–') f = ' ';
+    let f = ch.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
+    if (f === '-' || f === '_' || f === '‐' || f === '‑' || f === '-') f = ' ';
     if (f.length !== ch.length) f = ' '.repeat(ch.length);
     out += f;
   }

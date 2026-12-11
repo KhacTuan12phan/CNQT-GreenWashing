@@ -70,7 +70,7 @@ create table public.usage_metrics (
 create index usage_metrics_tenant_created_idx on public.usage_metrics (tenant_id, created_at desc);
 create index usage_metrics_created_brin on public.usage_metrics using brin (created_at);
 
--- SUS: 10 câu, thang 1–5. Điểm = 2.5 × [Σ(câu lẻ − 1) + Σ(5 − câu chẵn)]
+-- SUS: 10 câu, thang 1-5. Điểm = 2.5 × [Σ(câu lẻ − 1) + Σ(5 − câu chẵn)]
 create table public.survey_responses (
   id          uuid primary key default gen_random_uuid(),
   tenant_id   uuid not null references public.tenants (id) on delete cascade,

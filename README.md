@@ -6,15 +6,15 @@ Nền tảng PaaS đa người thuê (multi-tenant) phát hiện, thẩm định
 
 ## Trạng thái
 
-| Giai đoạn | Nội dung | Trạng thái |
-|---|---|---|
-| **G1** | Monorepo, schema DB + RLS + seed, Auth + tenant + API key + webhook (đăng ký) | ✅ |
-| **G2** | Tách thành phần sợi, phát hiện/phân loại tuyên bố C1–C6 (LLM + heuristic), ingestion, trang Analyze / Sản phẩm | ✅ |
-| G3 | Thẩm định ba chiều (thuộc tính, chứng nhận, quy tắc pháp lý pgvector + BM25 + LLM giám khảo) | ⏳ |
-| G4 | XGBoost + SHAP + hiệu chỉnh xác suất | ⏳ |
-| G5 | Batch CSV + queue + hàng đợi rà soát + gửi webhook | ⏳ |
-| G6 | Lớp tài chính: hedonic, EC(t), EPE, ROI/NPV | ⏳ |
-| G7 | Metrics, SUS, OpenAPI hoàn chỉnh, tối ưu, deploy | ⏳ |
+| Giai đoạn | Nội dung                                                                                                       | Trạng thái |
+| --------- | -------------------------------------------------------------------------------------------------------------- | ---------- |
+| **G1**    | Monorepo, schema DB + RLS + seed, Auth + tenant + API key + webhook (đăng ký)                                  | ✅         |
+| **G2**    | Tách thành phần sợi, phát hiện/phân loại tuyên bố C1-C6 (LLM + heuristic), ingestion, trang Analyze / Sản phẩm | ✅         |
+| G3        | Thẩm định ba chiều (thuộc tính, chứng nhận, quy tắc pháp lý pgvector + BM25 + LLM giám khảo)                   | ⏳         |
+| G4        | XGBoost + SHAP + hiệu chỉnh xác suất                                                                           | ⏳         |
+| G5        | Batch CSV + queue + hàng đợi rà soát + gửi webhook                                                             | ⏳         |
+| G6        | Lớp tài chính: hedonic, EC(t), EPE, ROI/NPV                                                                    | ⏳         |
+| G7        | Metrics, SUS, OpenAPI hoàn chỉnh, tối ưu, deploy                                                               | ⏳         |
 
 ## Kiến trúc
 
@@ -47,12 +47,12 @@ flowchart LR
   A --> ST
 ```
 
-**Luồng xử lý một sản phẩm (G2–G4):**
+**Luồng xử lý một sản phẩm (G2-G4):**
 
 ```mermaid
 flowchart TD
   I[Đầu vào: title, description, bullets, badges,<br/>thành phần sợi, chứng nhận, giá…] --> N[Chuẩn hoá + tách sợi<br/>sợi, tỉ lệ %; bamboo ≠ viscose]
-  N --> C[Phát hiện tuyên bố xanh<br/>phân loại C1–C6]
+  N --> C[Phát hiện tuyên bố xanh<br/>phân loại C1-C6]
   C --> VA[a. Nhất quán thuộc tính<br/>Δf = s_claim − s_stated]
   C --> VB[b. Bằng chứng chứng nhận<br/>đối chiếu hệ thống + số giấy phép]
   C --> VC[c. Neo quy tắc pháp lý<br/>BM25 + pgvector top-k → LLM giám khảo<br/>bắt buộc trích rule trong tập truy xuất]
@@ -75,7 +75,7 @@ flowchart TD
 ```
 apps/web          Next.js 16 (App Router) + Tailwind 4 + shadcn/ui + React Query + next-intl (vi/en)
 apps/api          Fastify 5 + zod + OpenAPI (/docs) + Kysely
-services/ml       FastAPI (khung; XGBoost/SHAP/sentence-transformers từ G3–G4)
+services/ml       FastAPI (khung; XGBoost/SHAP/sentence-transformers từ G3-G4)
 packages/shared   zod schemas, enums, types dùng chung
 supabase/
   migrations/     SQL migrations (extensions, tenancy, catalog, knowledge, assessment, ops, grants, RLS)
@@ -94,11 +94,11 @@ supabase/
 
 1. Tạo project tại <https://supabase.com/dashboard> (gói Free là đủ cho dev).
 2. **Project Settings → API:** lấy Project URL, anon/publishable key, service_role/secret key, và JWT secret (nếu project còn dùng legacy JWT secret).
-3. **Connect → Connection string:** chọn **Session pooler** (cổng 5432, user `postgres.<project-ref>`), thay `[YOUR-PASSWORD]` bằng mật khẩu DB - **bỏ cả dấu `[ ]`** → `DATABASE_URL`. Không dùng *Direct* (`db.<ref>.supabase.co`) nếu mạng không có IPv6: host đó chỉ có IPv6, sẽ lỗi `ENOTFOUND`. *Transaction pooler* (6543) chưa được kiểm thử với script migrate/seed.
+3. **Connect → Connection string:** chọn **Session pooler** (cổng 5432, user `postgres.<project-ref>`), thay `[YOUR-PASSWORD]` bằng mật khẩu DB - **bỏ cả dấu `[ ]`** → `DATABASE_URL`. Không dùng _Direct_ (`db.<ref>.supabase.co`) nếu mạng không có IPv6: host đó chỉ có IPv6, sẽ lỗi `ENOTFOUND`. _Transaction pooler_ (6543) chưa được kiểm thử với script migrate/seed.
 4. **Authentication → URL Configuration:**
    - Site URL: `http://localhost:3000`
    - Redirect URLs: thêm `http://localhost:3000/auth/callback` (và URL production sau này).
-5. Supabase Free giới hạn số email gửi mỗi giờ; khi cần nhiều hơn, cấu hình SMTP riêng trong *Authentication → Emails*.
+5. Supabase Free giới hạn số email gửi mỗi giờ; khi cần nhiều hơn, cấu hình SMTP riêng trong _Authentication → Emails_.
 
 ### 2. Cấu hình và cài đặt
 
@@ -128,7 +128,7 @@ pnpm db:make-admin you@company.com
 
 ### 4. Gọi API bằng API key
 
-Tạo key ở *Cài đặt → API key*, sau đó:
+Tạo key ở _Cài đặt → API key_, sau đó:
 
 ```bash
 curl -H "x-api-key: cnqt_test_XXXXXXXX_YYYYYYYY…" http://localhost:4000/api/v1/whoami
@@ -142,14 +142,14 @@ curl -X POST http://localhost:4000/api/v1/listings/analyze \
   -d '{"externalId":"SKU-1","title":"Eco bamboo tee","composition":"95% bamboo, 5% elastane","description":"Made with sustainable bamboo. 100% biodegradable.","bullets":[],"badges":["OEKO-TEX"]}'
 ```
 
-| Endpoint | Mô tả |
-|---|---|
-| `POST /api/v1/listings/analyze` | tạo/cập nhật (theo `externalId`) + tách sợi + phát hiện claim C1–C6 |
-| `POST /api/v1/listings/:id/analyze` | phân tích lại từ dữ liệu đã lưu |
-| `GET /api/v1/listings` | danh sách, lọc `q`, `claimType`, phân trang `limit`/`offset` |
-| `GET /api/v1/listings/:id` | chi tiết: claims (span, s_claim, specificity), sợi, chứng nhận, ảnh, meta phân tích |
-| `POST /api/v1/uploads/cloudinary-signature` | chữ ký upload Cloudinary (thư mục `cnqt/<tenant>/<kind>`) |
-| `POST /api/v1/listings/:id/assets` | đăng ký ảnh đã upload (chỉ nhận asset trong thư mục của tenant) |
+| Endpoint                                    | Mô tả                                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `POST /api/v1/listings/analyze`             | tạo/cập nhật (theo `externalId`) + tách sợi + phát hiện claim C1-C6                 |
+| `POST /api/v1/listings/:id/analyze`         | phân tích lại từ dữ liệu đã lưu                                                     |
+| `GET /api/v1/listings`                      | danh sách, lọc `q`, `claimType`, phân trang `limit`/`offset`                        |
+| `GET /api/v1/listings/:id`                  | chi tiết: claims (span, s_claim, specificity), sợi, chứng nhận, ảnh, meta phân tích |
+| `POST /api/v1/uploads/cloudinary-signature` | chữ ký upload Cloudinary (thư mục `cnqt/<tenant>/<kind>`)                           |
+| `POST /api/v1/listings/:id/assets`          | đăng ký ảnh đã upload (chỉ nhận asset trong thư mục của tenant)                     |
 
 Bộ phát hiện claim (`CLAIM_DETECTOR`): `auto` dùng LLM khi có `ANTHROPIC_API_KEY`, không có thì dùng heuristic; `llm` / `heuristic` để ép chế độ. Mọi lời gọi LLM, kể cả khi lỗi hoặc bị từ chối, đều ghi vào `llm_calls` (model, token, chi phí, hash prompt). Khi LLM lỗi, từ chối hoặc trả JSON sai schema, hệ thống tự chuyển sang heuristic và ghi lý do vào `analysis_meta.fallbackReason`. Mỗi trích dẫn LLM trả về phải khớp **nguyên văn** với trường nguồn; không khớp thì bị loại (`droppedClaims`).
 
@@ -185,31 +185,31 @@ docker compose up --build    # api :4000, web :3000, ml :8000 - DB vẫn là Sup
 
 Xem chú thích đầy đủ trong [.env.example](.env.example).
 
-| Biến | Dùng ở | Ghi chú |
-|---|---|---|
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | api | service key chỉ ở server (mời thành viên) |
-| `SUPABASE_JWT_SECRET` | api | để trống → xác minh JWT qua JWKS |
-| `DATABASE_URL`, `DATABASE_SSL` | api, scripts | user `postgres`; API tự hạ quyền xuống `app_api` |
-| `APP_ENCRYPTION_KEY` | api | 32 byte base64, mã hoá secret webhook |
-| `API_KEY_ENV` | api | `test` / `live` |
-| `ALLOW_DEMO_JOIN` | api | cho phép tham gia tenant demo |
-| `WEB_ORIGIN` | api | CORS + link mời |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_API_URL` | web | nhúng lúc build |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | api | model đọc từ env (mặc định `claude-opus-5-5`) |
-| `ANTHROPIC_EFFORT`, `ANTHROPIC_TIMEOUT_MS`, `ANTHROPIC_MAX_RETRIES` | api | `effort` mặc định `low`; `none` = không gửi |
-| `LLM_PRICE_INPUT_PER_MTOK`, `LLM_PRICE_OUTPUT_PER_MTOK` | api | ghi đè đơn giá khi tính chi phí |
-| `CLAIM_DETECTOR` | api | `auto` \| `llm` \| `heuristic` |
-| `CLOUDINARY_*` | api | signed upload; thiếu biến thì endpoint upload trả 503 `NOT_CONFIGURED` |
-| `ML_SERVICE_URL`, `ML_INTERNAL_TOKEN` | api, ml | |
+| Biến                                                                               | Dùng ở       | Ghi chú                                                                |
+| ---------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------- |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`                                        | api          | service key chỉ ở server (mời thành viên)                              |
+| `SUPABASE_JWT_SECRET`                                                              | api          | để trống → xác minh JWT qua JWKS                                       |
+| `DATABASE_URL`, `DATABASE_SSL`                                                     | api, scripts | user `postgres`; API tự hạ quyền xuống `app_api`                       |
+| `APP_ENCRYPTION_KEY`                                                               | api          | 32 byte base64, mã hoá secret webhook                                  |
+| `API_KEY_ENV`                                                                      | api          | `test` / `live`                                                        |
+| `ALLOW_DEMO_JOIN`                                                                  | api          | cho phép tham gia tenant demo                                          |
+| `WEB_ORIGIN`                                                                       | api          | CORS + link mời                                                        |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_API_URL` | web          | nhúng lúc build                                                        |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`                                             | api          | model đọc từ env (mặc định `claude-opus-5-5`)                          |
+| `ANTHROPIC_EFFORT`, `ANTHROPIC_TIMEOUT_MS`, `ANTHROPIC_MAX_RETRIES`                | api          | `effort` mặc định `low`; `none` = không gửi                            |
+| `LLM_PRICE_INPUT_PER_MTOK`, `LLM_PRICE_OUTPUT_PER_MTOK`                            | api          | ghi đè đơn giá khi tính chi phí                                        |
+| `CLAIM_DETECTOR`                                                                   | api          | `auto` \| `llm` \| `heuristic`                                         |
+| `CLOUDINARY_*`                                                                     | api          | signed upload; thiếu biến thì endpoint upload trả 503 `NOT_CONFIGURED` |
+| `ML_SERVICE_URL`, `ML_INTERNAL_TOKEN`                                              | api, ml      |                                                                        |
 
 ## Triển khai
 
-| Thành phần | Nền tảng | Ghi chú |
-|---|---|---|
-| Web | **Vercel** | Root directory `apps/web`; đặt 3 biến `NEXT_PUBLIC_*`; thêm domain production vào Supabase Redirect URLs |
-| API | Railway / Render / Fly.io | Dockerfile `apps/api/Dockerfile` (build context = gốc repo); tiến trình chạy lâu (queue ở G5) |
-| ML | Railway / Render / Fly.io | Dockerfile `services/ml/Dockerfile`; đặt `ML_INTERNAL_TOKEN` ở cả API và ML |
-| DB/Auth/Storage | **Supabase** | chạy `pnpm db:migrate` với `DATABASE_URL` production trước khi deploy API |
+| Thành phần      | Nền tảng                  | Ghi chú                                                                                                  |
+| --------------- | ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Web             | **Vercel**                | Root directory `apps/web`; đặt 3 biến `NEXT_PUBLIC_*`; thêm domain production vào Supabase Redirect URLs |
+| API             | Railway / Render / Fly.io | Dockerfile `apps/api/Dockerfile` (build context = gốc repo); tiến trình chạy lâu (queue ở G5)            |
+| ML              | Railway / Render / Fly.io | Dockerfile `services/ml/Dockerfile`; đặt `ML_INTERNAL_TOKEN` ở cả API và ML                              |
+| DB/Auth/Storage | **Supabase**              | chạy `pnpm db:migrate` với `DATABASE_URL` production trước khi deploy API                                |
 
 Khi chạy nhiều instance API, rate limit hiện lưu trong bộ nhớ tiến trình - cần chuyển sang store dùng chung (Postgres/Redis).
 

@@ -2,7 +2,7 @@
  * Bộ phát hiện tuyên bố xanh dựa trên luật (heuristic) - chạy không cần LLM, tất định, giải thích được.
  * Dùng khi CLAIM_DETECTOR=heuristic, khi chưa cấu hình ANTHROPIC_API_KEY, hoặc làm phương án dự phòng khi gọi LLM lỗi.
  *
- * Phân loại C1–C6:
+ * Phân loại C1-C6:
  *   C1 generic         "eco-friendly", "sustainable", "kind to the planet", "thân thiện với môi trường"
  *   C2 material        "recycled polyester", "70% organic cotton", "bamboo", "plant-based"
  *   C3 certification   "GOTS certified", "OEKO-TEX", "certified", "chứng nhận"
@@ -40,7 +40,11 @@ export function sourceFields(input: ClaimDetectionInput): SourceField[] {
   ].filter((f) => f.text.trim().length > 0);
 }
 
-export function sourceText(input: ClaimDetectionInput, source: ClaimSource, sourceIndex: number | null): string | null {
+export function sourceText(
+  input: ClaimDetectionInput,
+  source: ClaimSource,
+  sourceIndex: number | null,
+): string | null {
   switch (source) {
     case 'title':
       return input.title;
@@ -59,7 +63,17 @@ export function sourceText(input: ClaimDetectionInput, source: ClaimSource, sour
 // Từ điển (đã bỏ dấu, chữ thường; khoảng trắng khớp 1+ khoảng trắng; gạch nối đã thành khoảng trắng)
 // ---------------------------------------------------------------------------
 
-const GREEN_ADJ = ['conscious', 'eco', 'green', 'sustainable', 'responsible', 'planet', 'earth', 'ethical', 'better'];
+const GREEN_ADJ = [
+  'conscious',
+  'eco',
+  'green',
+  'sustainable',
+  'responsible',
+  'planet',
+  'earth',
+  'ethical',
+  'better',
+];
 const COLLECTION_NOUNS = ['collection', 'line', 'range', 'edit', 'capsule', 'selection'];
 
 const C6 = [
@@ -186,7 +200,12 @@ const C5 = [
 ];
 
 /** Từ chỉ thuộc tính vật liệu (mở rộng span, suy ra sợi/tỷ lệ). */
-const C2_QUALIFIED: { pattern: string; qualifier: ClaimQualifier | null; bamboo?: boolean; viOrder?: boolean }[] = [
+const C2_QUALIFIED: {
+  pattern: string;
+  qualifier: ClaimQualifier | null;
+  bamboo?: boolean;
+  viOrder?: boolean;
+}[] = [
   { pattern: 'recycled', qualifier: 'recycled' },
   { pattern: 'post consumer recycled', qualifier: 'recycled' },
   { pattern: 'pre consumer recycled', qualifier: 'recycled' },
@@ -337,10 +356,14 @@ function sentenceBefore(folded: string, pos: number, max = 60): string {
 }
 
 function sentenceAround(folded: string, start: number, end: number): string {
-  return sentenceBefore(folded, start, 80) + folded.slice(start, end) + folded.slice(end, end + 80).split(/[.!?\n]/)[0];
+  return (
+    sentenceBefore(folded, start, 80) +
+    folded.slice(start, end) +
+    folded.slice(end, end + 80).split(/[.!?\n]/)[0]
+  );
 }
 
-/** Thử khớp tên sợi ở 1–2 từ ngay sau vị trí. */
+/** Thử khớp tên sợi ở 1-2 từ ngay sau vị trí. */
 function fiberAfter(folded: string, end: number): { fiber: string; end: number } | null {
   const m = /^(\s+)([a-z0-9]+)(?:(\s+)([a-z0-9]+))?/.exec(folded.slice(end));
   if (!m) return null;
@@ -353,7 +376,7 @@ function fiberAfter(folded: string, end: number): { fiber: string; end: number }
   return one ? { fiber: one, end: end + m[1]!.length + w1.length } : null;
 }
 
-/** Thử khớp tên sợi ở 1–2 từ ngay trước vị trí (trật tự tiếng Việt: "polyester tái chế", "sợi bông hữu cơ"). */
+/** Thử khớp tên sợi ở 1-2 từ ngay trước vị trí (trật tự tiếng Việt: "polyester tái chế", "sợi bông hữu cơ"). */
 function fiberBefore(folded: string, start: number): { fiber: string; start: number } | null {
   const m = /(?:([a-z0-9]+)(\s+))?([a-z0-9]+)(\s+)$/.exec(folded.slice(Math.max(0, start - 40), start));
   if (!m) return null;
@@ -394,11 +417,15 @@ function collect(folded: string): Candidate[] {
     }
   };
 
-  each(RE.c6, (cue, s, e) => out.push(base('C6_collection', s, e, cue, { priority: 5, specificity: 0.2, confidence: 0.75 })));
+  each(RE.c6, (cue, s, e) =>
+    out.push(base('C6_collection', s, e, cue, { priority: 5, specificity: 0.2, confidence: 0.75 })),
+  );
 
   each(RE.c3Scheme, (cue, s, e) => {
     // "GOTS certified", "OEKO-TEX® Standard 100 certified" → một claim
-    const suffix = /^\s*(?:®|™)?\s*(?:certified|certification|certificate|label|chung nhan)(?![a-z0-9])/.exec(folded.slice(e));
+    const suffix = /^\s*(?:®|™)?\s*(?:certified|certification|certificate|label|chung nhan)(?![a-z0-9])/.exec(
+      folded.slice(e),
+    );
     const e2 = suffix ? e + suffix[0].length : e;
     const lic = LICENSE_AFTER.exec(folded.slice(e2));
     const end = lic ? e2 + lic[0].length : e2;
@@ -428,7 +455,13 @@ function collect(folded: string): Candidate[] {
   each(RE.c5, (cue, s, e) => {
     const share = SHARE_BEFORE.exec(folded.slice(Math.max(0, s - 12), s));
     const start = share ? s - share[0].length : s;
-    out.push(base('C5_end_of_life', start, e, cue, { priority: 3, specificity: share ? 0.6 : 0.35, confidence: 0.75 }));
+    out.push(
+      base('C5_end_of_life', start, e, cue, {
+        priority: 3,
+        specificity: share ? 0.6 : 0.35,
+        confidence: 0.75,
+      }),
+    );
   });
 
   each(RE.c2q, (cue, s, e) => {
@@ -485,7 +518,9 @@ function collect(folded: string): Candidate[] {
 
   each(RE.c1, (cue, s, e) => {
     const ambiguous = ['conscious', 'responsible', 'ethical', 'eco', 'greener'].includes(cue);
-    out.push(base('C1_generic', s, e, cue, { priority: 1, specificity: 0.1, confidence: ambiguous ? 0.55 : 0.75 }));
+    out.push(
+      base('C1_generic', s, e, cue, { priority: 1, specificity: 0.1, confidence: ambiguous ? 0.55 : 0.75 }),
+    );
   });
 
   return out;

@@ -143,7 +143,7 @@
     "statsNote": "Figures are computed directly from the tenant's database.",
     "roadmapTitle": "Feature roadmap",
     "roadmap": {
-      "g2": "P2 · Fiber composition parsing, C1–C6 claim detection, Analyze page",
+      "g2": "P2 · Fiber composition parsing, C1-C6 claim detection, Analyze page",
       "g3": "P3 · Three-way verification (attributes, certifications, cited legal rules)",
       "g4": "P4 · XGBoost risk scoring + SHAP explanations",
       "g5": "P5 · CSV batch screening, review queue, audit log",
@@ -392,7 +392,7 @@
     "notAnalyzed": "Not analyzed",
     "prev": "Previous",
     "next": "Next",
-    "pageInfo": "{from}–{to} of {total}"
+    "pageInfo": "{from}-{to} of {total}"
   },
   "listing": {
     "back": "Listings",

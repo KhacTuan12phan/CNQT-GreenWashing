@@ -19,8 +19,6 @@
 import type { FiberFamily } from './enums';
 import { escapeRegExp as escapeRe, foldKeepLength, foldText, phraseRegExp as wordRe } from './text';
 
-
-
 export type FiberPart = 'shell' | 'lining' | 'filling' | 'trim';
 
 export interface FiberComponent {
@@ -71,25 +69,49 @@ interface FiberDef {
 
 const FIBERS: FiberDef[] = [
   // Tự nhiên (thực vật)
-  { fiber: 'cotton', family: 'natural', patterns: ['cotton', 'coton', 'baumwolle', 'algodon', 'cotone', 'bong', 'soi bong', 'co'] },
-  { fiber: 'linen', family: 'natural', patterns: ['linen', 'flax', 'lin', 'leinen', 'lino', 'lanh', 'vai lanh'] },
+  {
+    fiber: 'cotton',
+    family: 'natural',
+    patterns: ['cotton', 'coton', 'baumwolle', 'algodon', 'cotone', 'bong', 'soi bong', 'co'],
+  },
+  {
+    fiber: 'linen',
+    family: 'natural',
+    patterns: ['linen', 'flax', 'lin', 'leinen', 'lino', 'lanh', 'vai lanh'],
+  },
   { fiber: 'hemp', family: 'natural', patterns: ['hemp', 'chanvre', 'hanf', 'canapa', 'gai dau'] },
   { fiber: 'jute', family: 'natural', patterns: ['jute', 'day'] },
   { fiber: 'ramie', family: 'natural', patterns: ['ramie', 'gai'] },
   // Động vật
-  { fiber: 'wool', family: 'animal', patterns: ['wool', 'merino', 'merino wool', 'laine', 'wolle', 'lana', 'len', 'virgin wool', 'lambswool'] },
+  {
+    fiber: 'wool',
+    family: 'animal',
+    patterns: ['wool', 'merino', 'merino wool', 'laine', 'wolle', 'lana', 'len', 'virgin wool', 'lambswool'],
+  },
   { fiber: 'cashmere', family: 'animal', patterns: ['cashmere', 'cachemire', 'kaschmir'] },
   { fiber: 'alpaca', family: 'animal', patterns: ['alpaca'] },
   { fiber: 'mohair', family: 'animal', patterns: ['mohair'] },
   { fiber: 'angora', family: 'animal', patterns: ['angora'] },
   { fiber: 'silk', family: 'animal', patterns: ['silk', 'soie', 'seide', 'seta', 'lua', 'to tam'] },
-  { fiber: 'down', family: 'animal', patterns: ['down', 'duck down', 'goose down', 'long vit', 'long ngong'] },
+  {
+    fiber: 'down',
+    family: 'animal',
+    patterns: ['down', 'duck down', 'goose down', 'long vit', 'long ngong'],
+  },
   { fiber: 'feather', family: 'animal', patterns: ['feather', 'feathers', 'long vu'] },
   { fiber: 'leather', family: 'animal', patterns: ['leather', 'cuir', 'leder', 'da that'] },
   // Tái sinh cellulose
-  { fiber: 'viscose', family: 'regenerated_cellulosic', patterns: ['viscose', 'rayon', 'viscose rayon', 'viskose', 'viscosa'] },
+  {
+    fiber: 'viscose',
+    family: 'regenerated_cellulosic',
+    patterns: ['viscose', 'rayon', 'viscose rayon', 'viskose', 'viscosa'],
+  },
   { fiber: 'modal', family: 'regenerated_cellulosic', patterns: ['modal', 'tencel modal', 'lenzing modal'] },
-  { fiber: 'lyocell', family: 'regenerated_cellulosic', patterns: ['lyocell', 'tencel', 'tencel lyocell', 'lenzing lyocell'] },
+  {
+    fiber: 'lyocell',
+    family: 'regenerated_cellulosic',
+    patterns: ['lyocell', 'tencel', 'tencel lyocell', 'lenzing lyocell'],
+  },
   { fiber: 'cupro', family: 'regenerated_cellulosic', patterns: ['cupro', 'cuprammonium', 'bemberg'] },
   { fiber: 'acetate', family: 'regenerated_cellulosic', patterns: ['acetate', 'triacetate', 'acetat'] },
   // Tổng hợp
@@ -105,7 +127,11 @@ const FIBERS: FiberDef[] = [
     patterns: ['polyamide', 'nylon', 'pa', 'econyl', 'ni long', 'nilon', 'polyamid'],
     impliesRecycled: ['econyl'],
   },
-  { fiber: 'elastane', family: 'synthetic', patterns: ['elastane', 'spandex', 'lycra', 'elasthan', 'elastan', 'ea', 'el', 'soi dan hoi'] },
+  {
+    fiber: 'elastane',
+    family: 'synthetic',
+    patterns: ['elastane', 'spandex', 'lycra', 'elasthan', 'elastan', 'ea', 'el', 'soi dan hoi'],
+  },
   { fiber: 'acrylic', family: 'synthetic', patterns: ['acrylic', 'acrylique', 'acryl', 'pan'] },
   { fiber: 'modacrylic', family: 'synthetic', patterns: ['modacrylic'] },
   { fiber: 'polypropylene', family: 'synthetic', patterns: ['polypropylene', 'pp'] },
@@ -114,15 +140,43 @@ const FIBERS: FiberDef[] = [
   { fiber: 'metallic', family: 'other', patterns: ['metallic', 'metal', 'lurex'] },
 ];
 
-const RECYCLED_PATTERNS = ['recycled', 'recycle', 'recyclee', 'recycelt', 'riciclato', 'reciclado', 'tai che', 'post consumer', 'pre consumer'];
+const RECYCLED_PATTERNS = [
+  'recycled',
+  'recycle',
+  'recyclee',
+  'recycelt',
+  'riciclato',
+  'reciclado',
+  'tai che',
+  'post consumer',
+  'pre consumer',
+];
 const ORGANIC_PATTERNS = ['organic', 'organique', 'biologique', 'biologico', 'huu co', 'oko', 'oeko organic'];
 const BAMBOO_PATTERNS = ['bamboo', 'bambou', 'bambus', 'tre', 'soi tre'];
 const BAMBOO_MECHANICAL = ['mechanically processed', 'mechanical', 'bamboo linen', 'bast'];
 
 const PART_LABELS: { part: FiberPart; patterns: string[] }[] = [
-  { part: 'shell', patterns: ['shell', 'outer', 'outer fabric', 'main fabric', 'main', 'body', 'face', 'vo', 'than', 'lop ngoai', 'vai chinh'] },
+  {
+    part: 'shell',
+    patterns: [
+      'shell',
+      'outer',
+      'outer fabric',
+      'main fabric',
+      'main',
+      'body',
+      'face',
+      'vo',
+      'than',
+      'lop ngoai',
+      'vai chinh',
+    ],
+  },
   { part: 'lining', patterns: ['lining', 'lining fabric', 'lop lot', 'lot', 'doublure', 'futter'] },
-  { part: 'filling', patterns: ['filling', 'fill', 'padding', 'wadding', 'insulation', 'ruot', 'bong lot', 'lop dem'] },
+  {
+    part: 'filling',
+    patterns: ['filling', 'fill', 'padding', 'wadding', 'insulation', 'ruot', 'bong lot', 'lop dem'],
+  },
   { part: 'trim', patterns: ['trim', 'rib', 'ribbing', 'contrast', 'pocket', 'pocketing', 'vien', 'bo'] },
 ];
 
@@ -148,10 +202,25 @@ function findFiber(folded: string): { def: FiberDef; pattern: string } | null {
 }
 
 /** Mã/từ ngắn dễ trùng với từ thường khi dò trong văn bản marketing (không phải nhãn thành phần). */
-const AMBIGUOUS_IN_PROSE = new Set(['co', 'pa', 'pe', 'pp', 'pu', 'ea', 'el', 'pan', 'day', 'gai', 'lin', 'poly', 'down', 'metal']);
+const AMBIGUOUS_IN_PROSE = new Set([
+  'co',
+  'pa',
+  'pe',
+  'pp',
+  'pu',
+  'ea',
+  'el',
+  'pan',
+  'day',
+  'gai',
+  'lin',
+  'poly',
+  'down',
+  'metal',
+]);
 
 /**
- * Tra tên sợi chuẩn từ một cụm từ đã fold (1–3 từ). Trả null nếu không phải tên sợi.
+ * Tra tên sợi chuẩn từ một cụm từ đã fold (1-3 từ). Trả null nếu không phải tên sợi.
  * prose = true: bỏ qua các mã ngắn dễ nhầm (dùng khi dò trong mô tả sản phẩm).
  */
 export function lookupFiber(folded: string, opts: { prose?: boolean } = {}): string | null {
@@ -289,11 +358,7 @@ function classifyToken(text: string): Parsed {
 
   const hit = findFiber(folded);
   if (!hit) {
-    const cleaned = folded
-      .replace(RECYCLED_RE, ' ')
-      .replace(ORGANIC_RE, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+    const cleaned = folded.replace(RECYCLED_RE, ' ').replace(ORGANIC_RE, ' ').replace(/\s+/g, ' ').trim();
     return {
       fiber: cleaned || 'unknown',
       family: 'other',
