@@ -1,8 +1,7 @@
 import { CONTENT_LANGUAGES, type ContentLanguage } from './enums';
 
 /** Ký tự chỉ có trong tiếng Việt (nguyên âm có dấu, đ). */
-const VI_CHARS =
-  /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/giu;
+const VI_CHARS = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻẽéẹềểễếệìỉĩíịòỏõóọồổỗốộờởỡớợùủũúụừửữứựỳỷỹýỵ]/giu;
 
 /**
  * Nhận diện thô ngôn ngữ của một đoạn văn: đủ nhiều ký tự tiếng Việt → vi, còn lại → en.

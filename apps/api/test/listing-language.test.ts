@@ -22,7 +22,9 @@ describe('ngôn ngữ sản phẩm', () => {
   it('tự nhận diện ngôn ngữ gốc khi không ghi rõ', () => {
     expect(detectContentLanguage('Áo thun thân thiện môi trường')).toBe('vi');
     expect(detectContentLanguage('Eco-friendly everyday tee')).toBe('en');
-    expect(normalizeListingInput({ ...BASE, title: 'Áo khoác trung hoà carbon', description: '' }).language).toBe('vi');
+    expect(
+      normalizeListingInput({ ...BASE, title: 'Áo khoác trung hoà carbon', description: '' }).language,
+    ).toBe('vi');
   });
 
   it('bỏ bản dịch trùng ngôn ngữ gốc', () => {
@@ -44,7 +46,12 @@ describe('ngôn ngữ sản phẩm', () => {
       title: 'Eco-friendly Everyday Tee',
       description: 'Carbon neutral shipping.',
       translations: {
-        vi: { title: 'Áo thun thân thiện môi trường', description: 'Giao hàng trung hoà carbon.', bullets: [], badges: [] },
+        vi: {
+          title: 'Áo thun thân thiện môi trường',
+          description: 'Giao hàng trung hoà carbon.',
+          bullets: [],
+          badges: [],
+        },
       },
     });
     expect(detail.language).toBe('en');
@@ -60,13 +67,21 @@ describe('ngôn ngữ sản phẩm', () => {
     expect(vi.title.slice(titleClaim.spanStart, titleClaim.spanEnd)).toBe(titleClaim.text);
 
     const list = await mem.store.list(ctx, { limit: 10, offset: 0, lang: 'vi' });
-    expect(list.items[0]).toMatchObject({ displayLanguage: 'vi', title: 'Áo thun thân thiện môi trường', claimCount: vi.claims.length });
+    expect(list.items[0]).toMatchObject({
+      displayLanguage: 'vi',
+      title: 'Áo thun thân thiện môi trường',
+      claimCount: vi.claims.length,
+    });
 
     const { detail: only } = await analyzeListing({ store: mem.store, detector }, ctx, actor, {
       ...BASE,
       title: 'Áo khoác trung hoà carbon',
       description: '',
     });
-    expect(localizeListing(only, 'en')).toMatchObject({ language: 'vi', fallback: true, title: 'Áo khoác trung hoà carbon' });
+    expect(localizeListing(only, 'en')).toMatchObject({
+      language: 'vi',
+      fallback: true,
+      title: 'Áo khoác trung hoà carbon',
+    });
   });
 });
