@@ -11,6 +11,7 @@ import { actorFromRequest } from '../../lib/audit';
 import { tenantCtx } from '../../lib/context';
 import { Errors } from '../../lib/errors';
 import type { ClaimDetector } from '../claims/detector';
+import type { ListingVerifier } from '../verification/service';
 import { cloudinaryConfig, createUploadSignature, isTenantAsset } from './cloudinary';
 import { analyzeListing } from './service';
 import type { ListingStore } from './store';
@@ -38,11 +39,13 @@ const assetSchema = listingDetailSchema.shape.assets.element;
 export interface ListingRoutesOptions {
   store: ListingStore;
   detector: ClaimDetector;
+  /** G3: thẩm định ba nhánh (null = tắt, chỉ phân tích G2). */
+  verifier: ListingVerifier | null;
 }
 
 export const listingRoutes: FastifyPluginAsyncZod<ListingRoutesOptions> = async (app, opts) => {
   const { env } = app.deps;
-  const { store, detector } = opts;
+  const { store, detector, verifier } = opts;
   const now = () => app.deps.now?.() ?? new Date();
 
   /** API key: trừ hạn mức tháng (1 đơn vị / sản phẩm) trước khi xử lý. */
@@ -56,10 +59,13 @@ export const listingRoutes: FastifyPluginAsyncZod<ListingRoutesOptions> = async 
       config: writeAuth,
       schema: {
         tags: ['listings'],
-        summary: 'Phân tích một sản phẩm: thành phần sợi + phát hiện, phân loại tuyên bố xanh (C1-C6)',
+        summary:
+          'Phân tích một sản phẩm: thành phần sợi, phát hiện/phân loại tuyên bố xanh (C1-C6) và thẩm định ba nhánh',
         description:
-          'Kết quả là gợi ý để con người rà soát, không phải kết luận pháp lý. Nếu gửi externalId đã tồn tại, ' +
-          'sản phẩm được cập nhật và phân tích lại. Mỗi lần gọi bằng API key trừ 1 đơn vị hạn mức tháng.',
+          'Kết quả là gợi ý để con người rà soát, không phải kết luận pháp lý. Mỗi claim được thẩm định theo ' +
+          '(a) nhất quán thuộc tính, (b) chứng nhận, (c) quy tắc pháp lý (chỉ trích rule trong tập truy xuất). ' +
+          'Nếu gửi externalId đã tồn tại, sản phẩm được cập nhật và phân tích lại. Mỗi lần gọi bằng API key trừ ' +
+          '1 đơn vị hạn mức tháng.',
         body: listingInputSchema,
         response: { 200: listingDetailSchema },
         security: [{ apiKey: [] }, { bearer: [] }],
@@ -68,7 +74,7 @@ export const listingRoutes: FastifyPluginAsyncZod<ListingRoutesOptions> = async 
     async (req) => {
       const ctx = tenantCtx(req);
       await chargeQuota(req);
-      const { detail } = await analyzeListing({ store, detector }, ctx, actorFromRequest(req), req.body);
+      const { detail } = await analyzeListing({ store, detector, verifier }, ctx, actorFromRequest(req), req.body);
       return detail;
     },
   );
@@ -90,9 +96,36 @@ export const listingRoutes: FastifyPluginAsyncZod<ListingRoutesOptions> = async 
       const input = await store.loadInput(ctx, req.params.id);
       if (!input) throw Errors.notFound('Sản phẩm');
       await chargeQuota(req);
-      const { detail } = await analyzeListing({ store, detector }, ctx, actorFromRequest(req), input, {
+      const { detail } = await analyzeListing({ store, detector, verifier }, ctx, actorFromRequest(req), input, {
         listingId: req.params.id,
       });
+      return detail;
+    },
+  );
+
+  app.post(
+    '/api/v1/listings/:id/verify',
+    {
+      config: writeAuth,
+      schema: {
+        tags: ['listings'],
+        summary: 'Thẩm định lại ba nhánh cho một sản phẩm đã phân tích (vd sau khi cập nhật sổ đăng ký chứng nhận)',
+        description:
+          'Không phát hiện lại claim. Kết quả cũ của nhánh thẩm định bị thay thế; lịch sử rà soát được giữ. ' +
+          'Mỗi lần gọi bằng API key trừ 1 đơn vị hạn mức tháng.',
+        params: idParams,
+        response: { 200: listingDetailSchema },
+        security: [{ apiKey: [] }, { bearer: [] }],
+      },
+    },
+    async (req) => {
+      if (!verifier) throw Errors.notConfigured('Thẩm định');
+      const ctx = tenantCtx(req);
+      const exists = await store.getDetail(ctx, req.params.id);
+      if (!exists) throw Errors.notFound('Sản phẩm');
+      await chargeQuota(req);
+      const detail = await verifier.verify(ctx, actorFromRequest(req), req.params.id);
+      if (!detail) throw Errors.notFound('Sản phẩm');
       return detail;
     },
   );

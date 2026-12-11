@@ -3,8 +3,9 @@
  *  - bộ quy tắc pháp lý (bản diễn giải), danh mục hệ thống chứng nhận, hồ sơ chứng nhận DEMO
  *  - 3 tenant demo (marketplace/brand/regulator), người bán, ~50 sản phẩm tổng hợp
  * Không tạo người dùng: người dùng đăng nhập bằng magic link rồi tự tạo tenant hoặc tham gia tenant demo.
- * Embedding của rules để trống; sinh ở G3 bằng ML service.
- * Cuối cùng chạy phân tích G2 (parser sợi + bộ phát hiện HEURISTIC, không gọi LLM) cho các sản phẩm demo.
+ * Embedding của rules để trống (sinh bằng `pnpm db:embed`, cần dịch vụ ML).
+ * Cuối cùng chạy phân tích G2 (parser sợi + bộ phát hiện HEURISTIC, không gọi LLM) và thẩm định G3 ba nhánh
+ * (giám khảo pháp lý dùng bộ luật dự phòng, không gọi LLM) cho các sản phẩm demo.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,6 +17,11 @@ import { createDatabase } from '../db/pool';
 import type { ClaimDetector } from '../modules/claims/detector';
 import { analyzeListing } from '../modules/listings/service';
 import { createPgListingStore } from '../modules/listings/store';
+import { DEFAULT_MODEL } from '../modules/llm/structured';
+import { createHttpEmbedder } from '../modules/verification/embedder';
+import { createLegalJudgeWith } from '../modules/verification/legal-judge';
+import { createListingVerifier } from '../modules/verification/service';
+import { createPgVerificationStore } from '../modules/verification/store';
 
 interface RulesFile {
   sources: Record<string, string>;
@@ -216,7 +222,7 @@ async function main() {
   }
 }
 
-/** Phân tích G2 cho sản phẩm demo bằng bộ phát hiện heuristic (tất định, không tốn chi phí LLM). */
+/** Phân tích G2 + thẩm định G3 cho sản phẩm demo, tất định và không tốn chi phí LLM. */
 async function analyzeDemoListings() {
   const database = createDatabase({
     DATABASE_URL: process.env.DATABASE_URL!,
@@ -232,6 +238,16 @@ async function analyzeDemoListings() {
     }),
   };
   const store = createPgListingStore(database.db);
+  const verifier = createListingVerifier({
+    store: createPgVerificationStore(database.db, store),
+    judge: createLegalJudgeWith(null, { model: DEFAULT_MODEL, effort: 'none' }, 'seed_heuristic'),
+    // Dùng tìm kiếm vector nếu dịch vụ ML đang chạy và rule đã có embedding; không thì chỉ BM25
+    embedder: createHttpEmbedder({
+      ML_SERVICE_URL: process.env.ML_SERVICE_URL ?? 'http://localhost:8000',
+      ML_INTERNAL_TOKEN: process.env.ML_INTERNAL_TOKEN || undefined,
+      ML_TIMEOUT_MS: 5_000,
+    }),
+  });
   try {
     const rows = await database.db
       .selectFrom('listings')
@@ -240,16 +256,18 @@ async function analyzeDemoListings() {
       .orderBy('created_at')
       .execute();
     let claims = 0;
+    let flagged = 0;
     for (const r of rows) {
       const ctx = { tenantId: r.tenant_id, userId: null };
       const input = await store.loadInput(ctx, r.id);
       if (!input) continue;
-      const { detail } = await analyzeListing({ store, detector }, ctx, { tenantId: r.tenant_id, requestId: 'seed' }, input, {
+      const { detail } = await analyzeListing({ store, detector, verifier }, ctx, { tenantId: r.tenant_id, requestId: 'seed' }, input, {
         listingId: r.id,
       });
       claims += detail.claims.length;
+      flagged += detail.claims.filter((c) => c.finalVerdict === 'potentially_misleading').length;
     }
-    console.log(`phân tích heuristic: ${rows.length} sản phẩm, ${claims} claim`);
+    console.log(`phân tích heuristic + thẩm định: ${rows.length} sản phẩm, ${claims} claim, ${flagged} claim có khả năng gây hiểu lầm`);
   } finally {
     await database.close();
   }

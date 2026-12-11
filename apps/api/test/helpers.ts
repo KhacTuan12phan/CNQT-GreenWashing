@@ -51,7 +51,7 @@ export async function signUserToken(sub: string, email = 'tester@example.com', o
 export async function testApp(
   store: PrincipalStore,
   envOverrides: Record<string, string> = {},
-  extra: Pick<AppDeps, 'listingStore' | 'claimDetector' | 'now'> = {},
+  extra: Pick<AppDeps, 'listingStore' | 'claimDetector' | 'listingVerifier' | 'now'> = {},
 ) {
   const env = testEnv(envOverrides);
   const db = new Kysely<DB>({

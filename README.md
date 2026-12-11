@@ -10,7 +10,7 @@ Nền tảng PaaS đa người thuê (multi-tenant) phát hiện, thẩm định
 | --------- | -------------------------------------------------------------------------------------------------------------- | ---------- |
 | **G1**    | Monorepo, schema DB + RLS + seed, Auth + tenant + API key + webhook (đăng ký)                                  | ✅         |
 | **G2**    | Tách thành phần sợi, phát hiện/phân loại tuyên bố C1-C6 (LLM + heuristic), ingestion, trang Analyze / Sản phẩm | ✅         |
-| G3        | Thẩm định ba chiều (thuộc tính, chứng nhận, quy tắc pháp lý pgvector + BM25 + LLM giám khảo)                   | ⏳         |
+| G3        | Thẩm định ba chiều (thuộc tính, chứng nhận, quy tắc pháp lý pgvector + BM25 + LLM giám khảo)                   | ✅         |
 | G4        | XGBoost + SHAP + hiệu chỉnh xác suất                                                                           | ⏳         |
 | G5        | Batch CSV + queue + hàng đợi rà soát + gửi webhook                                                             | ⏳         |
 | G6        | Lớp tài chính: hedonic, EC(t), EPE, ROI/NPV                                                                    | ⏳         |
@@ -75,7 +75,7 @@ flowchart TD
 ```
 apps/web          Next.js 16 (App Router) + Tailwind 4 + shadcn/ui + React Query + next-intl (vi/en)
 apps/api          Fastify 5 + zod + OpenAPI (/docs) + Kysely
-services/ml       FastAPI (khung; XGBoost/SHAP/sentence-transformers từ G3-G4)
+services/ml       FastAPI: /v1/embed (sentence-transformers, G3); XGBoost/SHAP ở G4
 packages/shared   zod schemas, enums, types dùng chung
 supabase/
   migrations/     SQL migrations (extensions, tenancy, catalog, knowledge, assessment, ops, grants, RLS)
@@ -107,7 +107,14 @@ cp .env.example .env        # điền các giá trị ở bước 1 + APP_ENCRYP
 pnpm install
 pnpm db:migrate             # áp supabase/migrations/*.sql (theo dõi ở app.schema_migrations)
 pnpm db:seed                # 51 rules, 15 hệ thống chứng nhận, 30 hồ sơ chứng nhận DEMO, 3 tenant demo, 50 sản phẩm
-                            # + chạy phân tích G2 (heuristic, không gọi LLM) cho 50 sản phẩm demo
+                            # + chạy phân tích G2 và thẩm định G3 (luật dự phòng, không gọi LLM) cho 50 sản phẩm demo
+pnpm db:embed               # (tuỳ chọn, cần services/ml đang chạy) sinh embedding 384 chiều cho rules; --all để làm lại hết
+```
+
+Chạy dịch vụ ML cho truy xuất vector (lần đầu tải model ~470 MB):
+
+```bash
+cd services/ml && pip install -e ".[ml]" && uvicorn app.main:app --port 8000
 ```
 
 > `pnpm db:migrate` dùng bảng theo dõi riêng. Nếu muốn dùng `supabase db push` của Supabase CLI thì chỉ dùng một trong hai cách.
@@ -145,13 +152,22 @@ curl -X POST http://localhost:4000/api/v1/listings/analyze \
 | Endpoint                                    | Mô tả                                                                               |
 | ------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `POST /api/v1/listings/analyze`             | tạo/cập nhật (theo `externalId`) + tách sợi + phát hiện claim C1-C6                 |
-| `POST /api/v1/listings/:id/analyze`         | phân tích lại từ dữ liệu đã lưu                                                     |
+| `POST /api/v1/listings/:id/analyze`         | phân tích lại từ dữ liệu đã lưu (kèm thẩm định lại)                                 |
+| `POST /api/v1/listings/:id/verify`          | chỉ chạy lại thẩm định ba nhánh (G3), giữ nguyên claim                              |
 | `GET /api/v1/listings`                      | danh sách, lọc `q`, `claimType`, phân trang `limit`/`offset`                        |
 | `GET /api/v1/listings/:id`                  | chi tiết: claims (span, s_claim, specificity), sợi, chứng nhận, ảnh, meta phân tích |
 | `POST /api/v1/uploads/cloudinary-signature` | chữ ký upload Cloudinary (thư mục `cnqt/<tenant>/<kind>`)                           |
 | `POST /api/v1/listings/:id/assets`          | đăng ký ảnh đã upload (chỉ nhận asset trong thư mục của tenant)                     |
 
 Bộ phát hiện claim (`CLAIM_DETECTOR`): `auto` dùng LLM khi có `ANTHROPIC_API_KEY`, không có thì dùng heuristic; `llm` / `heuristic` để ép chế độ. Mọi lời gọi LLM, kể cả khi lỗi hoặc bị từ chối, đều ghi vào `llm_calls` (model, token, chi phí, hash prompt). Khi LLM lỗi, từ chối hoặc trả JSON sai schema, hệ thống tự chuyển sang heuristic và ghi lý do vào `analysis_meta.fallbackReason`. Mỗi trích dẫn LLM trả về phải khớp **nguyên văn** với trường nguồn; không khớp thì bị loại (`droppedClaims`).
+
+Thẩm định ba nhánh (G3) chạy ngay sau mỗi lần phân tích, cho từng claim:
+
+- **(a) Thuộc tính**: Δf = s_claim − s_stated (điểm %) so với ngưỡng τ của tenant (`settings.tau`, mặc định 3). Có thêm kiểm tra "tre" thực chất là viscose và tuyên bố "phân huỷ sinh học" khi phần lớn là sợi tổng hợp.
+- **(b) Chứng nhận**: khớp nhãn với hệ thống chứng nhận theo alias, tra số giấy phép trong sổ (trạng thái, hạn, chủ giấy phép), rồi xem hệ thống đó có phủ thuộc tính được tuyên bố (hữu cơ / tái chế) không.
+- **(c) Pháp lý**: truy xuất top-k rule theo từng khu vực (`settings.jurisdictions`, `settings.topK`) bằng BM25, cộng xếp hạng vector pgvector (`app.match_rules`) khi có dịch vụ ML; gộp bằng RRF (k = 60). Giám khảo (`LEGAL_JUDGE`) là LLM hoặc luật dự phòng và **chỉ được trích rule trong tập đã truy xuất** của claim đó. Trích dẫn ngoài tập bị hạ về "chưa đủ thông tin" (`citation_invalid`); DB cũng chặn bằng ràng buộc `legal_citation_in_retrieved`.
+
+Kết luận gộp: có nhánh "có khả năng gây hiểu lầm" → gây hiểu lầm; mọi nhánh "có căn cứ" → có căn cứ; còn lại → chưa đủ thông tin. `needs_review` bật khi các nhánh mâu thuẫn, khi kết luận là gây hiểu lầm, hoặc khi trích dẫn không hợp lệ. Đây là gợi ý cho người rà soát, không phải kết luận pháp lý.
 
 Batch (`/listings/batch`, `GET /api/v1/jobs/:id`) bổ sung ở G5.
 
@@ -200,7 +216,8 @@ Xem chú thích đầy đủ trong [.env.example](.env.example).
 | `LLM_PRICE_INPUT_PER_MTOK`, `LLM_PRICE_OUTPUT_PER_MTOK`                            | api          | ghi đè đơn giá khi tính chi phí                                        |
 | `CLAIM_DETECTOR`                                                                   | api          | `auto` \| `llm` \| `heuristic`                                         |
 | `CLOUDINARY_*`                                                                     | api          | signed upload; thiếu biến thì endpoint upload trả 503 `NOT_CONFIGURED` |
-| `ML_SERVICE_URL`, `ML_INTERNAL_TOKEN`                                              | api, ml      |                                                                        |
+| `ML_SERVICE_URL`, `ML_INTERNAL_TOKEN`, `ML_TIMEOUT_MS`                             | api, ml      | để trống URL → nhánh pháp lý chỉ dùng BM25                             |
+| `LEGAL_JUDGE`                                                                      | api          | `auto` \| `llm` \| `heuristic`                                         |
 
 ## Triển khai
 
@@ -215,7 +232,7 @@ Khi chạy nhiều instance API, rate limit hiện lưu trong bộ nhớ tiến 
 
 ## Dữ liệu mẫu - lưu ý
 
-- **Bộ quy tắc** (`supabase/seed/data/rules.json`): 51 điều khoản từ EU Directive 2024/825 (sửa đổi UCPD), CMA Green Claims Code, FTC Green Guides (16 CFR 260) và FTC Textile Rules (16 CFR 303). Nội dung là **bản diễn giải** (`is_paraphrase = true`) kèm số điều khoản và link nguồn, **không phải trích nguyên văn**. Cần người có chuyên môn pháp lý đối chiếu trước khi dùng thực tế. Mở rộng lên ~120 điều khoản ở G3.
+- **Bộ quy tắc** (`supabase/seed/data/rules.json`): 51 điều khoản từ EU Directive 2024/825 (sửa đổi UCPD), CMA Green Claims Code, FTC Green Guides (16 CFR 260) và FTC Textile Rules (16 CFR 303). Nội dung là **bản diễn giải** (`is_paraphrase = true`) kèm số điều khoản và link nguồn, **không phải trích nguyên văn**. Cần người có chuyên môn pháp lý đối chiếu trước khi dùng thực tế. Việc mở rộng lên ~120 điều khoản còn chờ người có chuyên môn pháp lý soạn và duyệt.
 - **Hồ sơ chứng nhận** là dữ liệu DEMO: đơn vị hư cấu, số giấy phép tiền tố `DEMO-`, không tương ứng chứng nhận thật nào.
 - **Sản phẩm demo** (50) được sinh tất định từ các mẫu tẩy xanh điển hình và mẫu mô tả trung thực, đánh dấu `is_synthetic = true`. Nhãn thật (`gt_label`) để trống - chỉ đến từ người rà soát hoặc dataset có nhãn.
 - Không có số liệu kết quả nào được hard-code: dashboard và các trang số liệu tính trực tiếp từ DB, hiển thị "Chưa có dữ liệu" khi trống.

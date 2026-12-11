@@ -413,7 +413,8 @@
         "no_api_key": "ANTHROPIC_API_KEY is not configured",
         "llm_error": "LLM call failed",
         "llm_refused": "The LLM declined the request",
-        "llm_invalid_output": "The LLM returned invalid output"
+        "llm_invalid_output": "The LLM returned invalid output",
+        "seed_heuristic": "Seed run with fallback rules (no LLM call)"
       },
       "dropped": "Claims dropped because the quote did not match the text verbatim: {count}"
     },
@@ -431,7 +432,8 @@
       "specificity": "Specificity",
       "confidence": "Confidence",
       "detector": "Source",
-      "rationale": "Rationale"
+      "rationale": "Rationale",
+      "verdict": "Result"
     },
     "implied": "implied",
     "shareHelp": "s_claim: the share (%) the claim states or implies (compared with the declared composition in G3).",
@@ -497,6 +499,78 @@
       "rewrite": "Rewrite suggestions",
       "rewriteDesc": "Suggested rewording that matches the available evidence. Coming in G3.",
       "phase": "Phase {phase}"
+    },
+    "verification": {
+      "title": "Three-way verification",
+      "verify": "Verify again",
+      "verifying": "Verifying…",
+      "verified": "Verification updated",
+      "verifiedAt": "Verified {time}",
+      "judgeUsed": "Legal judge: {judge}",
+      "retrievalUsed": "Retrieval: {mode}",
+      "params": "τ = {tau} pp · top-k = {topK} per jurisdiction",
+      "fallbackOther": "Fallback reason: {reason}",
+      "disclaimer": "These results are suggestions for a human reviewer to decide on, not legal conclusions. Rule texts are paraphrases, not the official wording.",
+      "notYet": "This product has not been verified yet. Click “Verify again” to run it.",
+      "nothing": "There are no claims or certifications to verify.",
+      "noRows": "No verification results for this claim.",
+      "final": "Combined result",
+      "needsReview": "Needs review",
+      "listingLevel": "Declared certifications (product level)",
+      "cited": "Cited",
+      "source": "Source",
+      "paraphrase": "paraphrase",
+      "retrieved": "Retrieved rules ({count})",
+      "confidence": "confidence {value}",
+      "deltaF": "Δf = {delta} pp (τ = {tau})",
+      "branches": {
+        "attribute": "(a) Attribute",
+        "certification": "(b) Certification",
+        "legal": "(c) Legal"
+      },
+      "verdicts": {
+        "substantiated": "Substantiated",
+        "potentially_misleading": "Potentially misleading",
+        "insufficient_info": "Insufficient information"
+      },
+      "judges": {
+        "rule": "rule check",
+        "llm": "LLM judge",
+        "heuristic": "fallback rules"
+      },
+      "retrieval": {
+        "hybrid": "BM25 + vector (RRF)",
+        "bm25": "BM25 only"
+      },
+      "via": {
+        "bm25": "BM25",
+        "dense": "vector"
+      },
+      "reasons": {
+        "within_tau": "Share matches the composition label",
+        "exceeds_tau": "Claimed share is higher than the label",
+        "present": "The label contains the named fibre",
+        "absent": "The label does not contain the named fibre",
+        "composition_missing": "No composition label",
+        "share_missing": "The label has no percentages",
+        "bamboo_rayon": "“Bamboo” is actually a regenerated fibre",
+        "synthetic_majority": "Mostly synthetic fibres",
+        "valid": "Licence is valid",
+        "scheme_unknown": "Matches no known certification scheme",
+        "license_missing": "No licence number",
+        "license_not_found": "Licence not found",
+        "status_invalid": "Licence is no longer active",
+        "expired": "Licence has expired",
+        "holder_mismatch": "Licence holder differs from the brand",
+        "scope_mismatch": "Certification does not cover this attribute",
+        "covered": "A certification covers this attribute",
+        "no_certificate": "No certification to rely on",
+        "judged": "Checked against the rules",
+        "citation_invalid": "Invalid citation, result discarded",
+        "no_rules": "No rules retrieved",
+        "no_basis": "Not enough basis to conclude",
+        "rule_not_retrieved": "The fitting rule was not retrieved"
+      }
     }
   }
 }

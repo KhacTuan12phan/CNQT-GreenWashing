@@ -63,6 +63,9 @@ export function memoryListingStore(opts: { quota?: Record<string, number> } = {}
         createdAt: prev?.detail.createdAt ?? new Date().toISOString(),
         analyzedAt: new Date().toISOString(),
         analysis: args.meta,
+        verifiedAt: null,
+        verification: {},
+        verifications: [],
         fibers: { components: args.fibers.components, totals: args.fibers.totals, warnings: args.fibers.warnings },
         claims: sortClaims(claims),
         certifications: [

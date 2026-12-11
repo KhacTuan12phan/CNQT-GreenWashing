@@ -41,6 +41,12 @@ const envSchema = z.object({
 
   // Dùng từ G2 trở đi
   ML_SERVICE_URL: z.string().default('http://localhost:8000'),
+  /** Token gửi kèm header x-internal-token khi gọi dịch vụ ML (khớp ML_INTERNAL_TOKEN bên services/ml). */
+  ML_INTERNAL_TOKEN: blank(z.string().optional()),
+  /** Thời gian chờ tối đa khi gọi dịch vụ ML (embedding); quá hạn thì nhánh pháp lý chỉ dùng BM25. */
+  ML_TIMEOUT_MS: blank(z.coerce.number().int().min(200).default(8_000)),
+  /** Giám khảo nhánh pháp lý: auto (LLM nếu có API key) | llm (lỗi thì dùng bộ luật dự phòng) | heuristic. */
+  LEGAL_JUDGE: blank(z.enum(['auto', 'heuristic', 'llm']).default('auto')),
   ANTHROPIC_API_KEY: z.string().optional(),
   /** Model Claude dùng cho trích xuất claim / thẩm phán pháp lý. Để trống → claude-opus-5-5. */
   ANTHROPIC_MODEL: z.string().optional(),

@@ -141,6 +141,8 @@ export interface ListingsTable {
   is_synthetic: Generated<boolean>;
   analysis_meta: JsonGen<Record<string, unknown>>;
   analyzed_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  verified_at: ColumnType<Date | null, Date | string | null | undefined, Date | string | null>;
+  verification_meta: JsonGen<Record<string, unknown>>;
   created_at: CreatedAt;
   updated_at: Timestamp;
 }
@@ -290,6 +292,12 @@ export interface VerificationsTable {
   delta_f: NumericNull;
   tau: NumericNull;
   llm_call_id: string | null;
+  judge: Generated<'rule' | 'llm' | 'heuristic'>;
+  reason: Generated<string>;
+  rationale: string | null;
+  confidence: NumericNull;
+  /** [{ id, score, via: ['bm25' | 'dense'] }] theo thứ tự retrieved_rule_ids */
+  retrieval: JsonGen<unknown[]>;
   created_at: CreatedAt;
 }
 
@@ -410,3 +418,5 @@ export type ClaimRow = Selectable<ClaimsTable>;
 export type FiberComponentRow = Selectable<FiberComponentsTable>;
 export type ListingAssetRow = Selectable<ListingAssetsTable>;
 export type ListingCertificationRow = Selectable<ListingCertificationsTable>;
+export type VerificationRow = Selectable<VerificationsTable>;
+export type RuleRow = Selectable<RulesTable>;

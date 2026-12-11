@@ -11,6 +11,10 @@ import {
   type ListingInput,
   type ListingListQuery,
   type ListingListResponse,
+  type RetrievedRule,
+  type RuleRef,
+  type Verification,
+  type VerificationMeta,
 } from '@cnqt/shared';
 import type {
   ClaimRow,
@@ -19,6 +23,8 @@ import type {
   ListingAssetRow,
   ListingCertificationRow,
   ListingRow,
+  RuleRow,
+  VerificationRow,
 } from '../../db/types';
 import { withTenant, type TenantContext, type Trx } from '../../db/tx';
 import { writeAudit, type AuditActor } from '../../lib/audit';
@@ -122,6 +128,53 @@ export function toAssetDto(a: ListingAssetRow): ListingAsset {
   return { id: a.id, kind: a.kind, url: a.secure_url, width: a.width, height: a.height };
 }
 
+export type RuleRefRow = Pick<RuleRow, 'id' | 'rule_code' | 'title' | 'article_ref' | 'source' | 'jurisdiction' | 'source_url'>;
+
+const json = <T>(v: unknown): T => (typeof v === 'string' ? JSON.parse(v) : v) as T;
+
+export function toRuleRef(r: RuleRefRow): RuleRef {
+  return {
+    id: r.id,
+    code: r.rule_code,
+    title: r.title,
+    articleRef: r.article_ref,
+    source: r.source,
+    jurisdiction: r.jurisdiction,
+    sourceUrl: r.source_url,
+  };
+}
+
+export function toVerificationDto(v: VerificationRow, rules: Map<string, RuleRefRow>): Verification {
+  const retrieval = json<{ id: string; score: number; via: ('bm25' | 'dense')[] }[]>(v.retrieval ?? []);
+  const retrieved: RetrievedRule[] = v.retrieved_rule_ids
+    .map((id) => {
+      const r = rules.get(id);
+      if (!r) return null;
+      const hit = retrieval.find((h) => h.id === id);
+      return { ...toRuleRef(r), score: hit?.score ?? 0, via: hit?.via ?? [] };
+    })
+    .filter((r): r is RetrievedRule => r !== null);
+  const rule = v.rule_id ? rules.get(v.rule_id) : undefined;
+  return {
+    id: v.id,
+    claimId: v.claim_id,
+    branch: v.branch,
+    verdict: v.verdict,
+    judge: v.judge,
+    reason: v.reason as Verification['reason'],
+    rationale: v.rationale,
+    confidence: num(v.confidence),
+    deltaF: num(v.delta_f),
+    tau: num(v.tau),
+    rule: rule ? toRuleRef(rule) : null,
+    retrieved,
+    citationValid: v.citation_valid,
+    evidence: json<Record<string, unknown>>(v.evidence ?? {}),
+  };
+}
+
+const BRANCH_ORDER = { attribute: 0, certification: 1, legal: 2 } as const;
+
 export function toListingDetail(
   l: ListingRow,
   extra: {
@@ -130,9 +183,12 @@ export function toListingDetail(
     claims: ClaimRow[];
     certs: ListingCertificationRow[];
     assets: ListingAssetRow[];
+    verifications?: VerificationRow[];
+    rules?: Map<string, RuleRefRow>;
   },
 ): ListingDetail {
   const meta = (typeof l.analysis_meta === 'string' ? JSON.parse(l.analysis_meta) : l.analysis_meta) as AnalysisMeta;
+  const rules = extra.rules ?? new Map<string, RuleRefRow>();
   return {
     id: l.id,
     externalId: l.external_id,
@@ -153,6 +209,11 @@ export function toListingDetail(
     createdAt: iso(l.created_at)!,
     analyzedAt: iso(l.analyzed_at),
     analysis: meta ?? {},
+    verifiedAt: iso(l.verified_at ?? null),
+    verification: json<VerificationMeta>(l.verification_meta ?? {}),
+    verifications: (extra.verifications ?? [])
+      .map((v) => toVerificationDto(v, rules))
+      .sort((a, b) => BRANCH_ORDER[a.branch] - BRANCH_ORDER[b.branch]),
     fibers: toFiberAnalysis(l.composition_raw, extra.fibers),
     claims: sortClaims(extra.claims.map(toClaimDto)),
     certifications: extra.certs.map((c) => ({
@@ -191,7 +252,7 @@ export function derivedCertifications(
 async function loadDetail(trx: Trx, id: string): Promise<ListingDetail | null> {
   const l = await trx.selectFrom('listings').selectAll().where('id', '=', id).executeTakeFirst();
   if (!l) return null;
-  const [seller, fibers, claims, certs, assets] = await Promise.all([
+  const [seller, fibers, claims, certs, assets, verifications] = await Promise.all([
     l.seller_id
       ? trx.selectFrom('sellers').select('external_id').where('id', '=', l.seller_id).executeTakeFirst()
       : Promise.resolve(undefined),
@@ -199,8 +260,26 @@ async function loadDetail(trx: Trx, id: string): Promise<ListingDetail | null> {
     trx.selectFrom('claims').selectAll().where('listing_id', '=', id).execute(),
     trx.selectFrom('listing_certifications').selectAll().where('listing_id', '=', id).orderBy('created_at').execute(),
     trx.selectFrom('listing_assets').selectAll().where('listing_id', '=', id).orderBy('created_at').execute(),
+    trx.selectFrom('verifications').selectAll().where('listing_id', '=', id).orderBy('created_at').execute(),
   ]);
-  return toListingDetail(l, { sellerExternalId: seller?.external_id ?? null, fibers, claims, certs, assets });
+  const ruleIds = [...new Set(verifications.flatMap((v) => [...(v.rule_id ? [v.rule_id] : []), ...v.retrieved_rule_ids]))];
+  const ruleRows =
+    ruleIds.length === 0
+      ? []
+      : await trx
+          .selectFrom('rules')
+          .select(['id', 'rule_code', 'title', 'article_ref', 'source', 'jurisdiction', 'source_url'])
+          .where('id', 'in', ruleIds)
+          .execute();
+  return toListingDetail(l, {
+    sellerExternalId: seller?.external_id ?? null,
+    fibers,
+    claims,
+    certs,
+    assets,
+    verifications,
+    rules: new Map(ruleRows.map((r) => [r.id, r])),
+  });
 }
 
 export function createPgListingStore(db: Kysely<DB>): ListingStore {

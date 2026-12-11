@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CLAIM_SOURCES, CLAIM_TYPES, FIBER_FAMILIES, JOB_STATUSES, VERDICTS } from '../enums';
 import { paginationQuerySchema } from './common';
+import { verificationMetaSchema, verificationSchema } from './verification';
 
 export const CLAIM_QUALIFIERS = ['recycled', 'organic'] as const;
 export type ClaimQualifier = (typeof CLAIM_QUALIFIERS)[number];
@@ -134,6 +135,10 @@ export const listingDetailSchema = z.object({
   createdAt: z.string(),
   analyzedAt: z.string().nullable(),
   analysis: analysisMetaSchema,
+  /** G3: thời điểm thẩm định ba nhánh gần nhất và siêu dữ liệu (bộ giám khảo, cách truy xuất…). */
+  verifiedAt: z.string().nullable(),
+  verification: verificationMetaSchema,
+  verifications: z.array(verificationSchema),
   fibers: fiberAnalysisSchema,
   claims: z.array(claimSchema),
   certifications: z.array(listingCertificationSchema),

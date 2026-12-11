@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MEMBER_ROLES, TENANT_TYPES } from '../enums';
+import { JURISDICTIONS, MEMBER_ROLES, TENANT_TYPES } from '../enums';
 
 /** Tham số nghiệp vụ mặc định cấu hình theo tenant. */
 export const tenantSettingsSchema = z.object({
@@ -11,6 +11,8 @@ export const tenantSettingsSchema = z.object({
   lambda: z.number().min(0).max(1).default(0.05),
   /** Số rule truy xuất top-k cho nhánh pháp lý. */
   topK: z.number().int().min(1).max(20).default(5),
+  /** Khu vực pháp lý dùng cho nhánh (c); top-k được truy xuất riêng cho từng khu vực. */
+  jurisdictions: z.array(z.enum(JURISDICTIONS)).min(1).default([...JURISDICTIONS]),
   isDemo: z.boolean().optional(),
 });
 export type TenantSettings = z.infer<typeof tenantSettingsSchema>;
@@ -71,6 +73,7 @@ export const updateMemberRoleInputSchema = z.object({
 export const overviewSchema = z.object({
   listings: z.number().int(),
   claims: z.number().int(),
+  /** Số claim đã thẩm định ba nhánh (có kết luận gộp). */
   verifications: z.number().int(),
   reviews: z.number().int(),
   activeApiKeys: z.number().int(),

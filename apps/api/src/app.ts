@@ -25,6 +25,10 @@ import { webhookRoutes } from './modules/webhooks/routes';
 import { listingRoutes } from './modules/listings/routes';
 import { createPgListingStore, type ListingStore } from './modules/listings/store';
 import { createClaimDetector, type ClaimDetector } from './modules/claims/detector';
+import { createHttpEmbedder } from './modules/verification/embedder';
+import { createLegalJudge } from './modules/verification/legal-judge';
+import { createListingVerifier, type ListingVerifier } from './modules/verification/service';
+import { createPgVerificationStore } from './modules/verification/store';
 
 export interface UsageEvent {
   tenantId: string;
@@ -48,6 +52,11 @@ export interface AppDeps {
   listingStore?: ListingStore;
   /** Bộ phát hiện claim (mặc định theo CLAIM_DETECTOR). */
   claimDetector?: ClaimDetector;
+  /**
+   * Bộ thẩm định ba nhánh (G3). Mặc định: bản Postgres + dịch vụ ML + LLM giám khảo theo LEGAL_JUDGE.
+   * null = tắt. Khi truyền listingStore tuỳ chỉnh (test) mà không truyền listingVerifier thì thẩm định bị tắt.
+   */
+  listingVerifier?: ListingVerifier | null;
 }
 
 declare module 'fastify' {
@@ -153,9 +162,22 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   await app.register(memberRoutes);
   await app.register(apiKeyRoutes);
   await app.register(webhookRoutes);
+  const listingStore = deps.listingStore ?? createPgListingStore(deps.db);
+  const listingVerifier =
+    deps.listingVerifier !== undefined
+      ? deps.listingVerifier
+      : deps.listingStore
+        ? null
+        : createListingVerifier({
+            store: createPgVerificationStore(deps.db, listingStore),
+            judge: createLegalJudge(env),
+            embedder: createHttpEmbedder(env),
+            now: deps.now,
+          });
   await app.register(listingRoutes, {
-    store: deps.listingStore ?? createPgListingStore(deps.db),
+    store: listingStore,
     detector: deps.claimDetector ?? createClaimDetector(env),
+    verifier: listingVerifier,
   });
 
   return app;

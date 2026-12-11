@@ -1,16 +1,18 @@
-"""Dịch vụ ML nội bộ của CNQT_Greenwashing.
+"""Dịch vụ ML nội bộ của CNQT_Greenwashing (Fastify gọi qua HTTP nội bộ).
 
-G1 chỉ dựng khung và /health. Các endpoint dự kiến (Fastify gọi qua HTTP nội bộ):
-  G3: POST /embed            - sinh embedding 384 chiều cho rules / truy vấn
-      POST /retrieve/bm25    - BM25 trên tập rule
-  G4: POST /score            - XGBoost cost-sensitive + hiệu chỉnh xác suất + SHAP
-  G6: POST /finance/hedonic  - hồi quy hedonic, SE phân cụm theo thương hiệu
+  G3: POST /v1/embed          - embedding 384 chiều (chuẩn hoá L2) cho rule pháp lý và truy vấn claim.
+                                BM25 chạy ngay trong API (tập rule nhỏ) và gộp với pgvector bằng RRF.
+  G4: POST /v1/score          - XGBoost cost-sensitive + hiệu chỉnh xác suất + SHAP (dự kiến)
+  G6: POST /v1/finance/...    - hồi quy hedonic, SE phân cụm theo thương hiệu (dự kiến)
 """
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-VERSION = "0.1.0"
+from app.embedding import EMBEDDING_DIM, EmbeddingUnavailable, embed
+
+VERSION = "0.3.0"
 
 
 class Settings(BaseSettings):
@@ -38,4 +40,25 @@ def health() -> dict[str, object]:
 
 @app.get("/v1/info", dependencies=[Depends(require_internal_token)])
 def info() -> dict[str, object]:
-    return {"version": VERSION, "capabilities": []}
+    return {"version": VERSION, "capabilities": ["embed"], "embedding_model": settings.embedding_model, "dim": EMBEDDING_DIM}
+
+
+class EmbedRequest(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=256)
+
+
+class EmbedResponse(BaseModel):
+    embeddings: list[list[float]]
+    model: str
+    dim: int
+
+
+@app.post("/v1/embed", response_model=EmbedResponse, dependencies=[Depends(require_internal_token)])
+def embed_texts(req: EmbedRequest) -> EmbedResponse:
+    """Embedding cho truy vấn claim / rule. Văn bản dài bị cắt ở 4000 ký tự (model chỉ đọc ~128 token đầu)."""
+    texts = [t[:4000] for t in req.texts]
+    try:
+        vectors, model = embed(texts, settings.embedding_model)
+    except EmbeddingUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return EmbedResponse(embeddings=vectors, model=model, dim=EMBEDDING_DIM)

@@ -190,6 +190,10 @@ export function useListingMutations() {
       mutationFn: (id: string) => api<ListingDetail>('POST', `/api/v1/listings/${id}/analyze`),
       onSuccess: done,
     }),
+    verify: useMutation({
+      mutationFn: (id: string) => api<ListingDetail>('POST', `/api/v1/listings/${id}/verify`),
+      onSuccess: done,
+    }),
   };
 }
 

@@ -8,3 +8,7 @@ export * from './fiber';
 export * from './text';
 export * from './schemas/claim';
 export * from './claim-heuristics';
+export * from './schemas/verification';
+export * from './verification/bm25';
+export * from './verification/branches';
+export * from './verification/legal';

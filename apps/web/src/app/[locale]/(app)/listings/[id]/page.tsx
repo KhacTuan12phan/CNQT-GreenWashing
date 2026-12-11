@@ -8,6 +8,7 @@ import {
   ImagePlusIcon,
   Loader2Icon,
   RefreshCwIcon,
+  ShieldCheckIcon,
 } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -17,6 +18,7 @@ import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from '@/components/c
 import { ClaimLegend, ClaimTypeBadge } from '@/components/listing/claim-badge';
 import { FiberChart } from '@/components/listing/fiber-chart';
 import { HighlightedText } from '@/components/listing/highlighted-text';
+import { NeedsReviewFlag, VerdictBadge, VerificationCard } from '@/components/listing/verification-card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,7 +37,8 @@ export default function ListingDetailPage() {
   const locale = useLocale();
   const me = useMe();
   const listing = useListing(id);
-  const { reanalyze } = useListingMutations();
+  const { reanalyze, verify } = useListingMutations();
+  const tv = useTranslations('listing.verification');
   const toastError = useToastError();
   const canWrite = WRITER.includes(me.data?.user.role ?? '');
 
@@ -67,6 +70,17 @@ export default function ListingDetailPage() {
                 {reanalyze.isPending ? t('reanalyzing') : t('reanalyze')}
               </Button>
             )}
+            {canWrite && (
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={verify.isPending || reanalyze.isPending}
+                onClick={() => verify.mutate(d.id, { onSuccess: () => toast.success(tv('verified')), onError: toastError })}
+              >
+                {verify.isPending ? <Loader2Icon className="animate-spin" /> : <ShieldCheckIcon />}
+                {verify.isPending ? tv('verifying') : tv('verify')}
+              </Button>
+            )}
           </>
         }
       />
@@ -82,6 +96,7 @@ export default function ListingDetailPage() {
         <div className="min-w-0 space-y-6">
           <HighlightCard d={d} />
           <ClaimsCard claims={d.claims} />
+          <VerificationCard d={d} />
         </div>
         <div className="min-w-0 space-y-6">
           <FibersCard d={d} />
@@ -180,6 +195,7 @@ function ClaimsCard({ claims }: { claims: Claim[] }) {
                   <TH className="text-right">{t('claimCols.share')}</TH>
                   <TH>{t('claimCols.specificity')}</TH>
                   <TH className="text-right">{t('claimCols.confidence')}</TH>
+                  <TH>{t('claimCols.verdict')}</TH>
                 </TR>
               </THead>
               <TBody>
@@ -218,6 +234,12 @@ function ClaimsCard({ claims }: { claims: Claim[] }) {
                       </div>
                     </TD>
                     <TD className="text-right text-xs text-muted-foreground tabular-nums">{c.confidence.toFixed(2)}</TD>
+                    <TD>
+                      <div className="flex flex-col items-start gap-1">
+                        <VerdictBadge verdict={c.finalVerdict} />
+                        {c.needsReview && <NeedsReviewFlag />}
+                      </div>
+                    </TD>
                   </TR>
                 ))}
               </TBody>

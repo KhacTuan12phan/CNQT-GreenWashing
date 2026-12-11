@@ -171,7 +171,7 @@ export const tenantRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     async (req) =>
       withTenant(db, tenantCtx(req), async (trx) => {
-        const count = async (table: 'listings' | 'claims' | 'verifications' | 'reviews') =>
+        const count = async (table: 'listings' | 'claims' | 'reviews') =>
           Number((await trx.selectFrom(table).select((eb) => eb.fn.countAll().as('n')).executeTakeFirstOrThrow()).n);
         const activeApiKeys = Number(
           (
@@ -185,7 +185,16 @@ export const tenantRoutes: FastifyPluginAsyncZod = async (app) => {
         return {
           listings: await count('listings'),
           claims: await count('claims'),
-          verifications: await count('verifications'),
+          // Số claim đã được thẩm định ba nhánh (có kết luận gộp), không phải số dòng verifications
+          verifications: Number(
+            (
+              await trx
+                .selectFrom('claims')
+                .select((eb) => eb.fn.countAll().as('n'))
+                .where('final_verdict', 'is not', null)
+                .executeTakeFirstOrThrow()
+            ).n,
+          ),
           reviews: await count('reviews'),
           activeApiKeys,
         };

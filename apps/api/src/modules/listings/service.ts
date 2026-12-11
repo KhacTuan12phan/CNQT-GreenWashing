@@ -3,6 +3,7 @@ import { parseFiberComposition, type ListingDetail, type ListingInput } from '@c
 import type { TenantContext } from '../../db/tx';
 import type { AuditActor } from '../../lib/audit';
 import type { ClaimDetector } from '../claims/detector';
+import type { ListingVerifier } from '../verification/service';
 import type { ListingStore } from './store';
 
 /** JSON với khoá sắp xếp ổn định - để băm đầu vào (phát hiện trùng lặp, tái lập). */
@@ -22,11 +23,13 @@ export function inputHash(input: ListingInput): Buffer {
 export interface AnalyzeDeps {
   store: ListingStore;
   detector: ClaimDetector;
+  /** G3: thẩm định ba nhánh ngay sau khi phát hiện claim. null/undefined = chỉ phân tích (G2). */
+  verifier?: ListingVerifier | null;
 }
 
 /**
- * Luồng G2: phân tích thành phần sợi → phát hiện/phân loại claim (LLM hoặc heuristic) → ghi log LLM →
- * lưu kết quả + audit. Không tự kết luận vi phạm; thẩm định 3 nhánh làm ở G3.
+ * Luồng phân tích: thành phần sợi → phát hiện/phân loại claim (LLM hoặc heuristic) → ghi log LLM →
+ * lưu kết quả + audit → (G3) thẩm định ba nhánh nếu có verifier. Kết quả là gợi ý cho người rà soát.
  */
 export async function analyzeListing(
   deps: AnalyzeDeps,
@@ -57,7 +60,7 @@ export async function analyzeListing(
     llmCallId,
     listingId: opts.listingId,
   });
-  const detail = await deps.store.getDetail(ctx, id);
+  const detail = deps.verifier ? await deps.verifier.verify(ctx, actor, id) : await deps.store.getDetail(ctx, id);
   if (!detail) throw new Error('không đọc lại được listing vừa lưu');
   return { detail, created };
 }

@@ -413,7 +413,8 @@
         "no_api_key": "Chưa cấu hình ANTHROPIC_API_KEY",
         "llm_error": "Gọi LLM lỗi",
         "llm_refused": "LLM từ chối yêu cầu",
-        "llm_invalid_output": "LLM trả về kết quả không hợp lệ"
+        "llm_invalid_output": "LLM trả về kết quả không hợp lệ",
+        "seed_heuristic": "Luật dự phòng khi seed (không gọi LLM)"
       },
       "dropped": "Claim bị loại do trích dẫn không khớp nguyên văn: {count}"
     },
@@ -431,7 +432,8 @@
       "specificity": "Độ cụ thể",
       "confidence": "Tin cậy",
       "detector": "Nguồn",
-      "rationale": "Giải thích"
+      "rationale": "Giải thích",
+      "verdict": "Kết luận"
     },
     "implied": "ngụ ý",
     "shareHelp": "s_claim: tỷ lệ % mà tuyên bố nêu hoặc ngụ ý (dùng để so với thành phần khai báo ở G3).",
@@ -497,6 +499,78 @@
       "rewrite": "Gợi ý viết lại",
       "rewriteDesc": "Gợi ý diễn đạt lại tuyên bố cho đúng mức bằng chứng. Triển khai ở G3.",
       "phase": "Giai đoạn {phase}"
+    },
+    "verification": {
+      "title": "Thẩm định ba nhánh",
+      "verify": "Thẩm định lại",
+      "verifying": "Đang thẩm định…",
+      "verified": "Đã thẩm định lại",
+      "verifiedAt": "Thẩm định lúc {time}",
+      "judgeUsed": "Giám khảo pháp lý: {judge}",
+      "retrievalUsed": "Truy xuất: {mode}",
+      "params": "τ = {tau} điểm % · top-k = {topK}/khu vực",
+      "fallbackOther": "Lý do dùng luật dự phòng: {reason}",
+      "disclaimer": "Kết quả là gợi ý để người rà soát quyết định, không phải kết luận pháp lý. Nội dung quy tắc là bản diễn giải, không phải văn bản gốc.",
+      "notYet": "Sản phẩm chưa được thẩm định. Bấm “Thẩm định lại” để chạy.",
+      "nothing": "Không có tuyên bố hay chứng nhận nào để thẩm định.",
+      "noRows": "Không có kết quả thẩm định cho tuyên bố này.",
+      "final": "Kết luận gộp",
+      "needsReview": "Cần rà soát",
+      "listingLevel": "Chứng nhận khai báo (cấp sản phẩm)",
+      "cited": "Trích dẫn",
+      "source": "Nguồn",
+      "paraphrase": "bản diễn giải",
+      "retrieved": "Tập quy tắc đã truy xuất ({count})",
+      "confidence": "tin cậy {value}",
+      "deltaF": "Δf = {delta} điểm % (τ = {tau})",
+      "branches": {
+        "attribute": "(a) Thuộc tính",
+        "certification": "(b) Chứng nhận",
+        "legal": "(c) Pháp lý"
+      },
+      "verdicts": {
+        "substantiated": "Có căn cứ",
+        "potentially_misleading": "Có khả năng gây hiểu lầm",
+        "insufficient_info": "Chưa đủ thông tin"
+      },
+      "judges": {
+        "rule": "luật đối chiếu",
+        "llm": "LLM giám khảo",
+        "heuristic": "luật dự phòng"
+      },
+      "retrieval": {
+        "hybrid": "BM25 + vector (RRF)",
+        "bm25": "chỉ BM25"
+      },
+      "via": {
+        "bm25": "BM25",
+        "dense": "vector"
+      },
+      "reasons": {
+        "within_tau": "Tỷ lệ khớp nhãn thành phần",
+        "exceeds_tau": "Tỷ lệ tuyên bố cao hơn nhãn thành phần",
+        "present": "Nhãn có thành phần được nhắc tới",
+        "absent": "Nhãn không có thành phần được nhắc tới",
+        "composition_missing": "Thiếu nhãn thành phần",
+        "share_missing": "Nhãn không ghi tỷ lệ %",
+        "bamboo_rayon": "“Tre” thực chất là sợi tái sinh",
+        "synthetic_majority": "Chủ yếu là sợi tổng hợp",
+        "valid": "Giấy phép hợp lệ",
+        "scheme_unknown": "Không khớp hệ thống chứng nhận nào",
+        "license_missing": "Thiếu số giấy phép",
+        "license_not_found": "Không tìm thấy giấy phép",
+        "status_invalid": "Giấy phép không còn hiệu lực",
+        "expired": "Giấy phép đã hết hạn",
+        "holder_mismatch": "Chủ giấy phép khác thương hiệu",
+        "scope_mismatch": "Chứng nhận không phủ thuộc tính này",
+        "covered": "Có chứng nhận phủ thuộc tính này",
+        "no_certificate": "Không có chứng nhận làm căn cứ",
+        "judged": "Đã đối chiếu quy tắc",
+        "citation_invalid": "Trích dẫn không hợp lệ, kết luận bị bỏ",
+        "no_rules": "Không truy xuất được quy tắc",
+        "no_basis": "Chưa đủ căn cứ để kết luận",
+        "rule_not_retrieved": "Quy tắc phù hợp không nằm trong tập truy xuất"
+      }
     }
   }
 }

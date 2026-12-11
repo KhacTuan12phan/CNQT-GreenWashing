@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/server.ts', 'src/scripts/migrate.ts', 'src/scripts/seed.ts', 'src/scripts/make-admin.ts'],
+  entry: ['src/server.ts', 'src/scripts/migrate.ts', 'src/scripts/seed.ts', 'src/scripts/make-admin.ts', 'src/scripts/embed-rules.ts'],
   format: ['esm'],
   platform: 'node',
   target: 'node20',
